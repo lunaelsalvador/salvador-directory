@@ -82,9 +82,8 @@
 
       /* ---------- top bar ---------- */
       .topbar{
-        position:sticky; top:0; z-index:50;
-        background:color-mix(in srgb, var(--bg) 88%, transparent);
-        backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+        position:static;
+        background:var(--bg);
         border-bottom:1px solid var(--line);
       }
       .topbar-in{ display:flex; align-items:center; gap:14px; padding:10px 0; flex-wrap:wrap; }
@@ -268,6 +267,9 @@
       .events-note h3{ margin:0 0 6px; font-size:1.1rem; }
       .events-note p{ margin:0; color:var(--ink-soft); font-size:.97rem; }
 
+      .town-about{ margin:42px 0 8px; padding-top:22px; border-top:1px solid var(--line); }
+      .town-about p{ margin:0; color:var(--ink-soft); font-size:.95rem; max-width:46em; }
+
       /* ---------- form ---------- */
       .form-shell{ max-width:760px; margin:0 auto; }
       .form-card{ background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:30px; box-shadow:var(--shadow); }
@@ -305,6 +307,35 @@
       .check-line{ display:flex; gap:10px; align-items:flex-start; padding:10px 0 0; }
       .check-line input{ width:20px; height:20px; margin-top:2px; flex:none; accent-color:var(--blue); }
       .check-line label{ font-size:.95rem; cursor:pointer; padding:2px 0; }
+      .single-entry{
+        border:1.5px solid var(--blue); background:var(--blue-soft); border-radius:12px;
+        padding:14px 16px; margin:0 0 22px; box-shadow:0 0 0 1px var(--blue);
+      }
+      .tier-note{ font-weight:400; font-size:.87rem; color:var(--ink-soft); }
+      .single-entry .se-title{ font-weight:700; display:block; }
+      .single-entry .se-desc{ font-size:.88rem; color:var(--ink-soft); display:block; margin-top:2px; }
+      .hours-picker{ display:flex; flex-direction:column; border:1.5px solid var(--line); border-radius:12px; overflow:hidden; background:var(--bg-raise); }
+      .day-row{
+        display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+        padding:10px 14px;
+      }
+      .day-row + .day-row{ border-top:1px solid var(--line); }
+      .day-row .day-name{ font-weight:700; min-width:104px; }
+      .day-row .day-toggle{ display:inline-flex; align-items:center; gap:7px; cursor:pointer; font-size:.95rem; min-height:2.25rem; }
+      .day-row .day-toggle input{ width:20px; height:20px; flex:none; accent-color:var(--blue); cursor:pointer; }
+      .day-row .day-times{ display:inline-flex; align-items:center; gap:8px; margin-left:auto; flex-wrap:wrap; }
+      .day-row .day-sep{ color:var(--ink-soft); font-size:.92rem; }
+      .day-row input[type="time"]{
+        font:inherit; padding:8px 10px; border:1.5px solid var(--line); border-radius:9px;
+        background:var(--surface); color:var(--ink); min-height:2.5rem;
+      }
+      .day-row input[type="time"]:focus{ outline:2px solid var(--blue); outline-offset:1px; border-color:var(--blue); }
+      .day-row.is-closed .day-times{ opacity:.38; }
+      .day-row.is-closed .day-name{ color:var(--ink-soft); }
+      @media (max-width:640px){
+        .day-row .day-name{ min-width:92px; }
+        .day-row .day-times{ margin-left:0; width:100%; padding-left:0; }
+      }
       .file-note{ font-size:.87rem; color:var(--ink-soft); }
       .photo-preview{ margin-top:10px; }
       .photo-preview img{ max-width:220px; border-radius:10px; border:1px solid var(--line); }
@@ -460,7 +491,6 @@
         <div class="wrap">
           <section class="town-hero">
             <h1>El Zonte <span class="aka" data-i18n="zonte_aka">· Bitcoin Beach</span></h1>
-            <p class="intro" data-i18n="zonte_intro">A small surf village on El Salvador's Pacific coast, famous for a long right-hand point break — and as the birthplace of Bitcoin Beach, where paying with Bitcoin in everyday shops started. Every business below was researched locally; each one stays marked unverified until its owner claims it and confirms the details.</p>
             <div class="fact-row">
               <span class="fact" data-i18n="fact1">Surf City coast, La Libertad</span>
               <span class="fact" data-i18n="fact2">Known worldwide as Bitcoin Beach</span>
@@ -482,6 +512,10 @@
             <h3 data-i18n="events_h">Nearby events</h3>
             <p data-i18n="events_p">Bitcoin Farmers Market — every other Saturday, 10 a.m. to 4 p.m., currently at Club Cocal, El Cocal, La Libertad; check @btcfarmersmrkt on X for this week's venue.</p>
           </aside>
+
+          <aside class="town-about">
+            <p data-i18n="zonte_intro">A small surf village on El Salvador's Pacific coast, famous for a long right-hand point break — and as the birthplace of Bitcoin Beach, where paying with Bitcoin in everyday shops started. Every business above was researched locally; each one stays marked unverified until its owner claims it and confirms the details.</p>
+          </aside>
         </div>
       </div>
 
@@ -492,24 +526,15 @@
             <div class="form-shell">
               <div class="form-card">
                 <div id="formIntro">
-                  <h2 data-i18n="form_h2">Add or claim your business</h2>
-                  <p class="sub" data-i18n="form_sub">Free to list, free to update — forever. Fill this in once and Luna takes it from there by email: she'll confirm your details with you before anything goes live.</p>
+                  <h2 data-i18n="form_h2">Claim your business — or add a new one</h2>
+                  <p class="sub" data-i18n="form_sub">Free to list, free to update forever. Fill this in once and I'll take it from there by email — confirm your details and get it live. And never worry: you can change anything, anytime. Just email me.</p>
                 </div>
                 <div class="form-status error" id="formError" hidden></div>
                 <form id="claimForm" novalidate>
-                  <fieldset>
-                    <legend data-i18n="f_purpose">What are you doing?</legend>
-                    <div class="radio-cards cols2">
-                      <label class="radio-card">
-                        <input type="radio" name="purpose" value="claim" checked />
-                        <span class="rc-body"><span class="rc-title" data-i18n="f_purpose_claim">Claim my business</span><span class="rc-desc" data-i18n="f_purpose_claim_d">It's already listed (or should be) — I want to confirm and control it.</span></span>
-                      </label>
-                      <label class="radio-card">
-                        <input type="radio" name="purpose" value="new" />
-                        <span class="rc-body"><span class="rc-title" data-i18n="f_purpose_new">Add a new business</span><span class="rc-desc" data-i18n="f_purpose_new_d">It's not listed yet — add it fresh.</span></span>
-                      </label>
-                    </div>
-                  </fieldset>
+                  <div class="single-entry">
+                    <span class="se-title" data-i18n="f_single">Claim your business or add a new one</span>
+                    <span class="se-desc" data-i18n="f_single_d">Don't worry about which one it is — I'll check on my end and sort it out.</span>
+                  </div>
 
                   <div class="f-grid">
                     <div class="f-row">
@@ -543,7 +568,7 @@
                     <div class="f-row">
                       <label class="f-label" for="fEmail" data-i18n="f_email">Email *</label>
                       <input type="email" id="fEmail" autocomplete="email" required />
-                      <p class="f-hint" data-i18n="f_email_hint">This is how Luna reaches you — it's the only thing you truly need.</p>
+                      <p class="f-hint" data-i18n="f_email_hint">Just reply to my email to make any fixes, changes or updates — that's all you need to do.</p>
                     </div>
                   </div>
 
@@ -562,15 +587,51 @@
                     <div class="char-count"><span id="descCount">0</span>/150</div>
                   </div>
 
-                  <div class="f-grid">
-                    <div class="f-row">
-                      <label class="f-label" for="fLoc" data-i18n="f_loc">Where are you? (landmark)</label>
-                      <input type="text" id="fLoc" data-i18n-ph="f_loc_ph" placeholder="e.g. Next to the river mouth, across from the surf break" />
-                      <p class="f-hint" data-i18n="f_loc_hint">A landmark people know — no street address needed.</p>
-                    </div>
-                    <div class="f-row">
-                      <label class="f-label" for="fHours" data-i18n="f_hours">Opening hours</label>
-                      <input type="text" id="fHours" data-i18n-ph="f_hours_ph" placeholder="e.g. 8:00 am – 9:00 pm, every day" />
+                  <div class="f-row">
+                    <label class="f-label" for="fLoc" data-i18n="f_loc">Address</label>
+                    <input type="text" id="fLoc" autocomplete="street-address" data-i18n-ph="f_loc_ph" placeholder="e.g. Km 53½, Carretera del Litoral, El Zonte, La Libertad" />
+                    <p class="f-hint" data-i18n="f_loc_hint">Please write your business address — street and number if you have one, plus the town — so customers can find you.</p>
+                  </div>
+
+                  <div class="f-row">
+                    <span class="f-label" id="hoursLabel" data-i18n="f_hours">Opening hours</span>
+                    <p class="f-hint" style="margin:0 0 10px" data-i18n="f_hours_hint">Tick the days you're open, then set the opening and closing time for each day.</p>
+                    <div class="hours-picker" role="group" aria-labelledby="hoursLabel">
+                      <div class="day-row" data-day-row="mon">
+                        <span class="day-name" data-i18n="day_mon">Monday</span>
+                        <label class="day-toggle"><input type="checkbox" class="day-open" checked /><span data-i18n="hours_open">Open</span></label>
+                        <span class="day-times"><input type="time" class="day-from" value="08:00" aria-label="Opening time" /><span class="day-sep" data-i18n="hours_to">to</span><input type="time" class="day-to" value="21:00" aria-label="Closing time" /></span>
+                      </div>
+                      <div class="day-row" data-day-row="tue">
+                        <span class="day-name" data-i18n="day_tue">Tuesday</span>
+                        <label class="day-toggle"><input type="checkbox" class="day-open" checked /><span data-i18n="hours_open">Open</span></label>
+                        <span class="day-times"><input type="time" class="day-from" value="08:00" aria-label="Opening time" /><span class="day-sep" data-i18n="hours_to">to</span><input type="time" class="day-to" value="21:00" aria-label="Closing time" /></span>
+                      </div>
+                      <div class="day-row" data-day-row="wed">
+                        <span class="day-name" data-i18n="day_wed">Wednesday</span>
+                        <label class="day-toggle"><input type="checkbox" class="day-open" checked /><span data-i18n="hours_open">Open</span></label>
+                        <span class="day-times"><input type="time" class="day-from" value="08:00" aria-label="Opening time" /><span class="day-sep" data-i18n="hours_to">to</span><input type="time" class="day-to" value="21:00" aria-label="Closing time" /></span>
+                      </div>
+                      <div class="day-row" data-day-row="thu">
+                        <span class="day-name" data-i18n="day_thu">Thursday</span>
+                        <label class="day-toggle"><input type="checkbox" class="day-open" checked /><span data-i18n="hours_open">Open</span></label>
+                        <span class="day-times"><input type="time" class="day-from" value="08:00" aria-label="Opening time" /><span class="day-sep" data-i18n="hours_to">to</span><input type="time" class="day-to" value="21:00" aria-label="Closing time" /></span>
+                      </div>
+                      <div class="day-row" data-day-row="fri">
+                        <span class="day-name" data-i18n="day_fri">Friday</span>
+                        <label class="day-toggle"><input type="checkbox" class="day-open" checked /><span data-i18n="hours_open">Open</span></label>
+                        <span class="day-times"><input type="time" class="day-from" value="08:00" aria-label="Opening time" /><span class="day-sep" data-i18n="hours_to">to</span><input type="time" class="day-to" value="21:00" aria-label="Closing time" /></span>
+                      </div>
+                      <div class="day-row" data-day-row="sat">
+                        <span class="day-name" data-i18n="day_sat">Saturday</span>
+                        <label class="day-toggle"><input type="checkbox" class="day-open" checked /><span data-i18n="hours_open">Open</span></label>
+                        <span class="day-times"><input type="time" class="day-from" value="08:00" aria-label="Opening time" /><span class="day-sep" data-i18n="hours_to">to</span><input type="time" class="day-to" value="21:00" aria-label="Closing time" /></span>
+                      </div>
+                      <div class="day-row" data-day-row="sun">
+                        <span class="day-name" data-i18n="day_sun">Sunday</span>
+                        <label class="day-toggle"><input type="checkbox" class="day-open" checked /><span data-i18n="hours_open">Open</span></label>
+                        <span class="day-times"><input type="time" class="day-from" value="08:00" aria-label="Opening time" /><span class="day-sep" data-i18n="hours_to">to</span><input type="time" class="day-to" value="21:00" aria-label="Closing time" /></span>
+                      </div>
                     </div>
                   </div>
 
@@ -583,7 +644,8 @@
                   </div>
 
                   <fieldset>
-                    <legend data-i18n="f_tier">Listing type</legend>
+                    <legend><span data-i18n="f_tier">Listing type</span></legend>
+                    <p class="f-hint" style="margin:-2px 0 10px" data-i18n="f_tier_note">(unsure — just pick free, you can always upgrade later)</p>
                     <div class="radio-cards cols3">
                       <label class="radio-card">
                         <input type="radio" name="tier" value="free" checked />
@@ -612,11 +674,6 @@
                         <input type="radio" name="btc" value="yes" />
                         <span class="rc-body"><span class="rc-title" data-i18n="f_btc_yes">Yes, we accept Bitcoin</span></span>
                       </label>
-                    </div>
-                    <div class="f-row" id="btcWalletRow" hidden style="margin-top:14px">
-                      <label class="f-label" for="fWallet" data-i18n="f_wallet">Which wallet or rails?</label>
-                      <input type="text" id="fWallet" data-i18n-ph="f_wallet_ph" placeholder="e.g. Lightning — Blink, Chivo, on-chain" />
-                      <p class="f-hint" data-i18n="f_wallet_hint">The “Accepts Bitcoin” marker only appears on your listing after you confirm it here.</p>
                     </div>
                   </fieldset>
 
@@ -647,7 +704,9 @@
       </div>
     </footer>
 
-
+    <button type="button" class="to-top" id="toTop" aria-label="Back to top">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+    </button>
 
 <script>
 (function(){
@@ -797,7 +856,7 @@
       luna_p:"Luna is your local guide and the person owners actually talk to. She verifies every claim, fixes every listing by email, and keeps the details current — warm and local first, with Bitcoin as everyday context where owners confirm they accept it.",
       luna_contact:"Business owners: questions, updates or photos — Luna is one email away.", luna_brand:"— Let Luna Do It.", luna_cta:"Claim your free listing", email_btn:"Email Luna",
       zonte_aka:"· Bitcoin Beach",
-      zonte_intro:"A small surf village on El Salvador's Pacific coast, famous for a long right-hand point break — and as the birthplace of Bitcoin Beach, where paying with Bitcoin in everyday shops started. Every business below was researched locally; each one stays marked unverified until its owner claims it and confirms the details.",
+      zonte_intro:"A small surf village on El Salvador's Pacific coast, famous for a long right-hand point break — and as the birthplace of Bitcoin Beach, where paying with Bitcoin in everyday shops started. Every business above was researched locally; each one stays marked unverified until its owner claims it and confirms the details.",
       fact1:"Surf City coast, La Libertad", fact2:"Known worldwide as Bitcoin Beach", fact3:"About 45 minutes from San Salvador",
       search_ph:"Search businesses…",
       example_label:"How every listing will look",
@@ -817,26 +876,25 @@
       view_maps:"View on Google Maps",
       events_h:"Nearby events",
       events_p:"Bitcoin Farmers Market — every other Saturday, 10 a.m. to 4 p.m., currently at Club Cocal, El Cocal, La Libertad; check @btcfarmersmrkt on X for this week's venue.",
-      form_h2:"Add or claim your business",
-      form_sub:"Free to list, free to update — forever. Fill this in once and Luna takes it from there by email: she'll confirm your details with you before anything goes live.",
-      f_purpose:"What are you doing?", f_purpose_claim:"Claim my business", f_purpose_claim_d:"It's already listed (or should be) — I want to confirm and control it.",
-      f_purpose_new:"Add a new business", f_purpose_new_d:"It's not listed yet — add it fresh.",
+      form_h2:"Claim your business — or add a new one",
+      form_sub:"Free to list, free to update forever. Fill this in once and I'll take it from there by email — confirm your details and get it live. And never worry: you can change anything, anytime. Just email me.",
+      f_single:"Claim your business or add a new one", f_single_d:"Don't worry about which one it is — I'll check on my end and sort it out.",
       f_town:"Town", f_town_soon:"More towns coming soon", f_cat:"Category",
       cat_hotels:"Hotels — places to stay", cat_food:"Restaurants & Food", cat_activities:"Activities & Tours", cat_services:"Services", cat_shops:"Shops & Groceries",
       f_biz:"Business name *", f_contact:"Your name *", f_email:"Email *",
-      f_email_hint:"This is how Luna reaches you — it's the only thing you truly need.",
+      f_email_hint:"Just reply to my email to make any fixes, changes or updates — that's all you need to do.",
       f_wa:"WhatsApp number", f_nowa:"No WhatsApp — physical store only. Customers find us at the shop.",
       f_desc:"Short description", f_desc_ph:"What do you offer, in one or two lines?",
-      f_loc:"Where are you? (landmark)", f_loc_ph:"e.g. Next to the river mouth, across from the surf break", f_loc_hint:"A landmark people know — no street address needed.",
-      f_hours:"Opening hours", f_hours_ph:"e.g. 8:00 am – 9:00 pm, every day",
+      f_loc:"Address", f_loc_ph:"e.g. Km 53½, Carretera del Litoral, El Zonte, La Libertad", f_loc_hint:"Please write your business address — street and number if you have one, plus the town — so customers can find you.",
+      f_hours:"Opening hours", f_hours_hint:"Tick the days you're open, then set the opening and closing time for each day.",
+      day_mon:"Monday", day_tue:"Tuesday", day_wed:"Wednesday", day_thu:"Thursday", day_fri:"Friday", day_sat:"Saturday", day_sun:"Sunday",
+      hours_open:"Open", hours_to:"to",
       f_photo:"Photo of your business", f_photo_hint:"Your own photo — the storefront, the view, the food. You can also send it later by email.",
-      f_tier:"Listing type", tier_free:"Free", tier_free_d:"Name, description, landmark, WhatsApp as plain text, map link. Free forever.",
+      f_tier:"Listing type", f_tier_note:"(unsure — just pick free, you can always upgrade later)", tier_free:"Free", tier_free_d:"Name, description, landmark, WhatsApp as plain text, map link. Free forever.",
       tier_feat_d:"One-time. Adds your photo and a tappable WhatsApp button.",
       tier_prem_d:"One-time. Your own full page — big photo, full menu or price list, top placement.",
       f_tier_hint:"No monthly fees, ever. If you pick Featured or Premium, Luna sends your secure payment link by email after confirming your details.",
       f_btc:"Do you accept Bitcoin?", f_btc_no:"No / not yet", f_btc_yes:"Yes, we accept Bitcoin",
-      f_wallet:"Which wallet or rails?", f_wallet_ph:"e.g. Lightning — Blink, Chivo, on-chain",
-      f_wallet_hint:"The “Accepts Bitcoin” marker only appears on your listing after you confirm it here.",
       f_submit:"Send — Luna will take it from here",
       f_after:"After you send this, watch for our confirmation email — and check your spam folder if it doesn't arrive.",
       foot_p:"Built town by town, verified owner by owner. Listings start unverified and only earn their stamp when the owner confirms the details.",
@@ -847,9 +905,8 @@
       err_photo:"That file isn't an image we can use. Try a JPG or PNG photo.",
       err_send:"Sorry — something went wrong and your listing wasn't sent. Please try again, or email Luna using the button below and she'll take care of it for you.",
       success_h:"Thank you — Luna has your listing!",
-      success_p:"Your details are in. Luna will review them and email you to confirm everything is right — you can go back and forth with her there until your listing is exactly how you want it. For Featured and Premium listings she'll also send your secure payment link in that email.",
-      success_photo_fail:"One thing: your photo didn't come through with the form. No problem — just reply to Luna's email and attach it there, and she'll add it for you.",
-      success_spam:"Watch for our confirmation email from Luna. If it doesn't arrive within a day or two, check your spam folder — first emails sometimes land there."
+      success_p:"You'll get a confirmation by email — check your spam folder if you don't see it.",
+      success_photo_fail:"One thing: your photo didn't come through with the form. No problem — just reply to Luna's email and attach it there, and she'll add it for you."
     },
     es: {
       nav_home:"Inicio", nav_claim:"Agrega o reclama tu negocio", nav_claim2:"Agrega o reclama tu negocio",
@@ -872,7 +929,7 @@
       luna_p:"Luna es tu guía local y la persona con la que los dueños hablan de verdad. Verifica cada reclamo, corrige cada ficha por correo y mantiene los datos al día — cálida y local primero, con Bitcoin como parte de la vida diaria donde los dueños confirman que lo aceptan.",
       luna_contact:"Dueños de negocios: preguntas, cambios o fotos — Luna está a un correo de distancia.", luna_brand:"— Let Luna Do It.", luna_cta:"Reclama tu ficha gratis", email_btn:"Escríbele a Luna",
       zonte_aka:"· Bitcoin Beach",
-      zonte_intro:"Un pequeño pueblo surfero en la costa del Pacífico de El Salvador, famoso por su larga ola derecha — y por ser la cuna de Bitcoin Beach, donde empezó lo de pagar con Bitcoin en los negocios de todos los días. Cada negocio de abajo fue investigado localmente; cada uno permanece marcado como no verificado hasta que su dueño lo reclame y confirme los datos.",
+      zonte_intro:"Un pequeño pueblo surfero en la costa del Pacífico de El Salvador, famoso por su larga ola derecha — y por ser la cuna de Bitcoin Beach, donde empezó lo de pagar con Bitcoin en los negocios de todos los días. Cada negocio de arriba fue investigado localmente; cada uno permanece marcado como no verificado hasta que su dueño lo reclame y confirme los datos.",
       fact1:"Costa Surf City, La Libertad", fact2:"Conocido en todo el mundo como Bitcoin Beach", fact3:"A unos 45 minutos de San Salvador",
       search_ph:"Buscar negocios…",
       example_label:"Así se verá cada ficha",
@@ -892,26 +949,25 @@
       view_maps:"Ver en Google Maps",
       events_h:"Eventos cercanos",
       events_p:"Bitcoin Farmers Market — cada dos sábados, de 10 a.m. a 4 p.m., actualmente en Club Cocal, El Cocal, La Libertad; revisa @btcfarmersmrkt en X para el lugar de esta semana.",
-      form_h2:"Agrega o reclama tu negocio",
-      form_sub:"Publicar es gratis y actualizar también — para siempre. Llena esto una vez y Luna se encarga del resto por correo: confirmará tus datos contigo antes de que algo se publique.",
-      f_purpose:"¿Qué quieres hacer?", f_purpose_claim:"Reclamar mi negocio", f_purpose_claim_d:"Ya aparece (o debería aparecer) — quiero confirmar y controlar mi ficha.",
-      f_purpose_new:"Agregar un negocio nuevo", f_purpose_new_d:"Todavía no aparece — lo agrego desde cero.",
+      form_h2:"Reclama tu negocio — o agrega uno nuevo",
+      form_sub:"Es gratis publicar y gratis actualizar, para siempre. Llena esto una sola vez y yo me encargo del resto por correo: confirmo tus datos y lo pongo en línea. Y no te preocupes: puedes cambiar lo que quieras, cuando quieras. Solo escríbeme por correo.",
+      f_single:"Reclama tu negocio o agrega uno nuevo", f_single_d:"No te preocupes por cuál es — yo lo reviso de mi lado y lo dejo listo.",
       f_town:"Pueblo", f_town_soon:"Más pueblos muy pronto", f_cat:"Categoría",
       cat_hotels:"Hoteles — dónde hospedarse", cat_food:"Restaurantes y comida", cat_activities:"Actividades y tours", cat_services:"Servicios", cat_shops:"Tiendas y abarrotes",
       f_biz:"Nombre del negocio *", f_contact:"Tu nombre *", f_email:"Correo electrónico *",
-      f_email_hint:"Así te contacta Luna — es lo único que de verdad necesitas.",
+      f_email_hint:"Solo responde a mi correo para hacer correcciones, cambios o actualizaciones — es todo lo que necesitas hacer.",
       f_wa:"Número de WhatsApp", f_nowa:"Sin WhatsApp — solo tienda física. Los clientes nos encuentran en el local.",
       f_desc:"Descripción corta", f_desc_ph:"¿Qué ofreces, en una o dos líneas?",
-      f_loc:"¿Dónde estás? (punto de referencia)", f_loc_ph:"Ej.: Junto a la bocana del río, frente a la ola", f_loc_hint:"Un punto de referencia que la gente conoce — no necesitas dirección exacta.",
-      f_hours:"Horario de atención", f_hours_ph:"Ej.: 8:00 am – 9:00 pm, todos los días",
+      f_loc:"Dirección", f_loc_ph:"Ej.: Km 53½, Carretera del Litoral, El Zonte, La Libertad", f_loc_hint:"Escribe la dirección de tu negocio — calle y número si lo tienes, y el pueblo — para que los clientes te encuentren.",
+      f_hours:"Horario de atención", f_hours_hint:"Marca los días que abres y pon la hora de apertura y de cierre de cada día.",
+      day_mon:"Lunes", day_tue:"Martes", day_wed:"Miércoles", day_thu:"Jueves", day_fri:"Viernes", day_sat:"Sábado", day_sun:"Domingo",
+      hours_open:"Abierto", hours_to:"a",
       f_photo:"Foto de tu negocio", f_photo_hint:"Tu propia foto — el local, la vista, la comida. También puedes enviarla después por correo.",
-      f_tier:"Tipo de ficha", tier_free:"Gratis", tier_free_d:"Nombre, descripción, referencia, WhatsApp como texto simple y enlace al mapa. Gratis para siempre.",
+      f_tier:"Tipo de ficha", f_tier_note:"(¿no estás seguro? — elige gratis, siempre puedes mejorar tu ficha después)", tier_free:"Gratis", tier_free_d:"Nombre, descripción, referencia, WhatsApp como texto simple y enlace al mapa. Gratis para siempre.",
       tier_feat_d:"Pago único. Agrega tu foto y un botón de WhatsApp que se toca para escribirte.",
       tier_prem_d:"Pago único. Tu propia página completa — foto grande, menú o lista de precios completa y primeros lugares.",
       f_tier_hint:"Sin pagos mensuales, nunca. Si eliges Destacada o Premium, Luna te envía tu enlace seguro de pago por correo después de confirmar tus datos.",
       f_btc:"¿Aceptas Bitcoin?", f_btc_no:"No / todavía no", f_btc_yes:"Sí, aceptamos Bitcoin",
-      f_wallet:"¿Qué billetera o red usas?", f_wallet_ph:"Ej.: Lightning — Blink, Chivo, en cadena (on-chain)",
-      f_wallet_hint:"La marca “Acepta Bitcoin” solo aparece en tu ficha cuando lo confirmas aquí.",
       f_submit:"Enviar — Luna se encarga desde aquí",
       f_after:"Después de enviar esto, pendiente de nuestro correo de confirmación — y revisa tu carpeta de spam si no llega.",
       foot_p:"Construido pueblo por pueblo, verificado dueño por dueño. Las fichas empiezan sin verificar y solo ganan su sello cuando el dueño confirma los datos.",
@@ -922,9 +978,8 @@
       err_photo:"Ese archivo no es una imagen que podamos usar. Prueba con una foto JPG o PNG.",
       err_send:"Lo sentimos — algo salió mal y tu ficha no se envió. Inténtalo de nuevo, o escríbele a Luna con el botón de abajo y ella se encarga por ti.",
       success_h:"¡Gracias — Luna ya tiene tu ficha!",
-      success_p:"Tus datos llegaron. Luna los revisará y te escribirá por correo para confirmar que todo esté correcto — ahí pueden ir y venir hasta que tu ficha quede exactamente como la quieres. Si elegiste Destacada o Premium, también te enviará tu enlace seguro de pago en ese correo.",
-      success_photo_fail:"Un detalle: tu foto no llegó con el formulario. No hay problema — responde al correo de Luna y adjúntala ahí, y ella la agrega por ti.",
-      success_spam:"Pendiente de nuestro correo de confirmación de Luna. Si no llega en uno o dos días, revisa tu carpeta de spam — los primeros correos a veces caen ahí."
+      success_p:"Recibirás una confirmación por correo — revisa tu carpeta de spam si no la ves.",
+      success_photo_fail:"Un detalle: tu foto no llegó con el formulario. No hay problema — responde al correo de Luna y adjúntala ahí, y ella la agrega por ti."
     }
   };
 
@@ -1067,10 +1122,8 @@
       var c = catByKey(cat);
       document.getElementById("fCat").value = c.db;
     }
-    if (name){
-      var claimRadio = document.querySelector('input[name="purpose"][value="claim"]');
-      if (claimRadio) claimRadio.checked = true;
-    }
+    var claimFormEl = document.getElementById("claimForm");
+    if (claimFormEl) claimFormEl.dataset.existingBiz = name || "";
     location.hash = "#/claim";
   });
 
@@ -1116,12 +1169,41 @@
     if (noWa.checked) waInput.value = "";
   });
 
-  var btcWalletRow = document.getElementById("btcWalletRow");
-  form.querySelectorAll('input[name="btc"]').forEach(function(r){
-    r.addEventListener("change", function(){
-      btcWalletRow.hidden = form.querySelector('input[name="btc"]:checked').value !== "yes";
-    });
+  /* hours picker: tick a day to open it, untick to close it */
+  function syncDayRow(row){
+    var open = row.querySelector(".day-open").checked;
+    row.classList.toggle("is-closed", !open);
+    row.querySelectorAll('input[type="time"]').forEach(function(inp){ inp.disabled = !open; });
+  }
+  document.querySelectorAll("[data-day-row]").forEach(function(row){
+    syncDayRow(row);
+    row.querySelector(".day-open").addEventListener("change", function(){ syncDayRow(row); });
   });
+  function formatTime12h(v){
+    if (!v) return "";
+    var parts = v.split(":");
+    var hh = parseInt(parts[0], 10);
+    var mm = parts[1] || "00";
+    if (isNaN(hh)) return v;
+    var suffix = hh >= 12 ? "PM" : "AM";
+    var h12 = hh % 12; if (h12 === 0) h12 = 12;
+    return h12 + ":" + mm + " " + suffix;
+  }
+  function buildHoursString(){
+    var codes = { mon:"Mon", tue:"Tue", wed:"Wed", thu:"Thu", fri:"Fri", sat:"Sat", sun:"Sun" };
+    var parts = [];
+    var anyOpen = false;
+    document.querySelectorAll("[data-day-row]").forEach(function(row){
+      var code = codes[row.getAttribute("data-day-row")] || row.getAttribute("data-day-row");
+      var open = row.querySelector(".day-open").checked;
+      if (!open){ parts.push(code + " Closed"); return; }
+      anyOpen = true;
+      var from = formatTime12h(row.querySelector(".day-from").value);
+      var to = formatTime12h(row.querySelector(".day-to").value);
+      parts.push(from && to ? code + " " + from + "–" + to : code + " Open");
+    });
+    return anyOpen || parts.length ? parts.join("; ") : "";
+  }
 
   /* photo: preview + downscale to JPEG, like the other directories */
   var photoBlob = null, photoBusy = false;
@@ -1209,16 +1291,15 @@
     btn.disabled = true; btn.textContent = t("sending");
     status.hidden = false; status.textContent = t("sending");
 
-    var purpose = form.querySelector('input[name="purpose"]:checked').value;
+    var existingBiz = form.dataset.existingBiz || "";
     var tierVal = form.querySelector('input[name="tier"]:checked').value;
     var tierLabel = tierVal === "featured" ? "Featured" : (tierVal === "premium" ? "Premium" : "Free");
     var btcYes = form.querySelector('input[name="btc"]:checked').value === "yes";
-    var wallet = document.getElementById("fWallet").value.trim();
     var town = document.getElementById("fTown").value || "El Zonte";
 
     var tags = " [Pueblo: " + town + "]";
     if (noWa.checked) tags += " [Sin WhatsApp: solo tienda física]";
-    if (btcYes) tags += " [Acepta Bitcoin: " + (wallet || "sí") + "]";
+    if (btcYes) tags += " [Acepta Bitcoin: sí]";
     var descripcion = (descInput.value.trim() + tags).trim();
 
     var nameParts = contact.split(/\s+/);
@@ -1235,12 +1316,12 @@
           whatsapp: wa || null,
           descripcion: descripcion || null,
           direccion: document.getElementById("fLoc").value.trim() || null,
-          horario: document.getElementById("fHours").value.trim() || null,
+          horario: buildHoursString() || null,
           email: email,
           nombre_contacto: nombreContacto,
           apellido_contacto: apellidoContacto || null,
           tier: tierLabel,
-          negocio_existente: purpose === "claim" ? biz : "",
+          negocio_existente: existingBiz || "",
           foto_url: fotoUrl || null
         };
         return insertRow(full).catch(function(){
@@ -1259,7 +1340,6 @@
         var panel = document.getElementById("successPanel");
         var html = "<h3>" + esc(t("success_h")) + "</h3><p>" + esc(t("success_p")) + "</p>";
         if (photoFailed) html += "<p>" + esc(t("success_photo_fail")) + "</p>";
-        html += '<p class="spam-note"><strong>' + esc(t("success_spam")) + "</strong></p>";
         html += '<p style="margin-top:16px"><a class="btn btn-primary" href="mailto:letlunadoit@gmail.com">' + esc(t("email_btn")) + "</a></p>";
         panel.innerHTML = html;
         panel.hidden = false;
@@ -1284,6 +1364,15 @@
         errBox.scrollIntoView({ behavior:"smooth", block:"center" });
       });
   });
+
+  /* ---------- back to top ---------- */
+  var toTop = document.getElementById("toTop");
+  function syncToTop(){
+    toTop.classList.toggle("show", window.scrollY > 600);
+  }
+  window.addEventListener("scroll", syncToTop, { passive:true });
+  toTop.addEventListener("click", function(){ window.scrollTo({ top:0, behavior:"smooth" }); });
+  syncToTop();
 
   route();
   applyLang();
