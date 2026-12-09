@@ -13,6 +13,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <meta name="description" content="Salvador Directory — El Salvador. The first site like this in Central America: local businesses in El Zonte (Bitcoin Beach) and beyond, confirmed directly with their owners. Trust, but verify." />
+    <meta property="og:title" content="Salvador Directory — El Salvador" />
+    <meta property="og:description" content="A verified business directory for El Salvador's towns, built for travellers and the AI agents they ask." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://salvadordirectory.com/" />
+    <meta property="og:image" content="https://salvadordirectory.com/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Salvador Directory — El Salvador" />
+    <meta name="twitter:description" content="A verified business directory for El Salvador's towns, built for travellers and the AI agents they ask." />
+    <meta name="twitter:image" content="https://salvadordirectory.com/og-image.jpg" />
     <link rel="icon" href="data:," />
     <title>Salvador Directory — El Salvador</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -239,7 +248,13 @@
       .waitlist-form .form-status{ margin:0 0 14px; }
       .waitlist-form .btn-submit{ font-size:1rem; padding:12px; }
       .waitlist-done h4{ margin:0 0 6px; font-size:1.12rem; font-family:"Bricolage Grotesque",sans-serif; }
-      .waitlist-done p{ margin:0; }
+      .waitlist-done p{ margin:0 0 10px; }
+      .waitlist-done .spam-note{
+        background:#fdf0dd; border:1px solid #f0d3a0; color:#6d4a0d; border-radius:12px; padding:12px 14px;
+      }
+      @media (prefers-color-scheme: dark){ .waitlist-done .spam-note{ background:#3d2c10; color:#f0cd8d; border-color:#6b4a17; } }
+      .waitlist-done .share-ask{ margin-top:16px; padding-top:14px; border-top:1px solid var(--line); }
+      .waitlist-done .share-ask p{ font-weight:600; margin:0 0 12px; }
 
       .luna-band{ background:var(--blue-deep); color:#eaf3fb; border-radius:20px; overflow:hidden; display:grid; grid-template-columns:300px 1fr; }
       @media (prefers-color-scheme: dark){ .luna-band{ background:#0d2c49; } }
@@ -451,6 +466,7 @@
           <a href="#/el-zonte" data-nav="zonte">El Zonte</a>
           <a href="#/el-tunco" data-nav="tunco">El Tunco</a>
           <a href="#/el-sunzal" data-nav="sunzal">El Sunzal</a>
+          <a href="#/la-libertad" data-nav="libertad">La Libertad</a>
           <a href="#/mission" data-nav="mission" data-i18n="nav_mission">Our Mission</a>
           <a href="#/claim" data-nav="claim" data-i18n="nav_claim">Add / claim your business</a>
         </nav>
@@ -513,34 +529,33 @@
                   <span class="pill pill-live"><span data-i18n="pill_live">● Live now</span> · <span id="sunzalCardCount">41</span> <span data-i18n="pill_listings">listings</span></span>
                 </div>
               </a>
+              <a class="town-card" href="#/la-libertad">
+                <div class="tc-body">
+                  <h3>La Libertad</h3>
+                  <p data-i18n="libertad_p">The working port town: seafood on the malecón, the pier and Mercado del Mar, Playa La Paz and the Punta Roca point break.</p>
+                  <span class="pill pill-live"><span data-i18n="pill_live">● Live now</span> · <span id="libertadCardCount">176</span> <span data-i18n="pill_listings">listings</span></span>
+                </div>
+              </a>
               <div class="town-soon">
                 <h3>Berlín</h3>
                 <p data-i18n="berlin_p">Coffee country in the Usulután highlands, mountain air, hot springs and small-town El Salvador.</p>
                 <span class="pill pill-soon" data-i18n="pill_soon2">Coming soon</span>
                 <div class="waitlist">
-                  <button type="button" class="btn btn-ghost btn-sm" data-waitlist-toggle aria-expanded="false" aria-controls="waitlistFormBerlin" data-i18n="wl_btn">Join the waitlist</button>
-                  <form class="waitlist-form" id="waitlistFormBerlin" data-waitlist-form data-town="Berlín" hidden novalidate>
-                    <p class="wl-intro" data-i18n="wl_intro">Berlín isn't in the directory yet. Join the waitlist and Luna will reach out the moment it opens, so your business can be one of the first listed, free, just like the live towns.</p>
+                  <button type="button" class="btn btn-ghost btn-sm" data-waitlist-toggle data-wl-prefill="Berlín" aria-expanded="false" aria-controls="waitlistForm" data-i18n="wl_btn">Join the waitlist</button>
+                  <form class="waitlist-form" id="waitlistForm" data-waitlist-form hidden novalidate>
+                    <p class="wl-intro" data-i18n="wl_intro">We are expanding town by town across El Salvador. If your town is not in the directory yet, join the waitlist: tell us where your business is and we will email you when your town goes live. It is free, and your business can be one of the first listed.</p>
                     <div class="form-status error" data-wl-error hidden></div>
                     <div class="f-row">
-                      <label class="f-label" for="wlTownBerlin" data-i18n="f_town">Town</label>
-                      <select id="wlTownBerlin" data-wl-town>
-                        <option value="Berlín" selected>Berlín</option>
-                        <option value="__other" data-i18n="wl_town_other_opt">Another town, not listed yet</option>
-                      </select>
-                    </div>
-                    <div class="f-row" data-wl-town-other-row hidden>
-                      <label class="f-label" for="wlTownOtherBerlin" data-i18n="wl_town_other_label">Which town?</label>
-                      <input type="text" id="wlTownOtherBerlin" data-wl-town-other data-i18n-ph="wl_town_other_ph" placeholder="Your town's name" />
+                      <label class="f-label" for="wlTown" data-i18n="wl_town_label">Town *</label>
+                      <input type="text" id="wlTown" data-wl-town autocomplete="address-level2" data-i18n-ph="wl_town_ph" placeholder="Your town's name" required />
                     </div>
                     <div class="f-row">
-                      <label class="f-label" for="wlBizBerlin" data-i18n="f_biz">Business name *</label>
-                      <input type="text" id="wlBizBerlin" data-wl-biz autocomplete="organization" required />
+                      <label class="f-label" for="wlBiz" data-i18n="f_biz">Business name *</label>
+                      <input type="text" id="wlBiz" data-wl-biz autocomplete="organization" required />
                     </div>
                     <div class="f-row">
-                      <label class="f-label" for="wlContactBerlin" data-i18n="wl_contact">Email or WhatsApp *</label>
-                      <input type="text" id="wlContactBerlin" data-wl-contact autocomplete="email" data-i18n-ph="wl_contact_ph" placeholder="you@email.com or 503 7XXX XXXX" required />
-                      <p class="f-hint" data-i18n="wl_contact_hint">Whichever is easier. Luna will reach you there when your town opens.</p>
+                      <label class="f-label" for="wlEmail" data-i18n="wl_email">Email *</label>
+                      <input type="email" id="wlEmail" data-wl-email autocomplete="email" data-i18n-ph="wl_email_ph" placeholder="you@email.com" required />
                     </div>
                     <button type="submit" class="btn btn-primary btn-submit" data-wl-submit data-i18n="wl_submit">Join the waitlist</button>
                   </form>
@@ -697,6 +712,34 @@
         </div>
       </div>
 
+      <!-- ================= LA LIBERTAD ================= -->
+      <div class="view" id="view-libertad" hidden>
+        <div class="wrap">
+          <section class="town-hero">
+            <h1>La Libertad <span class="aka" data-i18n="libertad_aka">· The port town</span></h1>
+            <div class="fact-row">
+              <span class="fact" data-i18n="libertad_fact1">Puerto de La Libertad, on the Litoral highway</span>
+              <span class="fact" data-i18n="libertad_fact2">Seafood, the pier and Mercado del Mar</span>
+              <span class="fact" data-i18n="libertad_fact3">Home of the Punta Roca point break</span>
+            </div>
+          </section>
+
+          <div class="toolbar">
+            <div class="tabs" role="tablist" aria-label="Categories" id="catTabsL"></div>
+            <div class="searchbox">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+              <input type="search" id="listingSearchL" data-i18n-ph="search_ph" placeholder="Search businesses…" aria-label="Search businesses" />
+            </div>
+          </div>
+
+          <div id="listingAreaL"></div>
+
+          <aside class="town-about">
+            <p data-i18n="libertad_intro">La Libertad is a working port town on El Salvador's Pacific coast, known for its seafood, the pier and the Mercado del Mar food market, the long beach at Playa La Paz, and Punta Roca, a world class right hand point break at the west end of town. The tourist pier was damaged by storm swell in June 2026 and the complex reopened in August 2026. Every business above was researched locally; each one stays marked unverified until its owner claims it and confirms the details.</p>
+          </aside>
+        </div>
+      </div>
+
       <!-- ================= OUR MISSION ================= -->
       <div class="view" id="view-mission" hidden>
         <div class="wrap">
@@ -840,6 +883,7 @@
                         <option value="El Zonte" selected>El Zonte</option>
                         <option value="El Tunco">El Tunco</option>
                         <option value="El Sunzal">El Sunzal</option>
+                        <option value="La Libertad">La Libertad</option>
                         <option value="" disabled data-i18n="f_town_soon">More towns coming soon</option>
                       </select>
                     </div>
@@ -998,7 +1042,7 @@
           <p><strong data-i18n="foot_owners">Business owners</strong><br />
           <span data-i18n="foot_contact">Questions, updates, photos:</span></p>
           <p><a class="btn btn-primary btn-sm" href="mailto:letlunadoit@gmail.com" data-i18n="email_btn">Email Luna</a> <span>· Let Luna Do It</span></p>
-          <p><a href="#/el-zonte">El Zonte</a> · <a href="#/el-tunco">El Tunco</a> · <a href="#/el-sunzal">El Sunzal</a> · <a href="#/mission" data-i18n="nav_mission2">Our Mission</a> · <a href="#/claim" data-i18n="nav_claim2">Add / claim your business</a></p>
+          <p><a href="#/el-zonte">El Zonte</a> · <a href="#/el-tunco">El Tunco</a> · <a href="#/el-sunzal">El Sunzal</a> · <a href="#/la-libertad">La Libertad</a> · <a href="#/mission" data-i18n="nav_mission2">Our Mission</a> · <a href="#/claim" data-i18n="nav_claim2">Add / claim your business</a></p>
         </div>
       </div>
     </footer>
@@ -1012,7 +1056,7 @@
   "use strict";
 
   /* ============================================================
-     LISTINGS DATA, El Zonte, El Tunco & El Sunzal
+     LISTINGS DATA, El Zonte, El Tunco, El Sunzal & La Libertad
      The researched master list is added here by Luna as entries
      are prepared. Every listing starts unverified: it only shows
      "verified" (and an "Accepts Bitcoin" marker) after the owner
@@ -1313,7 +1357,194 @@
     {"town": "sunzal", "name": "San Alfonso Bike Repair", "category": "services", "description": "Motorcycle repair.", "location": "San Alfonso area, El Sunzal", "phone": "", "hours": "", "bitcoin": false, "verified": false},
     {"town": "sunzal", "name": "Agroferretería San Rafael", "category": "shops", "description": "Hardware, agricultural supplies and building materials.", "location": "El Sunzal", "phone": "7868-1067", "hours": "Daily 07:30–16:30", "bitcoin": false, "verified": false},
     {"town": "sunzal", "name": "Iguana's Surf Shop", "category": "shops", "description": "Surf-related retail, clothing, footwear and accessories, inside Restaurante La Curva de Don Gere.", "location": "Km 45.5, Calle Litoral, Playa El Sunzal", "phone": "7853-9824", "hours": "Daily 10:00–17:00", "bitcoin": false, "verified": false},
-    {"town": "sunzal", "name": "Tienda Entrada San Alfonso", "category": "shops", "description": "General convenience shop.", "location": "San Alfonso area, El Sunzal", "phone": "", "hours": "", "bitcoin": false, "verified": false}
+    {"town": "sunzal", "name": "Tienda Entrada San Alfonso", "category": "shops", "description": "General convenience shop.", "location": "San Alfonso area, El Sunzal", "phone": "", "hours": "", "bitcoin": false, "verified": false},
+    {"town": "libertad", "name": "AST Surf Hotel", "category": "hotels", "description": "Beachfront surf hotel on Playa La Paz with oceanfront rooms, a pool, two restaurants, and surf coaching and tours run by Adventure Sports Tours.", "location": "Malecón Turístico, 4ta Calle Poniente #2-7, opposite Playa La Paz, La Libertad", "phone": "7210-5503", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=AST+Surf+Hotel+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Hotel Pacific Sunrise", "category": "hotels", "description": "Full-service hotel near Sunset Park with a pool, restaurant, bar, event facilities and day packages.", "location": "Carretera Litoral and Calle El Obispo, near Sunset Park, La Libertad", "phone": "2346-2000 / 7603-8337", "hours": "Day packages daily 8:00–17:00", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Hotel+Pacific+Sunrise+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Hotel Punta del Este", "category": "hotels", "description": "Beachfront hotel and seafood restaurant on the malecón at Playa La Paz, with terrace rooms facing the ocean.", "location": "4a Calle Poniente #2-7, Malecón Turístico, Playa La Paz, La Libertad", "phone": "7858-0267 / 2325-8053", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Hotel+Punta+del+Este+La+Libertad+El+Salvador"},
+    // DISPLAY PHONE WITH CAUTION — Conflicts #4: 7935-2864 is a stale tourism-listing lead via CLA; the hotel's own site publishes no phone.
+    {"town": "libertad", "name": "Coco Surf Tropical Village", "category": "hotels", "description": "Beachfront villa complex in Conchalío with 12 two-bedroom villas with kitchens, an outdoor pool, spa treatments and surf lessons.", "location": "Bulevar Conchalío #2–#13, Playa Conchalío, La Libertad", "phone": "7935-2864", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Coco+Surf+Tropical+Village+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "The Rooftop Hotel Beach & Club", "category": "hotels", "description": "Adults-only beachfront boutique hotel in Conchalío with 8 balcony rooms, two outdoor pools, private beach access and a bar and restaurant.", "location": "Bulevar Conchalío / Calle La Ostra, Conchalío, La Libertad", "phone": "7571-6179", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=The+Rooftop+Hotel+Beach+Club+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Chilamar Surf Lodge", "category": "hotels", "description": "In-town surf lodge a short walk from Punta Roca, with A/C rooms, an outdoor pool, shared kitchen, fitness area and free parking.", "location": "7a Avenida Sur, town centre, La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Chilamar+Surf+Lodge+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "La Posada de Don Lito", "category": "hotels", "description": "Beachfront hotel and restaurant at Playa La Paz by Punta Roca, with double, family and studio rooms, an outdoor pool, terrace and free parking.", "location": "Final 5a Avenida Sur No. 37-6, Playa La Paz, La Libertad", "phone": "2346-2320 / 2335-3166", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=La+Posada+de+Don+Lito+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Hotel Puerto Bello", "category": "hotels", "description": "Budget to mid-range hotel in the central town grid, a short walk from the malecón and the pier.", "location": "1a Avenida Sur, central La Libertad", "phone": "2335-3013", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Hotel+Puerto+Bello+La+Libertad+El+Salvador"},
+    // NO PHONE DISPLAYED — Conflicts #1: GPT lists Tony Surf Hotel with Hotel Puerto Bello's 2335-3013 number; GEM corroborates that number at Puerto Bello only, so no phone is shown until the owner confirms one.
+    {"town": "libertad", "name": "Tony Surf Hotel", "category": "hotels", "description": "Budget hotel and beach accommodation near the malecón and the tourist pier.", "location": "1 Avenida Sur, near the malecón, La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Tony+Surf+Hotel+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Hotel Rick", "category": "hotels", "description": "Small local hotel on the western malecón waterfront, west of Sunset Park.", "location": "Malecón, west of Sunset Park, La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Hotel+Rick+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Playa El Obispo Vacation Rentals (La Marea)", "category": "hotels", "description": "Beachfront vacation rental units with A/C and kitchens on Calle El Obispo, a few minutes on foot from the pier, the fish market and Sunset Park.", "location": "Calle El Obispo, next to Súper Selectos, La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=La+Marea+Playa+El+Obispo+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Veraneras Beach House", "category": "hotels", "description": "Vacation rental guesthouse in central La Libertad, close to the town's banks, supermarkets and commercial core.", "location": "Central La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Veraneras+Beach+House+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Punta Roca Surf House", "category": "hotels", "description": "Surf hostel near Punta Roca for travelling surfers, a short walk from the point break.", "location": "Near Punta Roca, La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Punta+Roca+Surf+House+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Pelicano Surf Camp", "category": "hotels", "description": "Surf camp on Boulevard Conchalío offering accommodation and surf lessons near the Punta Roca surf area.", "location": "Boulevard Conchalío, La Libertad", "phone": "7084-7819", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Pelicano+Surf+Camp+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Casa GaNiMo", "category": "hotels", "description": "Vacation rental in La Libertad.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Casa+GaNiMo+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "ACTES La Libertad", "category": "hotels", "description": "Accommodation in La Libertad.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=ACTES+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Casa Tropical JJ", "category": "hotels", "description": "Vacation rental house in La Libertad.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Casa+Tropical+JJ+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Casza Grande", "category": "hotels", "description": "Vacation rental in La Libertad.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Casza+Grande+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "CMor Monarch", "category": "hotels", "description": "Accommodation in La Libertad.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=CMor+Monarch+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "El Horizontes", "category": "hotels", "description": "Accommodation in La Libertad.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=El+Horizontes+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Emiliani Beach House", "category": "hotels", "description": "Beach house rental in La Libertad.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Emiliani+Beach+House+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "HappyDog Refugio", "category": "hotels", "description": "Guest accommodation in La Libertad.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=HappyDog+Refugio+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Hotel y Restaurante Rocas del Pacífico", "category": "hotels", "description": "Hotel and restaurant in La Libertad.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Hotel+Rocas+del+Pacifico+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Hotel, Suites & Apartments – Surfcity", "category": "hotels", "description": "Hotel rooms, suites and apartments in La Libertad.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Hotel+Suites+Apartments+Surfcity+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "La Casita de Mama Julia", "category": "hotels", "description": "Guesthouse accommodation in La Libertad.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=La+Casita+de+Mama+Julia+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "La Casona Hostal SV", "category": "hotels", "description": "Hostel accommodation in La Libertad.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=La+Casona+Hostal+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Mesón Consuelito", "category": "hotels", "description": "Guesthouse accommodation in La Libertad.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Meson+Consuelito+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "PpRoca69", "category": "hotels", "description": "Vacation rental near Punta Roca in La Libertad.", "location": "Near Punta Roca, La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=PpRoca69+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Quinta Dolores", "category": "hotels", "description": "Vacation rental in La Libertad.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Quinta+Dolores+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Rancho Conquista", "category": "hotels", "description": "Rancho-style accommodation in La Libertad.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Rancho+Conquista+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Rancho Isla Tortuga", "category": "hotels", "description": "Rancho-style accommodation in La Libertad.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Rancho+Isla+Tortuga+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Rocalinda", "category": "hotels", "description": "Accommodation in La Libertad.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Rocalinda+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Villa Konchamar SurfCity", "category": "hotels", "description": "Villa rental in La Libertad.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Villa+Konchamar+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Legends at The Pier", "category": "food", "description": "Seafood and fusion restaurant on the tourist pier, serving ceviches, grilled fish and cocktails over the water, with weekend brunch.", "location": "Nuevo Muelle Turístico, Complejo Turístico, La Libertad", "phone": "6859-7499", "hours": "Mon–Thu 12:00–21:00, Fri 11:30–22:00, Sat 10:00–22:00, Sun 10:00–20:00", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Legends+at+The+Pier+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Mercado del Mar", "category": "food", "description": "The port's seafood market and food hall by the pier, with about 20 seafood restaurants, fresh catch to choose from, fish sales, snacks and crafts.", "location": "Waterfront next to the fish pier, Complejo Turístico, La Libertad", "phone": "", "hours": "Mon–Thu 8:00–22:00, Fri–Sun 7:30–24:00", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Mercado+del+Mar+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Rusty Restaurant", "category": "food", "description": "Seafood restaurant on the malecón near Plaza Marinera, serving fish, ceviche and coastal dishes from breakfast on.", "location": "Malecón, near Plaza Marinera, La Libertad", "phone": "7747-2421", "hours": "Mon–Thu 7:00–21:00, Fri–Sat 7:00–22:00, Sun 7:00–21:00", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Rusty+Restaurant+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Restaurante Mar Adentro", "category": "food", "description": "Seafood restaurant in the Plaza Gastronómica on the malecón, with ceviches, seafood soups and Salvadoran plates.", "location": "Plaza Gastronómica, Malecón, La Libertad", "phone": "7887-2725", "hours": "Mon–Fri 11:00–21:00, Sat 9:00–21:30, Sun 8:30–21:30", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Restaurante+Mar+Adentro+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Restaurante Lorena", "category": "food", "description": "Seafood and traditional Salvadoran food inside Mercado del Mar, on the second floor.", "location": "Plaza Marinera / Mercado del Mar, second floor, La Libertad", "phone": "7035-4248", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Restaurante+Lorena+Mercado+del+Mar+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Restaurante La Ola 10", "category": "food", "description": "Waterfront seafood restaurant by the pier, serving ceviche, fish and surf-and-turf dishes.", "location": "Malecón, waterfront near the pier, La Libertad", "phone": "7398-7578", "hours": "Daily 8:30–18:00", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Restaurante+La+Ola+10+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Restaurante Nuevo Altamar", "category": "food", "description": "Seafood restaurant opposite Playa La Paz, known for fish, seafood platters and traditional dishes.", "location": "4ta Calle Poniente, opposite Playa La Paz, La Libertad", "phone": "2335-3235", "hours": "Daily 11:00–17:00", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Restaurante+Nuevo+Altamar+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Restaurante Juanita", "category": "food", "description": "Seafood and traditional food inside Mercado del Mar, second floor, local 13.", "location": "Plaza Marinera / Mercado del Mar, second floor, local 13, La Libertad", "phone": "", "hours": "Mon–Fri 9:30–18:00, Sat 8:30–19:00, Sun 8:00–18:00", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Restaurante+Juanita+Mercado+del+Mar+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Sabor a Mar Restaurante", "category": "food", "description": "Salvadoran seafood restaurant next to Sunset Park, serving fish and seafood platters all day.", "location": "Malecón, next to Sunset Park, La Libertad", "phone": "2346-5734", "hours": "Daily 8:30–20:00", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Sabor+a+Mar+Restaurante+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Restaurante Camarón Cervecero", "category": "food", "description": "Malecón seafood restaurant serving ceviche, shrimp and lobster dishes.", "location": "Malecón waterfront, La Libertad", "phone": "2312-9095", "hours": "Daily 10:00–22:00", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Restaurante+Camaron+Cervecero+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Restaurante El Hawaiano", "category": "food", "description": "À la carte restaurant in Puerto de La Libertad.", "location": "Puerto de La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Restaurante+El+Hawaiano+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Pacífico Mar Restaurante", "category": "food", "description": "À la carte restaurant on the CA-2 in Puerto de La Libertad.", "location": "CA-2, La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Pacifico+Mar+Restaurante+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Porteña", "category": "food", "description": "Restaurant in Centro Comercial El Faro on the Carretera del Litoral.", "location": "Centro Comercial El Faro, Carretera del Litoral, La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Portena+Centro+Comercial+El+Faro+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Los Asados JC – The Mexican Food", "category": "food", "description": "Mexican food and grilled dishes on 7 Avenida Sur.", "location": "7 Avenida Sur, La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Los+Asados+JC+La+Libertad+El+Salvador"},
+    // DISPLAY PHONE WITH CAUTION — Conflicts #9: 7514-0622 was read from a search snippet via CLA; verify at claim.
+    {"town": "libertad", "name": "Restaurante Bendición de Dios", "category": "food", "description": "Seafood restaurant inside Mercado del Mar.", "location": "Inside Mercado del Mar, Complejo Turístico, La Libertad", "phone": "7514-0622", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Restaurante+Bendicion+de+Dios+Mercado+del+Mar+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Restaurante Reynita", "category": "food", "description": "Restaurant inside Mercado del Mar, part of the market's seafood food hall.", "location": "Mercado del Mar, Complejo Turístico, La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Restaurante+Reynita+Mercado+del+Mar+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Rancho Raquel", "category": "food", "description": "Beach rancho at Playa Conchalío serving seafood, fish and cocktails.", "location": "Playa Conchalío, La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Rancho+Raquel+Conchalio+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Rancho Karla", "category": "food", "description": "Beach rancho at Playa Conchalío serving seafood, fish and cocktails.", "location": "Playa Conchalío, La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Rancho+Karla+Conchalio+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "El Malecón de Don Lito", "category": "food", "description": "Beachfront restaurant by Playa El Obispo from the Don Lito family, the team behind La Posada de Don Lito.", "location": "2a Calle Oriente y Calle a Playa El Obispo No. 3, La Libertad", "phone": "2335-3216 / 2346-1369", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=El+Malecon+de+Don+Lito+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Tsunami Seafood Grill & Bar", "category": "food", "description": "Seafood grill and bar at the AST Surf Hotel on the Malecón Turístico, opposite Playa La Paz.", "location": "4ta Calle Poniente, Malecón Turístico #2-7, La Libertad", "phone": "7941-7401", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Tsunami+Seafood+Grill+La+Libertad+El+Salvador"},
+    // DISPLAY PHONE WITH CAUTION — master list Food note: both numbers are stale tourism-listing leads via CLA.
+    {"town": "libertad", "name": "La Michoacana (Plaza Gastronómica)", "category": "food", "description": "Ice cream and snacks in the Plaza Gastronómica at the tourist complex.", "location": "Plaza Gastronómica, Complejo Turístico, La Libertad", "phone": "7468-9892 / 2235-6363", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=La+Michoacana+Plaza+Gastronomica+La+Libertad+El+Salvador"},
+    // DISPLAY PHONE WITH CAUTION — master list Food note: 2335-3044 is single-source (GROK, via a Bitcoin Coast post); hours were approximate and are not displayed.
+    {"town": "libertad", "name": "Punta Azul", "category": "food", "description": "Seafood grill and bar with outdoor seating on the malecón, near Punta Roca.", "location": "Malecón, near Punta Roca, La Libertad", "phone": "2335-3044", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Punta+Azul+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Minutas Kimberley", "category": "food", "description": "Shaved ice (minutas) with flavours, sold around the beach and busy spots in La Libertad.", "location": "Beach area, La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Minutas+Kimberley+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "7 Mares", "category": "food", "description": "Restaurant in Puerto de La Libertad.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=7+Mares+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Bar Restaurante Pirata Beer", "category": "food", "description": "Bar and restaurant in Puerto de La Libertad.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Pirata+Beer+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Burrito Elchef", "category": "food", "description": "Burritos and prepared food in La Libertad.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Burrito+Elchef+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Ceviche from the Pacific Restaurant", "category": "food", "description": "Ceviche and seafood in La Libertad.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Ceviche+from+the+Pacific+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Coctelería El Paso", "category": "food", "description": "Seafood cocktails in La Libertad, one of the traditional spots around the malecón and fish market.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Cocteleria+El+Paso+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Comedor Sandra", "category": "food", "description": "Local meals at a small comedor in urban La Libertad.", "location": "Urban La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Comedor+Sandra+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Comedor y Pupusería Regalo de Dios", "category": "food", "description": "Pupusas and local meals in urban La Libertad.", "location": "Urban La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Comedor+y+Pupuseria+Regalo+de+Dios+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Comedor y Típicos Norios", "category": "food", "description": "Traditional Salvadoran food in urban La Libertad.", "location": "Urban La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Comedor+y+Tipicos+Norios+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "D'Toque", "category": "food", "description": "Restaurant in Puerto de La Libertad.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=DToque+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Don Pollo – La Libertad", "category": "food", "description": "Chicken restaurant, La Libertad branch of the Salvadoran chain.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Don+Pollo+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "El Crustáceo", "category": "food", "description": "Seafood restaurant in Puerto de La Libertad.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=El+Crustaceo+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "El Delfín", "category": "food", "description": "Restaurant in Puerto de La Libertad.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=El+Delfin+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "El Gustazo", "category": "food", "description": "Restaurant in urban La Libertad.", "location": "Urban La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=El+Gustazo+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "El Pescatore", "category": "food", "description": "Seafood restaurant in Puerto de La Libertad.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=El+Pescatore+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "El Pixel Molino Café", "category": "food", "description": "Café and food spot in La Libertad.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=El+Pixel+Molino+Cafe+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "El Rey Tiburón", "category": "food", "description": "Seafood restaurant in Puerto de La Libertad.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=El+Rey+Tiburon+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "El Toque del Pitufo Seafood", "category": "food", "description": "Seafood in Puerto de La Libertad.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=El+Toque+del+Pitufo+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "HC Min Pao", "category": "food", "description": "Food spot in La Libertad.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=HC+Min+Pao+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Isla Tortuga", "category": "food", "description": "Restaurant in Puerto de La Libertad.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Isla+Tortuga+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Java del Mar", "category": "food", "description": "Food and drinks in La Libertad.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Java+del+Mar+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Jusami's Food", "category": "food", "description": "Prepared food in La Libertad.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Jusamis+Food+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "KEKI", "category": "food", "description": "Food spot in La Libertad.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=KEKI+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Kiosko Cristy", "category": "food", "description": "Waterfront kiosk with food and refreshments in La Libertad.", "location": "Waterfront, La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Kiosko+Cristy+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Kiosko Machu K", "category": "food", "description": "Waterfront kiosk with food and refreshments in La Libertad.", "location": "Waterfront, La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Kiosko+Machu+K+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "La Esquinita de la Alegría", "category": "food", "description": "Food spot in La Libertad.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=La+Esquinita+de+la+Alegria+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Mariscos Jacky", "category": "food", "description": "Seafood in Puerto de La Libertad.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Mariscos+Jacky+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Marta Restaurant", "category": "food", "description": "Restaurant in Puerto de La Libertad.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Marta+Restaurant+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Pa & Ma", "category": "food", "description": "Food spot in La Libertad.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Pa+y+Ma+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Panadería Bendición de Dios", "category": "food", "description": "Bakery in urban La Libertad.", "location": "Urban La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Panaderia+Bendicion+de+Dios+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Panadería y Pastelería El Rosario", "category": "food", "description": "Bakery and cakes in urban La Libertad.", "location": "Urban La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Panaderia+El+Rosario+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Pizzas Mateo", "category": "food", "description": "Pizza in La Libertad.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Pizzas+Mateo+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Playa de Villa – Bar & Restaurant", "category": "food", "description": "Mexican food, bar and restaurant at Playa La Paz.", "location": "Playa La Paz, 1 Avenida Sur, La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Playa+de+Villa+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Pollo Campero – Puerto de La Libertad", "category": "food", "description": "Fried chicken and fast food, Puerto de La Libertad branch of the Salvadoran chain.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Pollo+Campero+Puerto+de+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Portymar", "category": "food", "description": "Restaurant in Puerto de La Libertad.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Portymar+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Punta Paraíso", "category": "food", "description": "Restaurant in Puerto de La Libertad.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Punta+Paraiso+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Pupusería Karla", "category": "food", "description": "Pupusas in urban La Libertad.", "location": "Urban La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Pupuseria+Karla+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Pupusería Kiana", "category": "food", "description": "Pupusas in urban La Libertad.", "location": "Urban La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Pupuseria+Kiana+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Pupusería Margarita", "category": "food", "description": "Pupusas in urban La Libertad.", "location": "Urban La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Pupuseria+Margarita+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Pupusería Nelly", "category": "food", "description": "Pupusas in urban La Libertad.", "location": "Urban La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Pupuseria+Nelly+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Pupusería Niña Chave", "category": "food", "description": "Pupusas in urban La Libertad.", "location": "Urban La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Pupuseria+Nina+Chave+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Pupusería Niña Martita", "category": "food", "description": "Pupusas in urban La Libertad.", "location": "Urban La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Pupuseria+Nina+Martita+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Ramada Génesis", "category": "food", "description": "Restaurant and food service in La Libertad.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Ramada+Genesis+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Rancho El Palacio", "category": "food", "description": "Rancho-style dining in La Libertad.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Rancho+El+Palacio+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Rancho Ernesto Mar", "category": "food", "description": "Rancho-style seafood dining in La Libertad.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Rancho+Ernesto+Mar+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Rancho La Barca", "category": "food", "description": "Rancho-style dining in La Libertad.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Rancho+La+Barca+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Rancho Los Brothers", "category": "food", "description": "Rancho-style dining in La Libertad.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Rancho+Los+Brothers+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Restaurante Acajútla – La Libertad", "category": "food", "description": "Restaurant, La Libertad branch.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Restaurante+Acajutla+La+Libertad+El+Salvador"},
+    // DISPLAY PHONE WITH CAUTION — Conflicts #13: 7007-6179 is a stale tourism-listing lead via CLA; GPT's directory spelling is "Blaqui".
+    {"town": "libertad", "name": "Restaurante Blanqui", "category": "food", "description": "Restaurant in Puerto de La Libertad.", "location": "La Libertad", "phone": "7007-6179", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Restaurante+Blanqui+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Restaurante El Costeño", "category": "food", "description": "Restaurant in Puerto de La Libertad.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Restaurante+El+Costeno+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Restaurante El Farito", "category": "food", "description": "Restaurant in Puerto de La Libertad.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Restaurante+El+Farito+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Restaurante La Bolera", "category": "food", "description": "Restaurant in Puerto de La Libertad.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Restaurante+La+Bolera+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Restaurante La Marea", "category": "food", "description": "Restaurant in Puerto de La Libertad.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Restaurante+La+Marea+La+Libertad+El+Salvador"},
+    // DISPLAY PHONE WITH CAUTION — Conflicts #14: both numbers are stale tourism-listing leads via CLA.
+    {"town": "libertad", "name": "Restaurante La Pema", "category": "food", "description": "Restaurant in Puerto de La Libertad.", "location": "La Libertad", "phone": "7851-4689 / 2346-2534", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Restaurante+La+Pema+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Restaurante La Punta", "category": "food", "description": "Restaurant in Puerto de La Libertad.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Restaurante+La+Punta+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Restaurante Las Olas", "category": "food", "description": "Restaurant in Puerto de La Libertad.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Restaurante+Las+Olas+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Mariscos Freddy", "category": "food", "description": "Seafood in Puerto de La Libertad.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Mariscos+Freddy+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Restaurante Sandra – Puerto de La Libertad", "category": "food", "description": "Restaurant in Puerto de La Libertad.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Restaurante+Sandra+Puerto+de+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Restaurante Sinaí", "category": "food", "description": "Restaurant in Puerto de La Libertad.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Restaurante+Sinai+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Restaurante Valerias", "category": "food", "description": "Restaurant in Puerto de La Libertad.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Restaurante+Valerias+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Restaurante y Mariscos Laura", "category": "food", "description": "Seafood and restaurant meals near the malecón and the pier.", "location": "Malecón / pier vicinity, La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Restaurante+y+Mariscos+Laura+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Sazón de Niña Dorita", "category": "food", "description": "Traditional home-style food in La Libertad.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Sazon+de+Nina+Dorita+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Snack Point", "category": "food", "description": "Snacks and refreshments in La Libertad.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Snack+Point+La+Libertad+El+Salvador"},
+    // DISPLAY PHONE WITH CAUTION — Conflicts #14: 7559-1678 is a stale tourism-listing lead via CLA.
+    {"town": "libertad", "name": "Stefany Restaurante", "category": "food", "description": "Restaurant in Puerto de La Libertad.", "location": "La Libertad", "phone": "7559-1678", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Stefany+Restaurante+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Sunset Bite", "category": "food", "description": "Snacks and quick food around Sunset Park and the waterfront.", "location": "Sunset Park / waterfront area, La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Sunset+Bite+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Taquería El Zócalo", "category": "food", "description": "Mexican food and tacos in La Libertad.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Taqueria+El+Zocalo+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Taquería La Gracia", "category": "food", "description": "Tacos and Mexican food in La Libertad.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Taqueria+La+Gracia+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Tiamat Seafood & Drinks", "category": "food", "description": "Seafood and drinks in La Libertad.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Tiamat+Seafood+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Tiki Sunset", "category": "food", "description": "Food and drinks around Sunset Park and the waterfront.", "location": "Sunset Park / waterfront area, La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Tiki+Sunset+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Tortillería Niña Juana", "category": "food", "description": "Fresh tortillas in urban La Libertad.", "location": "Urban La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Tortilleria+Nina+Juana+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Tquilas Mexican Restaurant & Bar", "category": "food", "description": "Mexican restaurant and bar in La Libertad.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Tquilas+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Viva Pizza! – La Libertad", "category": "food", "description": "Pizza, La Libertad branch.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Viva+Pizza+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Zoasis Boulevard", "category": "food", "description": "Food spot in La Libertad.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Zoasis+Boulevard+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Sunset Park", "category": "activities", "description": "Seaside amusement park in the tourist complex, with a Ferris wheel, roller coaster, carousel, pirate ship and frog drop tower. Free entry, rides $1 to $3.", "location": "Complejo Turístico, Km 34½ Carretera Litoral, next to the pier, La Libertad", "phone": "", "hours": "Thu 14:00–20:00, Fri 14:00–22:00, Sat–Sun 10:00–22:00", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Sunset+Park+Puerto+de+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "El Salvador Surfing", "category": "activities", "description": "Surf lessons, coaching, guiding, transfers and video analysis from the AST Surf Hotel team on Playa La Paz.", "location": "AST Surf Hotel, Malecón Turístico, Playa La Paz, La Libertad", "phone": "7210-5503", "hours": "Daily 6:00–17:00", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=El+Salvador+Surfing+AST+Surf+Hotel+La+Libertad+El+Salvador"},
+    // DISPLAY PHONE WITH CAUTION — Conflicts #2: 7210-5503 is the AST operator's WhatsApp; Waves Punta Roca is a separate listing with a likely, unconfirmed affiliation.
+    {"town": "libertad", "name": "Waves Punta Roca", "category": "activities", "description": "Surf lessons, private instruction, guided surf tours and coaching at Playa La Paz and Punta Roca.", "location": "Playa La Paz, Malecón Turístico, La Libertad", "phone": "7210-5503", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Waves+Punta+Roca+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Escuela de Surf Los 3 Hermanos – La Paz", "category": "activities", "description": "Surf school at Playa La Paz and Punta Roca offering instruction and board rentals.", "location": "Playa La Paz / Punta Roca, La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Escuela+de+Surf+Los+3+Hermanos+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Las Olas Garden / Surfing", "category": "activities", "description": "Surf instruction and surf services in La Libertad.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Las+Olas+Garden+Surfing+La+Libertad+El+Salvador"},
+    // Cross-listed from Hotels — same business as the Coco Surf Tropical Village hotels entry. Phone carries the Conflicts #4 caution.
+    {"town": "libertad", "name": "Coco Surf Tropical Village", "category": "activities", "description": "Surf lessons at a beachfront villa complex in Conchalío, with spa treatments and massages on site.", "location": "Bulevar Conchalío #2–#13, Playa Conchalío, La Libertad", "phone": "7935-2864", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Coco+Surf+Tropical+Village+La+Libertad+El+Salvador"},
+    // Cross-listed from Hotels — same business as the Pelicano Surf Camp hotels entry.
+    {"town": "libertad", "name": "Pelicano Surf Camp", "category": "activities", "description": "Surf lessons and surf experiences from a surf camp on Boulevard Conchalío.", "location": "Boulevard Conchalío, La Libertad", "phone": "7084-7819", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Pelicano+Surf+Camp+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Farmacia San Benito La Libertad 3 (Central)", "category": "services", "description": "Pharmacy on Calle Gerardo Barrios in Barrio El Centro.", "location": "Calle Gerardo Barrios, Casa 4-10, Barrio El Centro, La Libertad", "phone": "", "hours": "Mon–Sat 7:00–19:00, Sun 8:00–16:00", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Farmacia+San+Benito+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Farmacia del Mercado Municipal", "category": "services", "description": "Pharmacy and popular medicines inside the municipal market, first row, stall 2.", "location": "Mercado Municipal, Avenida Bolívar, Barrio El Centro, La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Mercado+Municipal+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Farmacia Santa Fe", "category": "services", "description": "Pharmacy at Puerto Plaza on the Carretera Litoral.", "location": "Puerto Plaza, Carretera Litoral, La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Farmacia+Santa+Fe+Puerto+Plaza+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Dr. César Vásquez", "category": "services", "description": "Medical practice at Puerto Plaza on the Carretera Litoral.", "location": "Puerto Plaza, Carretera Litoral, La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Dr+Cesar+Vasquez+Puerto+Plaza+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Vital Laboratorios", "category": "services", "description": "Laboratory services at Puerto Plaza on the Carretera Litoral.", "location": "Puerto Plaza, Carretera Litoral, La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Vital+Laboratorios+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Lubrifiltros Menjívar", "category": "services", "description": "Automotive filters and lubricants at Puerto Plaza on the Carretera Litoral.", "location": "Puerto Plaza, Carretera Litoral, La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Lubrifiltros+Menjivar+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "MARINSA", "category": "services", "description": "Business at Puerto Plaza on the Carretera Litoral.", "location": "Puerto Plaza, Carretera Litoral, La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=MARINSA+Puerto+Plaza+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Despacho Santa Fe", "category": "services", "description": "Professional and commercial services at Puerto Plaza on the Carretera Litoral.", "location": "Puerto Plaza, Carretera Litoral, La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Despacho+Santa+Fe+Puerto+Plaza+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Xpress El Salvador", "category": "services", "description": "Business at Puerto Plaza on the Carretera Litoral.", "location": "Puerto Plaza, Carretera Litoral, La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Xpress+El+Salvador+Puerto+Plaza+La+Libertad"},
+    {"town": "libertad", "name": "CityMax El Salvador", "category": "services", "description": "Real estate and property services at Puerto Plaza on the Carretera Litoral.", "location": "Puerto Plaza, Carretera Litoral, La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=CityMax+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Alex Inker Tattoo Studio", "category": "services", "description": "Tattoo studio in La Libertad.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Alex+Inker+Tattoo+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Liberty Tattoo Studio", "category": "services", "description": "Tattoo studio in La Libertad.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Liberty+Tattoo+Studio+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Cerrajería Oscar", "category": "services", "description": "Locksmith in urban La Libertad.", "location": "Urban La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Cerrajeria+Oscar+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Honda – Puerto de La Libertad", "category": "services", "description": "Motorcycle and automotive sales and service, La Libertad branch.", "location": "Puerto de La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Honda+Puerto+de+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Impresión Arte y The Wonder Shop", "category": "services", "description": "Printing and creative retail services in urban La Libertad.", "location": "Urban La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Impresion+Arte+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Óptica Crystal (Malecón)", "category": "services", "description": "Optical services and eyewear on the malecón.", "location": "Malecón, La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Optica+Crystal+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "PAR2 Puerto de La Libertad", "category": "services", "description": "Service business in Puerto de La Libertad.", "location": "Puerto de La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=PAR2+Puerto+de+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Premium Center", "category": "services", "description": "Commercial and professional services in La Libertad.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Premium+Center+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Punto Recarga", "category": "services", "description": "Mobile phone recharge service in La Libertad.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Punto+Recarga+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Rosas Eternas", "category": "services", "description": "Floral arrangements and preserved roses in La Libertad.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Rosas+Eternas+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Salón de Belleza Patty Marinero", "category": "services", "description": "Beauty salon in urban La Libertad.", "location": "Urban La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Salon+de+Belleza+Patty+Marinero+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Hospital de Tablas de Surf", "category": "services", "description": "Surfboard repair near Punta Roca.", "location": "Punta Roca surf area, La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Hospital+de+Tablas+de+Surf+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Piri's Ding Repair", "category": "services", "description": "Surfboard ding repair around Punta Roca.", "location": "Around Punta Roca, La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Piris+Ding+Repair+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Supermercado Don Quijote", "category": "shops", "description": "Supermarket in Puerto de La Libertad.", "location": "Puerto de La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Supermercado+Don+Quijote+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Super Selectos – Plaza El Botón", "category": "shops", "description": "National supermarket chain branch at Plaza El Botón, next to Plaza La Libertad.", "location": "Plaza El Botón, La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Super+Selectos+Plaza+El+Boton+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Super Selectos – Centro Comercial Puerto de La Libertad", "category": "shops", "description": "National supermarket chain branch at Centro Comercial Puerto de La Libertad, on the Carretera Litoral.", "location": "Centro Comercial Puerto de La Libertad, Carretera Litoral, La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Super+Selectos+Centro+Comercial+Puerto+de+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Supermercado Marlene", "category": "shops", "description": "Supermarket in Puerto de La Libertad.", "location": "Puerto de La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Supermercado+Marlene+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Supermercado y Ferretería Chicas", "category": "shops", "description": "Supermarket and hardware store in Puerto de La Libertad.", "location": "Puerto de La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Supermercado+y+Ferreteria+Chicas+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Tienda Sagrada Familia", "category": "shops", "description": "Local store in urban La Libertad.", "location": "Urban La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Tienda+Sagrada+Familia+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Tienda Amalia", "category": "shops", "description": "Local store in urban La Libertad.", "location": "Urban La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Tienda+Amalia+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Tienda Las Gemelas", "category": "shops", "description": "Local store in urban La Libertad.", "location": "Urban La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Tienda+Las+Gemelas+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Tienda y Pastelería Ana Lidia", "category": "shops", "description": "Store and bakery in urban La Libertad.", "location": "Urban La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Tienda+y+Pasteleria+Ana+Lidia+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Tienda La Bendición", "category": "shops", "description": "Local store in urban La Libertad.", "location": "Urban La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Tienda+La+Bendicion+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Tienda Rosita", "category": "shops", "description": "Local store in urban La Libertad.", "location": "Urban La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Tienda+Rosita+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Agroservicio El Agricultor", "category": "shops", "description": "Agricultural supplies in Puerto de La Libertad.", "location": "Puerto de La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Agroservicio+El+Agricultor+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Agroservicio El Campo", "category": "shops", "description": "Agricultural supplies in Puerto de La Libertad.", "location": "Puerto de La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Agroservicio+El+Campo+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Agroservicio El Faro", "category": "shops", "description": "Agricultural supplies in Puerto de La Libertad.", "location": "Puerto de La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Agroservicio+El+Faro+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Agroservicio El Granjero", "category": "shops", "description": "Agricultural supplies in Puerto de La Libertad.", "location": "Puerto de La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Agroservicio+El+Granjero+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Choco Surf Shop", "category": "shops", "description": "Surf shop in La Libertad for boards, gear and beach essentials.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Choco+Surf+Shop+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "Sastrería El Chinay", "category": "shops", "description": "Tailor shop in La Libertad, also offering alterations and repairs.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Sastreria+El+Chinay+La+Libertad+El+Salvador"},
+    {"town": "libertad", "name": "La Esquinita", "category": "shops", "description": "Corner shop for groceries, snacks and essentials in La Libertad.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=La+Esquinita+La+Libertad+El+Salvador"}
   ];
 
   var CATEGORIES = [
@@ -1336,25 +1567,27 @@
       step1_h:"Owners claim their listing", step1_p:"Every business starts unverified. The owner claims it free, all they need is an email, and tells us what's actually true today.",
       step2_h:"Luna confirms it with them", step2_p:"Luna goes back and forth with the owner by email until the details, the photo and the WhatsApp number are right. Then she publishes it.",
       step3_h:"You see what's real", step3_p:"Claimed listings carry a verified stamp. Travellers find a business that's open, reachable and expecting them, and owners get found by anyone searching, people and AI agents alike.",
-      towns_h2:"Towns", towns_p:"One directory for the whole country, built town by town. El Zonte was first, and El Tunco and El Sunzal are live now too.",
+      towns_h2:"Towns", towns_p:"One directory for the whole country, built town by town. El Zonte was first, and El Tunco, El Sunzal and La Libertad are live now too.",
       zonte_card_p:"Bitcoin Beach. A world-class right-hand point break, a small village of hotels, pupuserías, surf schools and shops, on El Salvador's Surf City coast.",
       pill_live:"● Live now", pill_listings:"listings", pill_soon:"Coming soon", pill_soon2:"Coming soon",
       tunco_p:"The Surf City original, hostels, bars and board rentals around La Bocana break.",
       sunzal_p:"The classic point break, surf hotels, villas and beach restaurants along Km 43 to 45, just west of El Tunco.",
+      libertad_p:"The working port town: seafood on the malecón, the pier and Mercado del Mar, Playa La Paz and the Punta Roca point break.",
       berlin_p:"Coffee country in the Usulután highlands, mountain air, hot springs and small-town El Salvador.",
       wl_btn:"Join the waitlist",
-      wl_intro:"Berlín isn't in the directory yet. Join the waitlist and Luna will reach out the moment it opens, so your business can be one of the first listed, free, just like the live towns.",
-      wl_town_other_opt:"Another town, not listed yet",
-      wl_town_other_label:"Which town?",
-      wl_town_other_ph:"Your town's name",
-      wl_contact:"Email or WhatsApp *",
-      wl_contact_ph:"you@email.com or 503 7XXX XXXX",
-      wl_contact_hint:"Whichever is easier. Luna will reach you there when your town opens.",
+      wl_intro:"We are expanding town by town across El Salvador. If your town is not in the directory yet, join the waitlist: tell us where your business is and we will email you when your town goes live. It is free, and your business can be one of the first listed.",
+      wl_town_label:"Town *",
+      wl_town_ph:"Your town's name",
+      wl_email:"Email *",
+      wl_email_ph:"you@email.com",
       wl_submit:"Join the waitlist",
-      wl_err:"Please add your business name and an email or WhatsApp number Luna can reach you on.",
+      wl_err:"Please add your town, your business name and a valid email address.",
       wl_err_send:"Sorry, something went wrong and your waitlist signup wasn't sent. Please try again, or email Luna and she'll add you to the list herself.",
       wl_success_h:"You're on the list!",
-      wl_success_p:"Thanks, Luna has your waitlist signup for {town}. This town isn't live yet, so this isn't a listing claim, she'll reach out as soon as it opens and you can claim your free listing then.",
+      wl_success_p:"Thanks for joining. We will email you as soon as {town} goes live, and then you can claim your free listing. This is a waitlist signup, not a listing claim.",
+      wl_spam_p:"Our email sometimes lands in spam, so please check your spam folder for our message and mark us as not spam.",
+      wl_share_q:"Want your town built sooner? Share this with other businesses in your town. The towns with the most businesses on the waitlist get built next.",
+      wl_share_msg:"Hi! I just joined the Salvador Directory waitlist for my town. Salvador Directory is a free directory putting El Salvador's businesses on the open internet, town by town, verified with their owners. If your town is not live yet, join the waitlist here. The towns with the most businesses on the list get built next: https://salvadordirectory.com/",
       teaser_h2:"Why we're building this",
       teaser_p:"Most of El Salvador's businesses live on WhatsApp and Facebook, which means that to the rest of the world they barely exist online. Our Mission explains the problem we're solving, and why being findable, by people and by AI agents, matters for the whole country.",
       teaser_btn:"Read Our Mission",
@@ -1417,6 +1650,9 @@
       sunzal_aka:"· The classic point break",
       sunzal_intro:"El Sunzal stretches along the headland west of the Río Grande de Sunzal river mouth, between Km 42.5 and Km 45 of the Litoral highway in Tamanique, La Libertad. There is no walkable town centre here: surf hotels, camps, villas and beach restaurants line the road and the shore in a quiet coastal stretch, with El Tunco a short walk east along the beach. The wave is the reason people come, a classic right-hand point break over round cobblestones, long and forgiving, known as the birthplace of Salvadoran surfing. Buses 102A and 80 run along the corridor, cash in small bills is useful, and the nearest ATMs are in El Tunco and Puerto de La Libertad. Every business above was researched locally; each one stays marked unverified until its owner claims it and confirms the details.",
       sunzal_fact1:"Km 42.5 to 45 on the Litoral highway, La Libertad", sunzal_fact2:"Birthplace of Salvadoran surfing", sunzal_fact3:"About 40 minutes from San Salvador",
+      libertad_aka:"· The port town",
+      libertad_intro:"La Libertad is a working port town on El Salvador's Pacific coast, known for its seafood, the pier and the Mercado del Mar food market, the long beach at Playa La Paz, and Punta Roca, a world class right hand point break at the west end of town. The tourist pier was damaged by storm swell in June 2026 and the complex reopened in August 2026. Every business above was researched locally; each one stays marked unverified until its owner claims it and confirms the details.",
+      libertad_fact1:"Puerto de La Libertad, on the Litoral highway", libertad_fact2:"Seafood, the pier and Mercado del Mar", libertad_fact3:"Home of the Punta Roca point break",
       fact1:"Surf City coast, La Libertad", fact2:"Known worldwide as Bitcoin Beach", fact3:"About 45 minutes from San Salvador",
       search_ph:"Search businesses…",
       example_label:"How every listing will look",
@@ -1480,25 +1716,27 @@
       step1_h:"El dueño reclama su ficha", step1_p:"Todo negocio empieza sin verificar. El dueño lo reclama gratis, solo necesita un correo, y nos dice qué es verdad hoy.",
       step2_h:"Luna lo confirma con él", step2_p:"Luna conversa con el dueño por correo hasta que los datos, la foto y el número de WhatsApp estén correctos. Entonces lo publica.",
       step3_h:"Tú ves lo que es real", step3_p:"Las fichas reclamadas llevan el sello de verificadas. El viajero encuentra un negocio abierto, localizable y que lo está esperando, y el dueño es encontrado por cualquiera que busque, personas y agentes de IA por igual.",
-      towns_h2:"Pueblos", towns_p:"Un solo directorio para todo el país, construido pueblo por pueblo. El Zonte fue el primero, y El Tunco y El Sunzal ya están en línea también.",
+      towns_h2:"Pueblos", towns_p:"Un solo directorio para todo el país, construido pueblo por pueblo. El Zonte fue el primero, y El Tunco, El Sunzal y La Libertad ya están en línea también.",
       zonte_card_p:"Bitcoin Beach. Una ola derecha de clase mundial y un pueblo pequeño de hoteles, pupuserías, escuelas de surf y tiendas, en la costa Surf City de El Salvador.",
       pill_live:"● Ya en línea", pill_listings:"fichas", pill_soon:"Muy pronto", pill_soon2:"Muy pronto",
       tunco_p:"El original de Surf City, hostales, bares y alquiler de tablas alrededor de la ola de La Bocana.",
       sunzal_p:"La clásica punta de surf, hoteles, villas y restaurantes frente al mar entre el km 43 y el 45, justo al oeste de El Tunco.",
+      libertad_p:"El pueblo puerto: mariscos en el malecón, el muelle y el Mercado del Mar, Playa La Paz y la punta de Punta Roca.",
       berlin_p:"Tierra de café en las montañas de Usulután, aire fresco, aguas termales y el El Salvador de pueblo pequeño.",
       wl_btn:"Únete a la lista de espera",
-      wl_intro:"Berlín todavía no está en el directorio. Únete a la lista de espera y Luna te avisará en cuanto abra, para que tu negocio sea de los primeros en aparecer, gratis, igual que en los pueblos que ya están en línea.",
-      wl_town_other_opt:"Otro pueblo, que aún no aparece",
-      wl_town_other_label:"¿Qué pueblo?",
-      wl_town_other_ph:"El nombre de tu pueblo",
-      wl_contact:"Correo o WhatsApp *",
-      wl_contact_ph:"tu@correo.com o 503 7XXX XXXX",
-      wl_contact_hint:"Lo que te sea más fácil. Luna te contactará ahí cuando tu pueblo abra.",
+      wl_intro:"Estamos creciendo pueblo por pueblo en todo El Salvador. Si tu pueblo todavía no está en el directorio, únete a la lista de espera: dinos dónde está tu negocio y te escribiremos por correo cuando tu pueblo esté en línea. Es gratis, y tu negocio puede ser de los primeros en aparecer.",
+      wl_town_label:"Pueblo *",
+      wl_town_ph:"El nombre de tu pueblo",
+      wl_email:"Correo electrónico *",
+      wl_email_ph:"tu@correo.com",
       wl_submit:"Unirme a la lista de espera",
-      wl_err:"Agrega el nombre de tu negocio y un correo o un número de WhatsApp donde Luna pueda contactarte.",
+      wl_err:"Agrega tu pueblo, el nombre de tu negocio y un correo electrónico válido.",
       wl_err_send:"Lo sentimos, algo salió mal y tu registro en la lista de espera no se envió. Inténtalo de nuevo, o escríbele a Luna y ella te anota en la lista.",
       wl_success_h:"¡Ya estás en la lista!",
-      wl_success_p:"Gracias, Luna ya tiene tu registro en la lista de espera de {town}. Este pueblo aún no está en línea, así que esto no es un reclamo de ficha: ella te avisará en cuanto abra y entonces podrás reclamar tu ficha gratis.",
+      wl_success_p:"Gracias por unirte. Te escribiremos por correo en cuanto {town} esté en línea, y entonces podrás reclamar tu ficha gratis. Esto es un registro en la lista de espera, no un reclamo de ficha.",
+      wl_spam_p:"Nuestro correo a veces cae en spam, así que revisa tu carpeta de spam y márcanos como no spam.",
+      wl_share_q:"¿Quieres que tu pueblo se construya antes? Comparte esto con otros negocios de tu pueblo. Los pueblos con más negocios en la lista de espera se construyen primero.",
+      wl_share_msg:"¡Hola! Acabo de unirme a la lista de espera de Salvador Directory para mi pueblo. Salvador Directory es un directorio gratuito que está poniendo los negocios de El Salvador en la internet abierta, pueblo por pueblo, verificados con sus dueños. Si tu pueblo todavía no está en línea, únete a la lista de espera aquí. Los pueblos con más negocios en la lista se construyen primero: https://salvadordirectory.com/",
       teaser_h2:"Por qué estamos construyendo esto",
       teaser_p:"La mayoría de los negocios de El Salvador vive en WhatsApp y Facebook, lo que significa que para el resto del mundo casi no existen en línea. Nuestra Misión explica el problema que estamos resolviendo, y por qué ser fáciles de encontrar, para las personas y para los agentes de IA, importa para todo el país.",
       teaser_btn:"Lee Nuestra Misión",
@@ -1561,6 +1799,9 @@
       sunzal_aka:"· La punta clásica",
       sunzal_intro:"El Sunzal se extiende sobre la punta al oeste de la desembocadura del río Grande de Sunzal, entre el km 42,5 y el km 45 de la Carretera del Litoral, en Tamanique, La Libertad. Aquí no hay un centro caminable: los hoteles de surf, campamentos, villas y restaurantes de playa se reparten a lo largo de la carretera y la costa en un tramo tranquilo, con El Tunco a pocos minutos caminando hacia el este por la playa. La ola es la razón de la visita, una clásica punta derecha sobre piedras redondas, larga y noble, conocida como la cuna del surf salvadoreño. Los buses 102A y 80 recorren el corredor, conviene llevar billetes pequeños en efectivo, y los cajeros automáticos más cercanos están en El Tunco y en el Puerto de La Libertad. Cada negocio de arriba fue investigado localmente; cada uno permanece marcado como no verificado hasta que su dueño lo reclame y confirme los datos.",
       sunzal_fact1:"Km 42,5 a 45 de la Carretera del Litoral, La Libertad", sunzal_fact2:"Cuna del surf salvadoreño", sunzal_fact3:"A unos 40 minutos de San Salvador",
+      libertad_aka:"· El pueblo puerto",
+      libertad_intro:"La Libertad es un pueblo puerto activo en la costa del Pacífico de El Salvador, conocido por sus mariscos, el muelle y el Mercado del Mar, la playa larga de Playa La Paz y Punta Roca, una punta derecha de clase mundial en el extremo oeste del pueblo. El muelle turístico sufrió daños por el oleaje de una tormenta en junio de 2026 y el complejo reabrió en agosto de 2026. Cada negocio de arriba fue investigado localmente; cada uno permanece marcado como no verificado hasta que su dueño lo reclame y confirme los datos.",
+      libertad_fact1:"Puerto de La Libertad, sobre la Carretera del Litoral", libertad_fact2:"Mariscos, el muelle y el Mercado del Mar", libertad_fact3:"Casa de la punta de Punta Roca",
       fact1:"Costa Surf City, La Libertad", fact2:"Conocido en todo el mundo como Bitcoin Beach", fact3:"A unos 45 minutos de San Salvador",
       search_ph:"Buscar negocios…",
       example_label:"Así se verá cada ficha",
@@ -1647,6 +1888,8 @@
     if (cc) cc.textContent = townListings("tunco").length;
     var sc = document.getElementById("sunzalCardCount");
     if (sc) sc.textContent = townListings("sunzal").length;
+    var lc = document.getElementById("libertadCardCount");
+    if (lc) lc.textContent = townListings("libertad").length;
     /* Render every town, not just the active one: each town view must carry
        its tabs and cards from first load, the way El Zonte always has. */
     Object.keys(TOWNS).forEach(function(town){ renderTown(town); });
@@ -1660,17 +1903,18 @@
   document.getElementById("langEs").addEventListener("click", function(){ setLang("es"); });
 
   /* ---------- routing ---------- */
-  var views = { home: document.getElementById("view-home"), zonte: document.getElementById("view-zonte"), tunco: document.getElementById("view-tunco"), sunzal: document.getElementById("view-sunzal"), mission: document.getElementById("view-mission"), claim: document.getElementById("view-claim") };
+  var views = { home: document.getElementById("view-home"), zonte: document.getElementById("view-zonte"), tunco: document.getElementById("view-tunco"), sunzal: document.getElementById("view-sunzal"), libertad: document.getElementById("view-libertad"), mission: document.getElementById("view-mission"), claim: document.getElementById("view-claim") };
   function route(){
     var h = location.hash || "#/";
     var name = "home";
     if (h.indexOf("#/el-zonte") === 0) name = "zonte";
     else if (h.indexOf("#/el-tunco") === 0) name = "tunco";
     else if (h.indexOf("#/el-sunzal") === 0) name = "sunzal";
+    else if (h.indexOf("#/la-libertad") === 0) name = "libertad";
     else if (h.indexOf("#/mission") === 0) name = "mission";
     else if (h.indexOf("#/claim") === 0) name = "claim";
     Object.keys(views).forEach(function(k){ views[k].hidden = k !== name; });
-    if (name === "zonte" || name === "tunco" || name === "sunzal"){ activeTown = name; renderTown(name); }
+    if (name === "zonte" || name === "tunco" || name === "sunzal" || name === "libertad"){ activeTown = name; renderTown(name); }
     document.querySelectorAll("[data-nav]").forEach(function(a){
       if (a.getAttribute("data-nav") === name) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
@@ -1683,13 +1927,15 @@
   var TOWNS = {
     zonte: { name: "El Zonte", tabs: "catTabs",  area: "listingArea",  search: "listingSearch" },
     tunco: { name: "El Tunco", tabs: "catTabsT", area: "listingAreaT", search: "listingSearchT" },
-    sunzal: { name: "El Sunzal", tabs: "catTabsS", area: "listingAreaS", search: "listingSearchS" }
+    sunzal: { name: "El Sunzal", tabs: "catTabsS", area: "listingAreaS", search: "listingSearchS" },
+    libertad: { name: "La Libertad", tabs: "catTabsL", area: "listingAreaL", search: "listingSearchL" }
   };
   var activeTown = "zonte";
   var townState = {
     zonte: { cat: "hotels", q: "" },
     tunco: { cat: "hotels", q: "" },
-    sunzal: { cat: "hotels", q: "" }
+    sunzal: { cat: "hotels", q: "" },
+    libertad: { cat: "hotels", q: "" }
   };
 
   function townListings(town){
@@ -2039,15 +2285,18 @@
       });
   });
 
-  /* ---------- waitlist (coming-soon towns) ----------
+  /* ---------- waitlist (El Salvador-wide) ----------
      Separate from the claim flow: the claim form is only for towns
-     that are already live. A waitlist signup goes into the same
-     registros table Luna already reads, but every field marks it
-     clearly as a WAITLIST signup for a town that is NOT live yet:
-     categoria "Lista de espera", tier "Waitlist", and a marker tag
-     at the front of the description. Any future coming-soon town
-     gets the same treatment by copying the waitlist block in its
-     card with its own data-town. */
+     that are already live. The waitlist is general, for any town in
+     El Salvador that is not live yet: the person types their own
+     town, their business name and their email (email only, no
+     WhatsApp field). A waitlist signup goes into the same registros
+     table Luna already reads, but every field marks it clearly as a
+     WAITLIST signup for a town that is NOT live yet: categoria
+     "Lista de espera", tier "Waitlist", and a marker tag at the
+     front of the description carrying the typed town. A toggle can
+     pre-fill the town (the Berlín card passes "Berlín"); a toggle
+     with no pre-fill opens the form with the town field empty. */
   document.querySelectorAll("[data-waitlist-toggle]").forEach(function(toggle){
     var card = toggle.closest(".town-soon");
     var wlForm = card ? card.querySelector("[data-waitlist-form]") : null;
@@ -2057,8 +2306,11 @@
       wlForm.hidden = !open;
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
       if (open){
-        var bizInput = wlForm.querySelector("[data-wl-biz]");
-        if (bizInput) bizInput.focus();
+        var townInput = wlForm.querySelector("[data-wl-town]");
+        var prefill = toggle.getAttribute("data-wl-prefill") || "";
+        if (townInput && !townInput.value.trim() && prefill) townInput.value = prefill;
+        var focusTarget = (townInput && townInput.value.trim()) ? wlForm.querySelector("[data-wl-biz]") : townInput;
+        if (focusTarget) focusTarget.focus();
       }
     });
   });
@@ -2068,26 +2320,15 @@
     var toggle = card.querySelector("[data-waitlist-toggle]");
     var done = card.querySelector("[data-wl-done]");
     var errBox = wlForm.querySelector("[data-wl-error]");
-    var townSel = wlForm.querySelector("[data-wl-town]");
-    var otherRow = wlForm.querySelector("[data-wl-town-other-row]");
-    var otherInput = wlForm.querySelector("[data-wl-town-other]");
-    townSel.addEventListener("change", function(){
-      var isOther = townSel.value === "__other";
-      otherRow.hidden = !isOther;
-      if (isOther) otherInput.focus();
-    });
 
     wlForm.addEventListener("submit", function(e){
       e.preventDefault();
       errBox.hidden = true;
-      var defaultTown = wlForm.getAttribute("data-town") || "";
-      var town = townSel.value === "__other" ? otherInput.value.trim() : (townSel.value || defaultTown);
+      var town = wlForm.querySelector("[data-wl-town]").value.trim();
       var biz = wlForm.querySelector("[data-wl-biz]").value.trim();
-      var contact = wlForm.querySelector("[data-wl-contact]").value.trim();
-      var isEmail = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(contact);
-      var waDigits = contact.replace(/[^\d]/g, "");
-      var isWa = !isEmail && waDigits.length >= 8 && waDigits.length <= 15;
-      if (!town || !biz || (!isEmail && !isWa)){
+      var email = wlForm.querySelector("[data-wl-email]").value.trim();
+      var isEmail = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email);
+      if (!town || !biz || !isEmail){
         errBox.textContent = t("wl_err"); errBox.hidden = false;
         errBox.scrollIntoView({ behavior:"smooth", block:"center" });
         return;
@@ -2095,15 +2336,15 @@
       var btn = wlForm.querySelector("[data-wl-submit]");
       btn.disabled = true; btn.textContent = t("sending");
 
-      var marker = "[WAITLIST / LISTA DE ESPERA — " + town + ": pueblo aún no publicado, NO es un reclamo de ficha / town not live yet, NOT a claim]";
+      var marker = "[WAITLIST / LISTA DE ESPERA: " + town + ": pueblo aún no publicado, NO es un reclamo de ficha / town not live yet, NOT a claim]";
       var row = {
         nombre: biz,
         categoria: "Lista de espera",
-        whatsapp: isWa ? waDigits : null,
+        whatsapp: null,
         descripcion: marker,
         direccion: null,
         horario: null,
-        email: isEmail ? contact : null,
+        email: email,
         nombre_contacto: "Lista de espera",
         apellido_contacto: null,
         tier: "Waitlist",
@@ -2120,7 +2361,12 @@
         };
         return insertRow(core);
       }).then(function(){
-        done.innerHTML = "<h4>" + esc(t("wl_success_h")) + "</h4><p>" + esc(t("wl_success_p").replace("{town}", town)) + "</p>";
+        var waSvg = '<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35ZM12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.82 9.82 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.83 9.83 0 0 1 9.88 9.89c0 5.45-4.44 9.88-9.89 9.88Zm8.42-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.47-8.4Z"/></svg>';
+        var html = "<h4>" + esc(t("wl_success_h")) + "</h4>";
+        html += "<p>" + esc(t("wl_success_p").replace("{town}", town)) + "</p>";
+        html += '<p class="spam-note">' + esc(t("wl_spam_p")) + "</p>";
+        html += '<div class="share-ask"><p>' + esc(t("wl_share_q")) + '</p><a class="btn btn-wa" href="https://wa.me/?text=' + encodeURIComponent(t("wl_share_msg")) + '" target="_blank" rel="noopener">' + waSvg + "<span>" + esc(t("mission_speed_share")) + "</span></a></div>";
+        done.innerHTML = html;
         done.hidden = false;
         wlForm.hidden = true;
         toggle.hidden = true;
