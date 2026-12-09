@@ -231,6 +231,16 @@
       .town-soon h3{ margin:0; font-size:1.2rem; }
       .town-soon p{ margin:0; color:var(--ink-soft); font-size:.95rem; }
 
+      /* ---------- waitlist (coming-soon towns) ---------- */
+      .waitlist{ margin-top:8px; border-top:1px dashed var(--line); padding-top:14px; }
+      .waitlist-form{ margin-top:14px; display:flex; flex-direction:column; }
+      .waitlist-form .f-row{ margin-bottom:14px; }
+      .waitlist-form .wl-intro{ margin:0 0 14px; }
+      .waitlist-form .form-status{ margin:0 0 14px; }
+      .waitlist-form .btn-submit{ font-size:1rem; padding:12px; }
+      .waitlist-done h4{ margin:0 0 6px; font-size:1.12rem; font-family:"Bricolage Grotesque",sans-serif; }
+      .waitlist-done p{ margin:0; }
+
       .luna-band{ background:var(--blue-deep); color:#eaf3fb; border-radius:20px; overflow:hidden; display:grid; grid-template-columns:300px 1fr; }
       @media (prefers-color-scheme: dark){ .luna-band{ background:#0d2c49; } }
       .luna-band .luna-img{ background:#eef1f3; display:flex; align-items:flex-end; justify-content:center; }
@@ -473,32 +483,6 @@
         <section class="block">
           <div class="wrap">
             <div class="sec-head">
-              <h2 data-i18n="how_h2">Verified means we are really here</h2>
-              <p data-i18n="how_p">Verified means the owner confirmed their business is real and keeps its details current. When every business does that, El Salvador shows up to travellers, and to the AI agents helping them plan, as one organized, up to date place they can trust.</p>
-            </div>
-            <div class="steps">
-              <div class="step">
-                <div class="num">1</div>
-                <h3 data-i18n="step1_h">Owners claim their listing</h3>
-                <p data-i18n="step1_p">Every business starts unverified. The owner claims it free, all they need is an email, and tells us what's actually true today.</p>
-              </div>
-              <div class="step">
-                <div class="num">2</div>
-                <h3 data-i18n="step2_h">Luna confirms it with them</h3>
-                <p data-i18n="step2_p">Luna goes back and forth with the owner by email until the details, the photo and the WhatsApp number are right, then she publishes it.</p>
-              </div>
-              <div class="step">
-                <div class="num">3</div>
-                <h3 data-i18n="step3_h">You see what's real</h3>
-                <p data-i18n="step3_p">Claimed listings carry a verified stamp. Travellers find a business that's open, reachable and expecting them, and owners get found by anyone searching, people and AI agents alike.</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section class="block tight" style="padding-top:0">
-          <div class="wrap">
-            <div class="sec-head">
               <h2 data-i18n="towns_h2">Towns</h2>
               <p data-i18n="towns_p">One directory for the whole country, built town by town. El Zonte was first, and El Tunco and El Sunzal are live now too.</p>
             </div>
@@ -531,6 +515,61 @@
                 <h3>Berlín</h3>
                 <p data-i18n="berlin_p">Coffee country in the Usulután highlands, mountain air, hot springs and small-town El Salvador.</p>
                 <span class="pill pill-soon" data-i18n="pill_soon2">Coming soon</span>
+                <div class="waitlist">
+                  <button type="button" class="btn btn-ghost btn-sm" data-waitlist-toggle aria-expanded="false" aria-controls="waitlistFormBerlin" data-i18n="wl_btn">Join the waitlist</button>
+                  <form class="waitlist-form" id="waitlistFormBerlin" data-waitlist-form data-town="Berlín" hidden novalidate>
+                    <p class="wl-intro" data-i18n="wl_intro">Berlín isn't in the directory yet. Join the waitlist and Luna will reach out the moment it opens, so your business can be one of the first listed, free, just like the live towns.</p>
+                    <div class="form-status error" data-wl-error hidden></div>
+                    <div class="f-row">
+                      <label class="f-label" for="wlTownBerlin" data-i18n="f_town">Town</label>
+                      <select id="wlTownBerlin" data-wl-town>
+                        <option value="Berlín" selected>Berlín</option>
+                        <option value="__other" data-i18n="wl_town_other_opt">Another town, not listed yet</option>
+                      </select>
+                    </div>
+                    <div class="f-row" data-wl-town-other-row hidden>
+                      <label class="f-label" for="wlTownOtherBerlin" data-i18n="wl_town_other_label">Which town?</label>
+                      <input type="text" id="wlTownOtherBerlin" data-wl-town-other data-i18n-ph="wl_town_other_ph" placeholder="Your town's name" />
+                    </div>
+                    <div class="f-row">
+                      <label class="f-label" for="wlBizBerlin" data-i18n="f_biz">Business name *</label>
+                      <input type="text" id="wlBizBerlin" data-wl-biz autocomplete="organization" required />
+                    </div>
+                    <div class="f-row">
+                      <label class="f-label" for="wlContactBerlin" data-i18n="wl_contact">Email or WhatsApp *</label>
+                      <input type="text" id="wlContactBerlin" data-wl-contact autocomplete="email" data-i18n-ph="wl_contact_ph" placeholder="you@email.com or 503 7XXX XXXX" required />
+                      <p class="f-hint" data-i18n="wl_contact_hint">Whichever is easier. Luna will reach you there when your town opens.</p>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-submit" data-wl-submit data-i18n="wl_submit">Join the waitlist</button>
+                  </form>
+                  <div class="waitlist-done" data-wl-done hidden></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="block tight" style="padding-top:0">
+          <div class="wrap">
+            <div class="sec-head">
+              <h2 data-i18n="how_h2">Verified means we are really here</h2>
+              <p data-i18n="how_p">Verified means the owner confirmed their business is real and keeps its details current. When every business does that, El Salvador shows up to travellers, and to the AI agents helping them plan, as one organized, up to date place they can trust.</p>
+            </div>
+            <div class="steps">
+              <div class="step">
+                <div class="num">1</div>
+                <h3 data-i18n="step1_h">Owners claim their listing</h3>
+                <p data-i18n="step1_p">Every business starts unverified. The owner claims it free, all they need is an email, and tells us what's actually true today.</p>
+              </div>
+              <div class="step">
+                <div class="num">2</div>
+                <h3 data-i18n="step2_h">Luna confirms it with them</h3>
+                <p data-i18n="step2_p">Luna goes back and forth with the owner by email until the details, the photo and the WhatsApp number are right, then she publishes it.</p>
+              </div>
+              <div class="step">
+                <div class="num">3</div>
+                <h3 data-i18n="step3_h">You see what's real</h3>
+                <p data-i18n="step3_p">Claimed listings carry a verified stamp. Travellers find a business that's open, reachable and expecting them, and owners get found by anyone searching, people and AI agents alike.</p>
               </div>
             </div>
           </div>
@@ -1301,6 +1340,19 @@
       tunco_p:"The Surf City original, hostels, bars and board rentals around La Bocana break.",
       sunzal_p:"The classic point break, surf hotels, villas and beach restaurants along Km 43 to 45, just west of El Tunco.",
       berlin_p:"Coffee country in the Usulután highlands, mountain air, hot springs and small-town El Salvador.",
+      wl_btn:"Join the waitlist",
+      wl_intro:"Berlín isn't in the directory yet. Join the waitlist and Luna will reach out the moment it opens, so your business can be one of the first listed, free, just like the live towns.",
+      wl_town_other_opt:"Another town, not listed yet",
+      wl_town_other_label:"Which town?",
+      wl_town_other_ph:"Your town's name",
+      wl_contact:"Email or WhatsApp *",
+      wl_contact_ph:"you@email.com or 503 7XXX XXXX",
+      wl_contact_hint:"Whichever is easier. Luna will reach you there when your town opens.",
+      wl_submit:"Join the waitlist",
+      wl_err:"Please add your business name and an email or WhatsApp number Luna can reach you on.",
+      wl_err_send:"Sorry, something went wrong and your waitlist signup wasn't sent. Please try again, or email Luna and she'll add you to the list herself.",
+      wl_success_h:"You're on the list!",
+      wl_success_p:"Thanks, Luna has your waitlist signup for {town}. This town isn't live yet, so this isn't a listing claim, she'll reach out as soon as it opens and you can claim your free listing then.",
       teaser_h2:"Why we're building this",
       teaser_p:"Most of El Salvador's businesses live on WhatsApp and Facebook, which means that to the rest of the world they barely exist online. Our Mission explains the problem we're solving, and why being findable, by people and by AI agents, matters for the whole country.",
       teaser_btn:"Read Our Mission",
@@ -1431,6 +1483,19 @@
       tunco_p:"El original de Surf City, hostales, bares y alquiler de tablas alrededor de la ola de La Bocana.",
       sunzal_p:"La clásica punta de surf, hoteles, villas y restaurantes frente al mar entre el km 43 y el 45, justo al oeste de El Tunco.",
       berlin_p:"Tierra de café en las montañas de Usulután, aire fresco, aguas termales y el El Salvador de pueblo pequeño.",
+      wl_btn:"Únete a la lista de espera",
+      wl_intro:"Berlín todavía no está en el directorio. Únete a la lista de espera y Luna te avisará en cuanto abra, para que tu negocio sea de los primeros en aparecer, gratis, igual que en los pueblos que ya están en línea.",
+      wl_town_other_opt:"Otro pueblo, que aún no aparece",
+      wl_town_other_label:"¿Qué pueblo?",
+      wl_town_other_ph:"El nombre de tu pueblo",
+      wl_contact:"Correo o WhatsApp *",
+      wl_contact_ph:"tu@correo.com o 503 7XXX XXXX",
+      wl_contact_hint:"Lo que te sea más fácil. Luna te contactará ahí cuando tu pueblo abra.",
+      wl_submit:"Unirme a la lista de espera",
+      wl_err:"Agrega el nombre de tu negocio y un correo o un número de WhatsApp donde Luna pueda contactarte.",
+      wl_err_send:"Lo sentimos, algo salió mal y tu registro en la lista de espera no se envió. Inténtalo de nuevo, o escríbele a Luna y ella te anota en la lista.",
+      wl_success_h:"¡Ya estás en la lista!",
+      wl_success_p:"Gracias, Luna ya tiene tu registro en la lista de espera de {town}. Este pueblo aún no está en línea, así que esto no es un reclamo de ficha: ella te avisará en cuanto abra y entonces podrás reclamar tu ficha gratis.",
       teaser_h2:"Por qué estamos construyendo esto",
       teaser_p:"La mayoría de los negocios de El Salvador vive en WhatsApp y Facebook, lo que significa que para el resto del mundo casi no existen en línea. Nuestra Misión explica el problema que estamos resolviendo, y por qué ser fáciles de encontrar, para las personas y para los agentes de IA, importa para todo el país.",
       teaser_btn:"Lee Nuestra Misión",
@@ -1966,6 +2031,109 @@
         errBox.hidden = false;
         errBox.scrollIntoView({ behavior:"smooth", block:"center" });
       });
+  });
+
+  /* ---------- waitlist (coming-soon towns) ----------
+     Separate from the claim flow: the claim form is only for towns
+     that are already live. A waitlist signup goes into the same
+     registros table Luna already reads, but every field marks it
+     clearly as a WAITLIST signup for a town that is NOT live yet:
+     categoria "Lista de espera", tier "Waitlist", and a marker tag
+     at the front of the description. Any future coming-soon town
+     gets the same treatment by copying the waitlist block in its
+     card with its own data-town. */
+  document.querySelectorAll("[data-waitlist-toggle]").forEach(function(toggle){
+    var card = toggle.closest(".town-soon");
+    var wlForm = card ? card.querySelector("[data-waitlist-form]") : null;
+    if (!wlForm) return;
+    toggle.addEventListener("click", function(){
+      var open = wlForm.hidden;
+      wlForm.hidden = !open;
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      if (open){
+        var bizInput = wlForm.querySelector("[data-wl-biz]");
+        if (bizInput) bizInput.focus();
+      }
+    });
+  });
+
+  document.querySelectorAll("[data-waitlist-form]").forEach(function(wlForm){
+    var card = wlForm.closest(".town-soon");
+    var toggle = card.querySelector("[data-waitlist-toggle]");
+    var done = card.querySelector("[data-wl-done]");
+    var errBox = wlForm.querySelector("[data-wl-error]");
+    var townSel = wlForm.querySelector("[data-wl-town]");
+    var otherRow = wlForm.querySelector("[data-wl-town-other-row]");
+    var otherInput = wlForm.querySelector("[data-wl-town-other]");
+    townSel.addEventListener("change", function(){
+      var isOther = townSel.value === "__other";
+      otherRow.hidden = !isOther;
+      if (isOther) otherInput.focus();
+    });
+
+    wlForm.addEventListener("submit", function(e){
+      e.preventDefault();
+      errBox.hidden = true;
+      var defaultTown = wlForm.getAttribute("data-town") || "";
+      var town = townSel.value === "__other" ? otherInput.value.trim() : (townSel.value || defaultTown);
+      var biz = wlForm.querySelector("[data-wl-biz]").value.trim();
+      var contact = wlForm.querySelector("[data-wl-contact]").value.trim();
+      var isEmail = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(contact);
+      var waDigits = contact.replace(/[^\d]/g, "");
+      var isWa = !isEmail && waDigits.length >= 8 && waDigits.length <= 15;
+      if (!town || !biz || (!isEmail && !isWa)){
+        errBox.textContent = t("wl_err"); errBox.hidden = false;
+        errBox.scrollIntoView({ behavior:"smooth", block:"center" });
+        return;
+      }
+      var btn = wlForm.querySelector("[data-wl-submit]");
+      btn.disabled = true; btn.textContent = t("sending");
+
+      var marker = "[WAITLIST / LISTA DE ESPERA — " + town + ": pueblo aún no publicado, NO es un reclamo de ficha / town not live yet, NOT a claim]";
+      var row = {
+        nombre: biz,
+        categoria: "Lista de espera",
+        whatsapp: isWa ? waDigits : null,
+        descripcion: marker,
+        direccion: null,
+        horario: null,
+        email: isEmail ? contact : null,
+        nombre_contacto: "Lista de espera",
+        apellido_contacto: null,
+        tier: "Waitlist",
+        negocio_existente: "",
+        foto_url: null
+      };
+      insertRow(row).catch(function(){
+        /* fall back to the core columns, marker still leads the description */
+        var core = {
+          nombre: row.nombre, categoria: row.categoria, whatsapp: row.whatsapp,
+          descripcion: row.descripcion, direccion: null, horario: null,
+          email: row.email, nombre_contacto: row.nombre_contacto,
+          apellido_contacto: null, foto_url: null
+        };
+        return insertRow(core);
+      }).then(function(){
+        done.innerHTML = "<h4>" + esc(t("wl_success_h")) + "</h4><p>" + esc(t("wl_success_p").replace("{town}", town)) + "</p>";
+        done.hidden = false;
+        wlForm.hidden = true;
+        toggle.hidden = true;
+        done.scrollIntoView({ behavior:"smooth", block:"center" });
+      }).catch(function(){
+        btn.disabled = false; btn.textContent = t("wl_submit");
+        errBox.innerHTML = "";
+        errBox.textContent = t("wl_err_send");
+        var mailBtn = document.createElement("a");
+        mailBtn.className = "btn btn-primary btn-sm";
+        mailBtn.href = "mailto:letlunadoit@gmail.com";
+        mailBtn.textContent = t("email_btn");
+        mailBtn.style.marginTop = "12px";
+        errBox.appendChild(document.createElement("br"));
+        errBox.appendChild(mailBtn);
+        errBox.hidden = false;
+        errBox.scrollIntoView({ behavior:"smooth", block:"center" });
+      });
+    });
   });
 
   /* ---------- back to top ---------- */
