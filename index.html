@@ -254,6 +254,9 @@
       }
       @media (prefers-color-scheme: dark){ .waitlist-done .spam-note{ background:#3d2c10; color:#f0cd8d; border-color:#6b4a17; } }
       .waitlist-done .share-ask{ margin-top:16px; padding-top:14px; border-top:1px solid var(--line); }
+      .waitlist-block{ margin-top:22px; border:1.5px solid var(--line); border-radius:16px; background:var(--surface); padding:20px 22px; }
+      .waitlist-block h3{ margin:0 0 6px; font-size:1.25rem; font-family:"Bricolage Grotesque",sans-serif; }
+      .waitlist-block > p{ margin:0 0 14px; color:var(--ink-soft); max-width:44em; }
       .waitlist-done .share-ask p{ font-weight:600; margin:0 0 12px; }
 
       .luna-band{ background:var(--blue-deep); color:#eaf3fb; border-radius:20px; overflow:hidden; display:grid; grid-template-columns:300px 1fr; }
@@ -467,6 +470,8 @@
           <a href="#/el-tunco" data-nav="tunco">El Tunco</a>
           <a href="#/el-sunzal" data-nav="sunzal">El Sunzal</a>
           <a href="#/la-libertad" data-nav="libertad">La Libertad</a>
+          <a href="#/berlin" data-nav="berlin">Berlín</a>
+          <a href="#/el-cuco" data-nav="cuco">El Cuco</a>
           <a href="#/mission" data-nav="mission" data-i18n="nav_mission">Our Mission</a>
           <a href="#/claim" data-nav="claim" data-i18n="nav_claim">Add / claim your business</a>
         </nav>
@@ -502,7 +507,7 @@
           <div class="wrap">
             <div class="sec-head">
               <h2 data-i18n="towns_h2">Towns</h2>
-              <p data-i18n="towns_p">One directory for the whole country, built town by town. El Zonte was first, and El Tunco and El Sunzal are live now too.</p>
+              <p data-i18n="towns_p">One directory for the whole country, built town by town. El Zonte was first, and El Tunco, El Sunzal, La Libertad, Berlín and El Cuco are live now too.</p>
             </div>
             <div class="town-grid">
               <a class="town-card" href="#/el-zonte">
@@ -536,32 +541,43 @@
                   <span class="pill pill-live"><span data-i18n="pill_live">● Live now</span> · <span id="libertadCardCount">176</span> <span data-i18n="pill_listings">listings</span></span>
                 </div>
               </a>
-              <div class="town-soon">
-                <h3>Berlín</h3>
-                <p data-i18n="berlin_p">Coffee country in the Usulután highlands, mountain air, hot springs and small-town El Salvador.</p>
-                <span class="pill pill-soon" data-i18n="pill_soon2">Coming soon</span>
-                <div class="waitlist">
-                  <button type="button" class="btn btn-ghost btn-sm" data-waitlist-toggle data-wl-prefill="Berlín" aria-expanded="false" aria-controls="waitlistForm" data-i18n="wl_btn">Join the waitlist</button>
-                  <form class="waitlist-form" id="waitlistForm" data-waitlist-form hidden novalidate>
-                    <p class="wl-intro" data-i18n="wl_intro">We are expanding town by town across El Salvador. If your town is not in the directory yet, join the waitlist: tell us where your business is and we will email you when your town goes live. It is free, and your business can be one of the first listed.</p>
-                    <div class="form-status error" data-wl-error hidden></div>
-                    <div class="f-row">
-                      <label class="f-label" for="wlTown" data-i18n="wl_town_label">Town *</label>
-                      <input type="text" id="wlTown" data-wl-town autocomplete="address-level2" data-i18n-ph="wl_town_ph" placeholder="Your town's name" required />
-                    </div>
-                    <div class="f-row">
-                      <label class="f-label" for="wlBiz" data-i18n="f_biz">Business name *</label>
-                      <input type="text" id="wlBiz" data-wl-biz autocomplete="organization" required />
-                    </div>
-                    <div class="f-row">
-                      <label class="f-label" for="wlEmail" data-i18n="wl_email">Email *</label>
-                      <input type="email" id="wlEmail" data-wl-email autocomplete="email" data-i18n-ph="wl_email_ph" placeholder="you@email.com" required />
-                    </div>
-                    <button type="submit" class="btn btn-primary btn-submit" data-wl-submit data-i18n="wl_submit">Join the waitlist</button>
-                  </form>
-                  <div class="waitlist-done" data-wl-done hidden></div>
+              <a class="town-card" href="#/berlin">
+                <div class="tc-body">
+                  <h3>Berlín</h3>
+                  <p data-i18n="berlin_p">Coffee country in the Usulután highlands, mountain air, hot springs and small-town El Salvador.</p>
+                  <span class="pill pill-live"><span data-i18n="pill_live">● Live now</span> · <span id="berlinCardCount">6</span> <span data-i18n="pill_listings">listings</span></span>
                 </div>
-              </div>
+              </a>
+              <a class="town-card" href="#/el-cuco">
+                <div class="tc-body">
+                  <h3>El Cuco</h3>
+                  <p data-i18n="cuco_p">The eastern beach town: a long dark-sand beach, seafood ranchos and the surf resorts of Playa Las Flores, in San Miguel.</p>
+                  <span class="pill pill-live"><span data-i18n="pill_live">● Live now</span> · <span id="cucoCardCount">42</span> <span data-i18n="pill_listings">listings</span></span>
+                </div>
+              </a>
+            </div>
+            <div class="waitlist-block wl-wrap">
+              <h3 data-i18n="wl_block_h">Your town is not here yet?</h3>
+              <p data-i18n="wl_block_p">We are adding towns across El Salvador one at a time. If yours is not in the directory yet, join the waitlist and we will email you when it goes live.</p>
+              <button type="button" class="btn btn-ghost btn-sm" data-waitlist-toggle aria-expanded="false" aria-controls="waitlistForm" data-i18n="wl_btn">Join the waitlist</button>
+              <form class="waitlist-form" id="waitlistForm" data-waitlist-form hidden novalidate>
+                <p class="wl-intro" data-i18n="wl_intro">We are expanding town by town across El Salvador. If your town is not in the directory yet, join the waitlist: tell us where your business is and we will email you when your town goes live. It is free, and your business can be one of the first listed.</p>
+                <div class="form-status error" data-wl-error hidden></div>
+                <div class="f-row">
+                  <label class="f-label" for="wlTown" data-i18n="wl_town_label">Town *</label>
+                  <input type="text" id="wlTown" data-wl-town autocomplete="address-level2" data-i18n-ph="wl_town_ph" placeholder="Your town's name" required />
+                </div>
+                <div class="f-row">
+                  <label class="f-label" for="wlBiz" data-i18n="f_biz">Business name *</label>
+                  <input type="text" id="wlBiz" data-wl-biz autocomplete="organization" required />
+                </div>
+                <div class="f-row">
+                  <label class="f-label" for="wlEmail" data-i18n="wl_email">Email *</label>
+                  <input type="email" id="wlEmail" data-wl-email autocomplete="email" data-i18n-ph="wl_email_ph" placeholder="you@email.com" required />
+                </div>
+                <button type="submit" class="btn btn-primary btn-submit" data-wl-submit data-i18n="wl_submit">Join the waitlist</button>
+              </form>
+              <div class="waitlist-done" data-wl-done hidden></div>
             </div>
           </div>
         </section>
@@ -740,6 +756,62 @@
         </div>
       </div>
 
+      <!-- ================= BERLÍN ================= -->
+      <div class="view" id="view-berlin" hidden>
+        <div class="wrap">
+          <section class="town-hero">
+            <h1>Berlín <span class="aka" data-i18n="berlin_aka">· The Usulután highlands</span></h1>
+            <div class="fact-row">
+              <span class="fact" data-i18n="berlin_fact1">Usulután highlands, about 1,000 to 1,200 m up</span>
+              <span class="fact" data-i18n="berlin_fact2">Coffee country, near the town of Alegría</span>
+              <span class="fact" data-i18n="berlin_fact3">Cool mountain air, a change from the coast</span>
+            </div>
+          </section>
+
+          <div class="toolbar">
+            <div class="tabs" role="tablist" aria-label="Categories" id="catTabsB"></div>
+            <div class="searchbox">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+              <input type="search" id="listingSearchB" data-i18n-ph="search_ph" placeholder="Search businesses…" aria-label="Search businesses" />
+            </div>
+          </div>
+
+          <div id="listingAreaB"></div>
+
+          <aside class="town-about">
+            <p data-i18n="berlin_intro">Berlín is a coffee town in the Usulután highlands of eastern El Salvador, sitting about 1,000 to 1,200 metres up, where the mountain air stays cool and coffee grows on the slopes around town. The Parque Central anchors the centre, and the Mirador de Berlín looks out over the valleys below. The smaller town of Alegría, known for its lagoon, is a short drive away. Every business above was researched locally; each one stays marked unverified until its owner claims it and confirms the details.</p>
+          </aside>
+        </div>
+      </div>
+
+      <!-- ================= EL CUCO ================= -->
+      <div class="view" id="view-cuco" hidden>
+        <div class="wrap">
+          <section class="town-hero">
+            <h1>El Cuco <span class="aka" data-i18n="cuco_aka">· The eastern beach</span></h1>
+            <div class="fact-row">
+              <span class="fact" data-i18n="cuco_fact1">Chirilagua, San Miguel, eastern El Salvador</span>
+              <span class="fact" data-i18n="cuco_fact2">Playa Las Flores and its right-hand point break</span>
+              <span class="fact" data-i18n="cuco_fact3">No banks or ATMs in town, the nearest are in San Miguel</span>
+            </div>
+          </section>
+
+          <div class="toolbar">
+            <div class="tabs" role="tablist" aria-label="Categories" id="catTabsC"></div>
+            <div class="searchbox">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+              <input type="search" id="listingSearchC" data-i18n-ph="search_ph" placeholder="Search businesses…" aria-label="Search businesses" />
+            </div>
+          </div>
+
+          <div id="listingAreaC"></div>
+
+          <aside class="town-about">
+            <p data-i18n="cuco_intro">El Cuco is a beach town in Chirilagua, San Miguel, in eastern El Salvador, built along a long dark-sand beach lined with seafood ranchos. Most visitors come from San Miguel and the east, especially on weekends. Just west of town, Playa Las Flores wraps around a right-hand point break, with surf resorts set above the cove. There are no banks or ATMs in El Cuco, so bring cash; the nearest are in San Miguel. Every business above was researched locally; each one stays marked unverified until its owner claims it and confirms the details.</p>
+          </aside>
+        </div>
+      </div>
+
       <!-- ================= OUR MISSION ================= -->
       <div class="view" id="view-mission" hidden>
         <div class="wrap">
@@ -884,6 +956,8 @@
                         <option value="El Tunco">El Tunco</option>
                         <option value="El Sunzal">El Sunzal</option>
                         <option value="La Libertad">La Libertad</option>
+                        <option value="Berlín">Berlín</option>
+                        <option value="El Cuco">El Cuco</option>
                         <option value="" disabled data-i18n="f_town_soon">More towns coming soon</option>
                       </select>
                     </div>
@@ -1042,7 +1116,7 @@
           <p><strong data-i18n="foot_owners">Business owners</strong><br />
           <span data-i18n="foot_contact">Questions, updates, photos:</span></p>
           <p><a class="btn btn-primary btn-sm" href="mailto:letlunadoit@gmail.com" data-i18n="email_btn">Email Luna</a> <span>· Let Luna Do It</span></p>
-          <p><a href="#/el-zonte">El Zonte</a> · <a href="#/el-tunco">El Tunco</a> · <a href="#/el-sunzal">El Sunzal</a> · <a href="#/la-libertad">La Libertad</a> · <a href="#/mission" data-i18n="nav_mission2">Our Mission</a> · <a href="#/claim" data-i18n="nav_claim2">Add / claim your business</a></p>
+          <p><a href="#/el-zonte">El Zonte</a> · <a href="#/el-tunco">El Tunco</a> · <a href="#/el-sunzal">El Sunzal</a> · <a href="#/la-libertad">La Libertad</a> · <a href="#/berlin">Berlín</a> · <a href="#/el-cuco">El Cuco</a> · <a href="#/mission" data-i18n="nav_mission2">Our Mission</a> · <a href="#/claim" data-i18n="nav_claim2">Add / claim your business</a></p>
         </div>
       </div>
     </footer>
@@ -1544,7 +1618,70 @@
     {"town": "libertad", "name": "Agroservicio El Granjero", "category": "shops", "description": "Agricultural supplies in Puerto de La Libertad.", "location": "Puerto de La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Agroservicio+El+Granjero+La+Libertad+El+Salvador"},
     {"town": "libertad", "name": "Choco Surf Shop", "category": "shops", "description": "Surf shop in La Libertad for boards, gear and beach essentials.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Choco+Surf+Shop+La+Libertad+El+Salvador"},
     {"town": "libertad", "name": "Sastrería El Chinay", "category": "shops", "description": "Tailor shop in La Libertad, also offering alterations and repairs.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=Sastreria+El+Chinay+La+Libertad+El+Salvador"},
-    {"town": "libertad", "name": "La Esquinita", "category": "shops", "description": "Corner shop for groceries, snacks and essentials in La Libertad.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=La+Esquinita+La+Libertad+El+Salvador"}
+    {"town": "libertad", "name": "La Esquinita", "category": "shops", "description": "Corner shop for groceries, snacks and essentials in La Libertad.", "location": "La Libertad", "phone": "", "hours": "", "bitcoin": false, "verified": false, "maps": "https://www.google.com/maps/search/?api=1&query=La+Esquinita+La+Libertad+El+Salvador"},
+    // ===== Berlín (added Dec 2026) =====
+    // DISPLAY PHONE WITH CAUTION — Master list Conflicts #3 and #5: both numbers are leads from a single Gemini census row (landline pattern 2662-2100, mobile pattern 7215-9000); neither is first-party confirmed and it is unknown which one is WhatsApp.
+    {"town": "berlin", "name": "Hotel y Restaurante Los Balcones de Berlín", "category": "hotels", "description": "Hotel with panoramic mountain and valley views and an on-site restaurant serving traditional breakfasts and local meals.", "location": "Centro de Berlín, Usulután", "phone": "2662-2100 / 7215-9000", "hours": "Daily 07:00–21:00", "bitcoin": false, "verified": false},
+    // DISPLAY PHONE WITH CAUTION — Master list Conflicts #5: single lead from the same Gemini census; no hours beyond "daily" were reported, so hours are left blank rather than invented.
+    {"town": "berlin", "name": "Hotel y Restaurante Las Cabañas de Berlín", "category": "hotels", "description": "Mountain cabin style lodging with garden areas and a family restaurant, on the road out of town toward Alegría.", "location": "Salida a Alegría, Berlín, Usulután", "phone": "2662-2011", "hours": "", "bitcoin": false, "verified": false},
+    // DISPLAY PHONE WITH CAUTION — Master list Conflicts #5: single lead from the Gemini census (Facebook-sourced); not first-party confirmed.
+    {"town": "berlin", "name": "Café El Abuelo Berlín", "category": "food", "description": "Coffee shop serving locally grown high-altitude coffee, drip and espresso, with pastries and local breakfasts.", "location": "Barrio El Centro, Berlín, Usulután", "phone": "7200-4110", "hours": "Daily 08:00–20:00", "bitcoin": false, "verified": false},
+    // NO CONTACT ROUTE — Master list Food note: this row rests on a "field/local registry observation" in the Gemini census, the weakest source in Berlín's data. No phone exists to display. Existence and details resolve at claim or on a ground visit.
+    {"town": "berlin", "name": "Comedor y Pupusería La Casona", "category": "food", "description": "Traditional pupusas, local corn dishes and fresh horchata, in front of the central park.", "location": "Frente al Parque Central, Berlín, Usulután", "phone": "", "hours": "Daily 07:00–20:00", "bitcoin": false, "verified": false},
+    // WEAKEST ROW — Master list Conflicts #6: the co-op is named only descriptively in the Gemini census (unnamed agricultural registry source); its registered name, exact location and whether it deals with the public are all unconfirmed. Category is Services as the closest fit. Re-check at the first verification pass.
+    {"town": "berlin", "name": "Cooperativa Cafetalera de Berlín", "category": "services", "description": "Coffee cooperative handling coffee bean processing and regional agricultural supply and support.", "location": "Berlín, Usulután", "phone": "", "hours": "", "bitcoin": false, "verified": false},
+    // MUNICIPAL VENUE — not a single business: the town market, carried as the Shops anchor because it is the only retail entry the census produced. The stalls inside it are individual businesses the census could not see; the card must read as a market, which the name and description do.
+    {"town": "berlin", "name": "Mercado Municipal de Berlín", "category": "shops", "description": "The town market: fresh local produce, local cheeses, a butcher, household goods and small food stalls.", "location": "Central market district, Berlín, Usulután", "phone": "", "hours": "Daily 06:00–17:00", "bitcoin": false, "verified": false},
+    // ===== El Cuco (added Dec 2026) =====
+    {"town": "cuco", "name": "Las Flores Resort", "category": "hotels", "description": "Boutique surf resort directly in front of the Las Flores point break, with ocean-view rooms and suites, restaurant, pool, spa, surf guiding and boat trips.", "location": "Playa Las Flores, El Cuco", "phone": "2684-4400 / 2684-4444", "hours": "", "bitcoin": false, "verified": false},
+    {"town": "cuco", "name": "Vista Las Olas Surf Resort", "category": "hotels", "description": "Boutique cliffside surf resort with named rooms and villas, infinity pool and restaurant, about 300 metres west of Playa El Cuco.", "location": "Playa Las Flores, Calle a Conchagüita, El Cuco", "phone": "7215-2951 / 2610-6675", "hours": "", "bitcoin": false, "verified": false},
+    // DISPLAY PHONE WITH CAUTION — Conflicts #1: the displayed set is from the hotel's own contact page (GEM). GPT's 7737-1940 is a likely one-digit error and its 7871-5320 is not displayed.
+    {"town": "cuco", "name": "Hotel Miraflores", "category": "hotels", "description": "Beachfront surf hotel overlooking the Las Flores point, with 6 rooms, a restaurant, and surf, kayak, fishing and volcano tours.", "location": "Playa Las Flores, Calle a Conchagüita, El Cuco", "phone": "7737-1904 / 2566-8503 / 2619-9064", "hours": "", "bitcoin": false, "verified": false},
+    {"town": "cuco", "name": "Paradise Surf Hotel", "category": "hotels", "description": "Boutique oceanfront surf hotel at Punta Las Flores with infinity pool, restaurant and bar, surf lessons and airport transfers.", "location": "Punta Las Flores, Cantón El Cuco, Chirilagua", "phone": "7208-7112", "hours": "", "bitcoin": false, "verified": false},
+    {"town": "cuco", "name": "Hotel Martínez", "category": "hotels", "description": "Bungalow-style surf hotel at Playa Las Flores with pool, restaurant and hammocks, a short walk from the point break.", "location": "Calle Principal, Playa Las Flores, El Cuco", "phone": "7947-0361 / 6832-3294", "hours": "", "bitcoin": false, "verified": false},
+    {"town": "cuco", "name": "Kuluka Resort", "category": "hotels", "description": "Boutique surf hotel and aparthotel with 4 ocean-view rooms with terraces, pool, restaurant and bar.", "location": "Calle Principal a Conchagüita, Playa Las Flores, El Cuco", "phone": "7475-8639", "hours": "", "bitcoin": false, "verified": false},
+    {"town": "cuco", "name": "Casa Las Flores", "category": "hotels", "description": "Surf camp and boutique guesthouse steps from the Las Flores point break, with 5 poolside rooms with A/C, pool, bar and restaurant, and board rentals.", "location": "Caserío Conchagüita, Playa Las Flores, El Cuco", "phone": "", "hours": "", "bitcoin": false, "verified": false},
+    {"town": "cuco", "name": "Atlakamani Surfing Resort", "category": "hotels", "description": "Surf hotel and restaurant steps from the Las Flores point, with A/C rooms, pool and shared lounge.", "location": "Calle Conchagüita #1, Playa Las Flores, El Cuco", "phone": "7148-8025", "hours": "", "bitcoin": false, "verified": false},
+    // DISPLAY PHONE WITH CAUTION — Conflicts #7: single source (GPT, via the 2026 Defensoría hotel survey); GEM had no phone for this property.
+    {"town": "cuco", "name": "RodMar Hotel & Restaurant", "category": "hotels", "description": "Small hotel between El Cuco town and Playa Las Flores, with pool, garden, restaurant and free parking.", "location": "Calle a Las Flores, near Playa Conchagüita, El Cuco", "phone": "6128-7744", "hours": "", "bitcoin": false, "verified": false},
+    {"town": "cuco", "name": "Hotel Alma Azul", "category": "hotels", "description": "Surf and yoga retreat hotel between El Cuco and Las Flores, with outdoor pool, restaurant and bar, and free breakfast.", "location": "Carretera a Cantón El Carrizal, Km 1.5, El Cuco", "phone": "7748-0233 / 2619-9072", "hours": "", "bitcoin": false, "verified": false},
+    {"town": "cuco", "name": "Sambo Mambo Beach Hotel", "category": "hotels", "description": "Beachfront hotel on the El Cuco strip with outdoor pool, private beach area, restaurant and bar, A/C rooms and a 24-hour front desk.", "location": "Calle al Esterito, Playa El Cuco", "phone": "6929-2021 / 6929-1619", "hours": "", "bitcoin": false, "verified": false},
+    {"town": "cuco", "name": "Blue Dolphin Hotel y Restaurante", "category": "hotels", "description": "Beachfront hotel and seafood restaurant on the El Cuco strip.", "location": "Calle al Esterito, Cantón El Cuco", "phone": "7872-5241", "hours": "", "bitcoin": false, "verified": false},
+    {"town": "cuco", "name": "Hotel Marbella, Restaurante y Bar", "category": "hotels", "description": "Hotel, restaurant and bar on the El Cuco strip.", "location": "Calle al Esterito, Playa El Cuco", "phone": "7028-5557", "hours": "", "bitcoin": false, "verified": false},
+    {"town": "cuco", "name": "Hotel y Restaurante Leones Marinos", "category": "hotels", "description": "Traditional beachfront hotel, bar and seafood restaurant on the El Cuco strip, near the Malecón.", "location": "Playa El Cuco, near the Malecón", "phone": "2619-9015 / 7555-3963", "hours": "", "bitcoin": false, "verified": false},
+    {"town": "cuco", "name": "Hotel & Rancho Mamá Juany", "category": "hotels", "description": "Traditional beach hotel and seafood restaurant with bar and private transport, about 100 metres from the plaza.", "location": "Playa El Cuco, near the plaza", "phone": "7595-7394 / 7509-0978", "hours": "Daily 07:00–16:00, weekends until 17:00", "bitcoin": false, "verified": false},
+    {"town": "cuco", "name": "Casa de Canela", "category": "hotels", "description": "Budget accommodation and hostel on Calle Principal in central El Cuco, near the beach.", "location": "Calle Principal, central El Cuco", "phone": "2619-9181", "hours": "", "bitcoin": false, "verified": false},
+    {"town": "cuco", "name": "Hotel & Rancho El Alazán", "category": "hotels", "description": "Beach accommodation and ranch-style facilities on the road towards Playa Las Flores.", "location": "Road to Playa Las Flores, El Cuco", "phone": "6138-0722", "hours": "", "bitcoin": false, "verified": false},
+    {"town": "cuco", "name": "Sunset Hotel", "category": "hotels", "description": "Local hotel operation with two properties in Playa El Cuco, on the road to Playa Las Flores.", "location": "Playa El Cuco, on the road to Playa Las Flores", "phone": "2619-9058 / 7960-7993", "hours": "", "bitcoin": false, "verified": false},
+    // DISPLAY PHONE WITH CAUTION — Conflicts #6: single source (GPT, via Google Maps); GEM had no phone but supplied the email and hours in the master list.
+    {"town": "cuco", "name": "Hotel y Restaurante Fragatta", "category": "hotels", "description": "Hotel and restaurant with swimming pool, kids pool and beach access, on the main street in Playa El Cuco.", "location": "Calle Principal, Playa El Cuco", "phone": "6035-9936", "hours": "Front desk 07:00–21:00", "bitcoin": false, "verified": false},
+    // DISPLAY PHONE WITH CAUTION — Conflicts #2: 2619-9012 carried (GEM, via CORSATUR); GPT's 7573-6655 is NOT displayed.
+    {"town": "cuco", "name": "Hotel Cucolindo Surf", "category": "hotels", "description": "Budget to mid-range surf hotel and restaurant on the El Cuco strip near the beach.", "location": "Calle al Esterito #1, Km 1, Playa El Cuco", "phone": "2619-9012", "hours": "", "bitcoin": false, "verified": false},
+    {"town": "cuco", "name": "Rancho Mayayi Beach House", "category": "hotels", "description": "Whole beachfront vacation rental rancho with 5 A/C bedrooms sleeping up to 15, 4 baths, saltwater pool and kitchen.", "location": "Bulevar El Cuco, beachfront, El Cuco", "phone": "", "hours": "", "bitcoin": false, "verified": false},
+    {"town": "cuco", "name": "Rancho Mar y Tierra", "category": "hotels", "description": "Vacation rental rancho with 4 to 5 A/C bedrooms sleeping 12 to 15, pool and equipped kitchen.", "location": "El Cuco, about 12 to 15 minutes on foot from Parque El Cuco", "phone": "", "hours": "", "bitcoin": false, "verified": false},
+    {"town": "cuco", "name": "Bungalow Triple", "category": "hotels", "description": "Quiet bungalow vacation rental in El Cuco beach town.", "location": "El Cuco beach town", "phone": "", "hours": "", "bitcoin": false, "verified": false},
+    {"town": "cuco", "name": "Restaurante CamposMar", "category": "food", "description": "Family-run beachfront rancho restaurant serving seafood, local food and cocktails at Playa Las Flores.", "location": "Beachfront, Playa Las Flores, El Cuco", "phone": "7363-4925", "hours": "Mon–Fri 08:30–19:00, weekends 08:00–20:00", "bitcoin": false, "verified": false},
+    {"town": "cuco", "name": "Coctelería y Restaurante 7 Mares", "category": "food", "description": "Seafood, ceviche and seafood cocktails with takeaway, near the beachfront and Malecón.", "location": "El Cuco, near the beachfront and Malecón", "phone": "6042-3003", "hours": "Daily 07:00–18:00", "bitcoin": false, "verified": false},
+    {"town": "cuco", "name": "Delicias del Mar Ramada", "category": "food", "description": "Seafood, beach dining and drinks at a beachfront ramada on Bulevar El Cuco.", "location": "Beachfront, Bulevar El Cuco, El Cuco", "phone": "7171-1403", "hours": "Mon–Sat 07:00–19:30, Sun 07:30–19:00", "bitcoin": false, "verified": false},
+    {"town": "cuco", "name": "Sabor de mi Tierra", "category": "food", "description": "Pupusas, seafood, fried fish and Salvadoran food on the El Cuco beachfront.", "location": "Playa El Cuco, beachfront", "phone": "7748-0981", "hours": "Daily 08:00–22:00", "bitcoin": false, "verified": false},
+    {"town": "cuco", "name": "Mar Turquesa Restaurante", "category": "food", "description": "Seafood, fish and beachside meals on the El Cuco beachfront.", "location": "Playa El Cuco, beachfront", "phone": "7825-5121", "hours": "Daily, about 08:00–19:00", "bitcoin": false, "verified": false},
+    {"town": "cuco", "name": "Restaurante El PAL-MAR", "category": "food", "description": "Beach restaurant and food on the El Cuco beachfront.", "location": "Playa El Cuco, beachfront", "phone": "6827-9736", "hours": "Daily 06:30–18:00", "bitcoin": false, "verified": false},
+    {"town": "cuco", "name": "Rancho Ver Al Mar", "category": "food", "description": "Seafood, fish and casual beach dining at a beachfront rancho.", "location": "Beachfront, El Cuco", "phone": "", "hours": "", "bitcoin": false, "verified": false},
+    {"town": "cuco", "name": "Rancho Tomasita", "category": "food", "description": "Seafood, fried fish and grilled chicken on Bulevar El Cuco.", "location": "Bulevar El Cuco, beachfront, El Cuco", "phone": "7598-9996", "hours": "Daily 06:00–20:00", "bitcoin": false, "verified": false},
+    {"town": "cuco", "name": "Restaurante y Coctelería Stefany", "category": "food", "description": "Restaurant and seafood cocktails in Cantón El Cuco.", "location": "Cantón El Cuco, El Cuco", "phone": "7298-4066", "hours": "Daily 07:00–17:00", "bitcoin": false, "verified": false},
+    // LOCATION FLAG — Conflicts #9: GPT placed this in its main census but flagged that the exact side of the El Cuco / Las Flores boundary needs confirmation. Both sides are in scope for this town page; field-check when convenient.
+    {"town": "cuco", "name": "Restaurante Las Rocas", "category": "food", "description": "Seafood and local beach restaurant on the El Cuco and Las Flores beachfront.", "location": "Beachfront, El Cuco / Playa Las Flores area", "phone": "6144-5164", "hours": "", "bitcoin": false, "verified": false},
+    {"town": "cuco", "name": "Rancho Mamá Cata", "category": "food", "description": "Beachfront ramada serving breakfast, seafood, fish, grilled meat and cocktails at Playa Las Flores.", "location": "Playa Las Flores, beachfront ramada area, El Cuco", "phone": "", "hours": "", "bitcoin": false, "verified": false},
+    {"town": "cuco", "name": "SindySurfLasFlores", "category": "activities", "description": "Surf instruction and lessons near the Las Flores surf point.", "location": "Playa Las Flores, El Cuco", "phone": "7453-1376", "hours": "Mon–Thu 05:30–18:30, Fri–Sun 05:00–18:30", "bitcoin": false, "verified": false},
+    {"town": "cuco", "name": "Nebula Surf School", "category": "activities", "description": "Surf lessons and coaching at Playa Las Flores.", "location": "Playa Las Flores, El Cuco", "phone": "6022-2709", "hours": "", "bitcoin": false, "verified": false},
+    {"town": "cuco", "name": "Surf Coach Las Flores", "category": "activities", "description": "Individual surf coaching and instruction at Playa Las Flores, with early-morning sessions.", "location": "Playa Las Flores, El Cuco", "phone": "7017-9066", "hours": "", "bitcoin": false, "verified": false},
+    // Cross-listed from Hotels — same business as the Hotel Miraflores hotels entry (GPT listed the operation separately as "Hotel Miraflores Tours"). DISPLAY PHONE WITH CAUTION — Conflicts #1 applies here too.
+    {"town": "cuco", "name": "Hotel Miraflores Tours", "category": "activities", "description": "Fishing excursions, kayaking, volcano excursions, surf guides and boat excursions, run from Hotel Miraflores overlooking the Las Flores point.", "location": "Hotel Miraflores, Playa Las Flores, El Cuco", "phone": "7737-1904 / 2566-8503 / 2619-9064", "hours": "", "bitcoin": false, "verified": false},
+    // Cross-listed from Hotels — same business as the Vista Las Olas Surf Resort hotels entry (GPT listed it separately as "Vista Las Olas Surf Lessons").
+    {"town": "cuco", "name": "Vista Las Olas Surf Lessons", "category": "activities", "description": "Surf lessons and board provision at Vista Las Olas Surf Resort, west of El Cuco.", "location": "Vista Las Olas, Playa Las Flores, El Cuco", "phone": "7215-2951 / 2610-6675", "hours": "", "bitcoin": false, "verified": false},
+    {"town": "cuco", "name": "Clínica Médica Dr. Oscar Zelaya", "category": "services", "description": "Private medical clinic offering consultations in El Cuco.", "location": "El Cuco", "phone": "7491-2408", "hours": "Mon–Fri 07:00–15:00, Sat 07:00–12:00", "bitcoin": false, "verified": false},
+    {"town": "cuco", "name": "Lavandería Vigil", "category": "services", "description": "Drop-off laundry, washing and collection service.", "location": "SAM 40, El Cuco", "phone": "7156-6179", "hours": "Daily 06:00–18:00", "bitcoin": false, "verified": false},
+    {"town": "cuco", "name": "Super Market Jenny's", "category": "shops", "description": "Local supermarket in Playa El Cuco with a Bitcoin ATM on site for buying and selling.", "location": "Playa El Cuco", "phone": "", "hours": "", "bitcoin": false, "verified": false},
   ];
 
   var CATEGORIES = [
@@ -1567,13 +1704,16 @@
       step1_h:"Owners claim their listing", step1_p:"Every business starts unverified. The owner claims it free, all they need is an email, and tells us what's actually true today.",
       step2_h:"Luna confirms it with them", step2_p:"Luna goes back and forth with the owner by email until the details, the photo and the WhatsApp number are right. Then she publishes it.",
       step3_h:"You see what's real", step3_p:"Claimed listings carry a verified stamp. Travellers find a business that's open, reachable and expecting them, and owners get found by anyone searching, people and AI agents alike.",
-      towns_h2:"Towns", towns_p:"One directory for the whole country, built town by town. El Zonte was first, and El Tunco, El Sunzal and La Libertad are live now too.",
+      towns_h2:"Towns", towns_p:"One directory for the whole country, built town by town. El Zonte was first, and El Tunco, El Sunzal, La Libertad, Berlín and El Cuco are live now too.",
       zonte_card_p:"Bitcoin Beach. A world-class right-hand point break, a small village of hotels, pupuserías, surf schools and shops, on El Salvador's Surf City coast.",
       pill_live:"● Live now", pill_listings:"listings", pill_soon:"Coming soon", pill_soon2:"Coming soon",
       tunco_p:"The Surf City original, hostels, bars and board rentals around La Bocana break.",
       sunzal_p:"The classic point break, surf hotels, villas and beach restaurants along Km 43 to 45, just west of El Tunco.",
       libertad_p:"The working port town: seafood on the malecón, the pier and Mercado del Mar, Playa La Paz and the Punta Roca point break.",
       berlin_p:"Coffee country in the Usulután highlands, mountain air, hot springs and small-town El Salvador.",
+      cuco_p:"The eastern beach town: a long dark-sand beach, seafood ranchos and the surf resorts of Playa Las Flores, in San Miguel.",
+      wl_block_h:"Your town is not here yet?",
+      wl_block_p:"We are adding towns across El Salvador one at a time. If yours is not in the directory yet, join the waitlist and we will email you when it goes live.",
       wl_btn:"Join the waitlist",
       wl_intro:"We are expanding town by town across El Salvador. If your town is not in the directory yet, join the waitlist: tell us where your business is and we will email you when your town goes live. It is free, and your business can be one of the first listed.",
       wl_town_label:"Town *",
@@ -1653,6 +1793,12 @@
       libertad_aka:"· The port town",
       libertad_intro:"La Libertad is a working port town on El Salvador's Pacific coast, known for its seafood, the pier and the Mercado del Mar food market, the long beach at Playa La Paz, and Punta Roca, a world class right hand point break at the west end of town. The tourist pier was damaged by storm swell in June 2026 and the complex reopened in August 2026. Every business above was researched locally; each one stays marked unverified until its owner claims it and confirms the details.",
       libertad_fact1:"Puerto de La Libertad, on the Litoral highway", libertad_fact2:"Seafood, the pier and Mercado del Mar", libertad_fact3:"Home of the Punta Roca point break",
+      berlin_aka:"· The Usulután highlands",
+      berlin_intro:"Berlín is a coffee town in the Usulután highlands of eastern El Salvador, sitting about 1,000 to 1,200 metres up, where the mountain air stays cool and coffee grows on the slopes around town. The Parque Central anchors the centre, and the Mirador de Berlín looks out over the valleys below. The smaller town of Alegría, known for its lagoon, is a short drive away. Every business above was researched locally; each one stays marked unverified until its owner claims it and confirms the details.",
+      berlin_fact1:"Usulután highlands, about 1,000 to 1,200 m up", berlin_fact2:"Coffee country, near the town of Alegría", berlin_fact3:"Cool mountain air, a change from the coast",
+      cuco_aka:"· The eastern beach",
+      cuco_intro:"El Cuco is a beach town in Chirilagua, San Miguel, in eastern El Salvador, built along a long dark-sand beach lined with seafood ranchos. Most visitors come from San Miguel and the east, especially on weekends. Just west of town, Playa Las Flores wraps around a right-hand point break, with surf resorts set above the cove. There are no banks or ATMs in El Cuco, so bring cash; the nearest are in San Miguel. Every business above was researched locally; each one stays marked unverified until its owner claims it and confirms the details.",
+      cuco_fact1:"Chirilagua, San Miguel, eastern El Salvador", cuco_fact2:"Playa Las Flores and its right-hand point break", cuco_fact3:"No banks or ATMs in town, the nearest are in San Miguel",
       fact1:"Surf City coast, La Libertad", fact2:"Known worldwide as Bitcoin Beach", fact3:"About 45 minutes from San Salvador",
       search_ph:"Search businesses…",
       example_label:"How every listing will look",
@@ -1716,13 +1862,16 @@
       step1_h:"El dueño reclama su ficha", step1_p:"Todo negocio empieza sin verificar. El dueño lo reclama gratis, solo necesita un correo, y nos dice qué es verdad hoy.",
       step2_h:"Luna lo confirma con él", step2_p:"Luna conversa con el dueño por correo hasta que los datos, la foto y el número de WhatsApp estén correctos. Entonces lo publica.",
       step3_h:"Tú ves lo que es real", step3_p:"Las fichas reclamadas llevan el sello de verificadas. El viajero encuentra un negocio abierto, localizable y que lo está esperando, y el dueño es encontrado por cualquiera que busque, personas y agentes de IA por igual.",
-      towns_h2:"Pueblos", towns_p:"Un solo directorio para todo el país, construido pueblo por pueblo. El Zonte fue el primero, y El Tunco, El Sunzal y La Libertad ya están en línea también.",
+      towns_h2:"Pueblos", towns_p:"Un solo directorio para todo el país, construido pueblo por pueblo. El Zonte fue el primero, y El Tunco, El Sunzal, La Libertad, Berlín y El Cuco ya están en línea también.",
       zonte_card_p:"Bitcoin Beach. Una ola derecha de clase mundial y un pueblo pequeño de hoteles, pupuserías, escuelas de surf y tiendas, en la costa Surf City de El Salvador.",
       pill_live:"● Ya en línea", pill_listings:"fichas", pill_soon:"Muy pronto", pill_soon2:"Muy pronto",
       tunco_p:"El original de Surf City, hostales, bares y alquiler de tablas alrededor de la ola de La Bocana.",
       sunzal_p:"La clásica punta de surf, hoteles, villas y restaurantes frente al mar entre el km 43 y el 45, justo al oeste de El Tunco.",
       libertad_p:"El pueblo puerto: mariscos en el malecón, el muelle y el Mercado del Mar, Playa La Paz y la punta de Punta Roca.",
       berlin_p:"Tierra de café en las montañas de Usulután, aire fresco, aguas termales y el El Salvador de pueblo pequeño.",
+      cuco_p:"El pueblo de playa del oriente: una playa larga de arena oscura, ranchos de mariscos y los resorts de surf de Playa Las Flores, en San Miguel.",
+      wl_block_h:"¿Tu pueblo todavía no está aquí?",
+      wl_block_p:"Estamos agregando pueblos en todo El Salvador, uno por uno. Si el tuyo todavía no está en el directorio, únete a la lista de espera y te escribiremos por correo cuando esté en línea.",
       wl_btn:"Únete a la lista de espera",
       wl_intro:"Estamos creciendo pueblo por pueblo en todo El Salvador. Si tu pueblo todavía no está en el directorio, únete a la lista de espera: dinos dónde está tu negocio y te escribiremos por correo cuando tu pueblo esté en línea. Es gratis, y tu negocio puede ser de los primeros en aparecer.",
       wl_town_label:"Pueblo *",
@@ -1802,6 +1951,12 @@
       libertad_aka:"· El pueblo puerto",
       libertad_intro:"La Libertad es un pueblo puerto activo en la costa del Pacífico de El Salvador, conocido por sus mariscos, el muelle y el Mercado del Mar, la playa larga de Playa La Paz y Punta Roca, una punta derecha de clase mundial en el extremo oeste del pueblo. El muelle turístico sufrió daños por el oleaje de una tormenta en junio de 2026 y el complejo reabrió en agosto de 2026. Cada negocio de arriba fue investigado localmente; cada uno permanece marcado como no verificado hasta que su dueño lo reclame y confirme los datos.",
       libertad_fact1:"Puerto de La Libertad, sobre la Carretera del Litoral", libertad_fact2:"Mariscos, el muelle y el Mercado del Mar", libertad_fact3:"Casa de la punta de Punta Roca",
+      berlin_aka:"· Las montañas de Usulután",
+      berlin_intro:"Berlín es un pueblo cafetalero en las montañas de Usulután, en el oriente de El Salvador, a unos 1,000 a 1,200 metros de altura, donde el aire de montaña se mantiene fresco y el café crece en las laderas alrededor del pueblo. El Parque Central es el corazón del centro, y el Mirador de Berlín ofrece vistas sobre los valles. El pueblo de Alegría, conocido por su laguna, queda a pocos minutos en carro. Cada negocio de arriba fue investigado localmente; cada uno permanece marcado como no verificado hasta que su dueño lo reclame y confirme los datos.",
+      berlin_fact1:"Montañas de Usulután, a unos 1,000 a 1,200 m de altura", berlin_fact2:"Tierra de café, cerca del pueblo de Alegría", berlin_fact3:"Aire fresco de montaña, distinto al de la costa",
+      cuco_aka:"· La playa del oriente",
+      cuco_intro:"El Cuco es un pueblo de playa en Chirilagua, San Miguel, en el oriente de El Salvador, construido a lo largo de una playa larga de arena oscura llena de ranchos de mariscos. La mayoría de los visitantes viene de San Miguel y del oriente, sobre todo los fines de semana. Justo al oeste del pueblo, Playa Las Flores rodea una ola derecha tipo point break, con resorts de surf sobre la ensenada. En El Cuco no hay bancos ni cajeros automáticos, así que trae efectivo; los más cercanos están en San Miguel. Cada negocio de arriba fue investigado localmente; cada uno permanece marcado como no verificado hasta que su dueño lo reclame y confirme los datos.",
+      cuco_fact1:"Chirilagua, San Miguel, oriente de El Salvador", cuco_fact2:"Playa Las Flores y su ola derecha tipo point break", cuco_fact3:"Sin bancos ni cajeros en el pueblo, los más cercanos están en San Miguel",
       fact1:"Costa Surf City, La Libertad", fact2:"Conocido en todo el mundo como Bitcoin Beach", fact3:"A unos 45 minutos de San Salvador",
       search_ph:"Buscar negocios…",
       example_label:"Así se verá cada ficha",
@@ -1890,6 +2045,10 @@
     if (sc) sc.textContent = townListings("sunzal").length;
     var lc = document.getElementById("libertadCardCount");
     if (lc) lc.textContent = townListings("libertad").length;
+    var bc = document.getElementById("berlinCardCount");
+    if (bc) bc.textContent = townListings("berlin").length;
+    var cuc = document.getElementById("cucoCardCount");
+    if (cuc) cuc.textContent = townListings("cuco").length;
     /* Render every town, not just the active one: each town view must carry
        its tabs and cards from first load, the way El Zonte always has. */
     Object.keys(TOWNS).forEach(function(town){ renderTown(town); });
@@ -1903,7 +2062,7 @@
   document.getElementById("langEs").addEventListener("click", function(){ setLang("es"); });
 
   /* ---------- routing ---------- */
-  var views = { home: document.getElementById("view-home"), zonte: document.getElementById("view-zonte"), tunco: document.getElementById("view-tunco"), sunzal: document.getElementById("view-sunzal"), libertad: document.getElementById("view-libertad"), mission: document.getElementById("view-mission"), claim: document.getElementById("view-claim") };
+  var views = { home: document.getElementById("view-home"), zonte: document.getElementById("view-zonte"), tunco: document.getElementById("view-tunco"), sunzal: document.getElementById("view-sunzal"), libertad: document.getElementById("view-libertad"), berlin: document.getElementById("view-berlin"), cuco: document.getElementById("view-cuco"), mission: document.getElementById("view-mission"), claim: document.getElementById("view-claim") };
   function route(){
     var h = location.hash || "#/";
     var name = "home";
@@ -1911,10 +2070,12 @@
     else if (h.indexOf("#/el-tunco") === 0) name = "tunco";
     else if (h.indexOf("#/el-sunzal") === 0) name = "sunzal";
     else if (h.indexOf("#/la-libertad") === 0) name = "libertad";
+    else if (h.indexOf("#/berlin") === 0) name = "berlin";
+    else if (h.indexOf("#/el-cuco") === 0) name = "cuco";
     else if (h.indexOf("#/mission") === 0) name = "mission";
     else if (h.indexOf("#/claim") === 0) name = "claim";
     Object.keys(views).forEach(function(k){ views[k].hidden = k !== name; });
-    if (name === "zonte" || name === "tunco" || name === "sunzal" || name === "libertad"){ activeTown = name; renderTown(name); }
+    if (name === "zonte" || name === "tunco" || name === "sunzal" || name === "libertad" || name === "berlin" || name === "cuco"){ activeTown = name; renderTown(name); }
     document.querySelectorAll("[data-nav]").forEach(function(a){
       if (a.getAttribute("data-nav") === name) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
@@ -1925,17 +2086,21 @@
 
   /* ---------- listings ---------- */
   var TOWNS = {
-    zonte: { name: "El Zonte", tabs: "catTabs",  area: "listingArea",  search: "listingSearch" },
-    tunco: { name: "El Tunco", tabs: "catTabsT", area: "listingAreaT", search: "listingSearchT" },
-    sunzal: { name: "El Sunzal", tabs: "catTabsS", area: "listingAreaS", search: "listingSearchS" },
-    libertad: { name: "La Libertad", tabs: "catTabsL", area: "listingAreaL", search: "listingSearchL" }
+    zonte: { name: "El Zonte", tabs: "catTabs",  area: "listingArea",  search: "listingSearch", region: "La Libertad" },
+    tunco: { name: "El Tunco", tabs: "catTabsT", area: "listingAreaT", search: "listingSearchT", region: "La Libertad" },
+    sunzal: { name: "El Sunzal", tabs: "catTabsS", area: "listingAreaS", search: "listingSearchS", region: "La Libertad" },
+    libertad: { name: "La Libertad", tabs: "catTabsL", area: "listingAreaL", search: "listingSearchL", region: "La Libertad" },
+    berlin: { name: "Berlín", tabs: "catTabsB", area: "listingAreaB", search: "listingSearchB", region: "Usulután" },
+    cuco: { name: "El Cuco", tabs: "catTabsC", area: "listingAreaC", search: "listingSearchC", region: "San Miguel" }
   };
   var activeTown = "zonte";
   var townState = {
     zonte: { cat: "hotels", q: "" },
     tunco: { cat: "hotels", q: "" },
     sunzal: { cat: "hotels", q: "" },
-    libertad: { cat: "hotels", q: "" }
+    libertad: { cat: "hotels", q: "" },
+    berlin: { cat: "hotels", q: "" },
+    cuco: { cat: "hotels", q: "" }
   };
 
   function townListings(town){
@@ -2056,7 +2221,7 @@
             "@type": "LocalBusiness",
             "name": l.name,
             "description": l.description || undefined,
-            "address": { "@type": "PostalAddress", "addressLocality": TOWNS[town].name, "addressRegion": "La Libertad", "addressCountry": "SV" },
+            "address": { "@type": "PostalAddress", "addressLocality": TOWNS[town].name, "addressRegion": TOWNS[town].region || "La Libertad", "addressCountry": "SV" },
             "telephone": l.phone || undefined,
             "openingHours": l.hours || undefined,
             "hasMap": l.maps || undefined
@@ -2298,7 +2463,7 @@
      pre-fill the town (the Berlín card passes "Berlín"); a toggle
      with no pre-fill opens the form with the town field empty. */
   document.querySelectorAll("[data-waitlist-toggle]").forEach(function(toggle){
-    var card = toggle.closest(".town-soon");
+    var card = toggle.closest(".wl-wrap");
     var wlForm = card ? card.querySelector("[data-waitlist-form]") : null;
     if (!wlForm) return;
     toggle.addEventListener("click", function(){
@@ -2316,7 +2481,7 @@
   });
 
   document.querySelectorAll("[data-waitlist-form]").forEach(function(wlForm){
-    var card = wlForm.closest(".town-soon");
+    var card = wlForm.closest(".wl-wrap");
     var toggle = card.querySelector("[data-waitlist-toggle]");
     var done = card.querySelector("[data-wl-done]");
     var errBox = wlForm.querySelector("[data-wl-error]");
