@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-LG6TQFLXNE"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-LG6TQFLXNE');
+    </script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      (function(){
+        var routes={"/":"/","/el-zonte":"/el-zonte/","/el-tunco":"/el-tunco/","/el-sunzal":"/el-sunzal/","/la-libertad":"/la-libertad/","/berlin":"/berlin/","/el-cuco":"/el-cuco/","/san-benito":"/san-benito/","/oriente-salvaje":"/oriente-salvaje/","/escalon":"/escalon/","/suchitoto":"/suchitoto/","/costa-del-sol":"/costa-del-sol/","/juayua":"/juayua/","/mission":"/mission/","/claim":"/claim/"};
+        if(location.hash.indexOf("#/")!==0)return;
+        var raw=location.hash.slice(1),parts=raw.split("?"),target=routes[parts[0]];
+        if(!target)return;
+        var params=new URLSearchParams(location.search);
+        if(parts[1])new URLSearchParams(parts[1]).forEach(function(v,k){params.set(k,v);});
+        var qs=params.toString(),dest=target+(qs?"?"+qs:"");
+        if(dest!==location.pathname+location.search)location.replace(dest);
+        else history.replaceState(null,"",dest);
+      })();
+    </script>
+    <meta name="description" content="Claim your free Salvador Directory listing or add a new business in one of 12 live areas across El Salvador." />
+    <link rel="canonical" href="https://salvadordirectory.com/claim/" />
+    <meta property="og:title" content="Add or Claim Your Business | Salvador Directory - El Salvador" />
+    <meta property="og:description" content="Claim your free Salvador Directory listing or add a new business in one of 12 live areas across El Salvador." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://salvadordirectory.com/claim/" />
+    <meta property="og:image" content="https://salvadordirectory.com/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Add or Claim Your Business | Salvador Directory - El Salvador" />
+    <meta name="twitter:description" content="Claim your free Salvador Directory listing or add a new business in one of 12 live areas across El Salvador." />
+    <meta name="twitter:image" content="https://salvadordirectory.com/og-image.jpg" />
+    <link rel="icon" href="data:," />
+    <title>Add or Claim Your Business | Salvador Directory - El Salvador</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Archivo:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+    
+    <link rel="stylesheet" href="/assets/site.css" />
+  </head>
+  <body>
+
+    <header class="topbar">
+      <div class="wrap topbar-in">
+        <a class="wordmark" href="/">
+          <b>Salvador Directory</b>
+          <span>El Salvador</span>
+        </a>
+        <nav class="nav" aria-label="Main">
+          <a href="/" data-i18n="nav_home">Home</a>
+          <a href="/#towns" data-i18n="nav_towns">Towns</a>
+          <a href="/mission/" data-i18n="nav_mission">Our Mission</a>
+          <a href="/claim/" aria-current="page" data-i18n="nav_claim">Add / claim your business</a>
+        </nav>
+        <div class="lang-toggle" role="group" aria-label="Language / Idioma">
+          <button type="button" id="langEn" aria-pressed="true">EN</button>
+          <button type="button" id="langEs" aria-pressed="false">ES</button>
+        </div>
+      </div>
+    </header>
+    <main>
+
+        <section class="block">
+          <div class="wrap">
+            <div class="form-shell">
+              <div class="form-card">
+                <div id="formIntro">
+                  <h2 data-i18n="form_h2">Claim your business, or add a new one</h2>
+                  <p class="sub" data-i18n="form_sub">Free to list, free to update forever. Fill this in once and I'll take it from there by email, confirm your details and get it live. And never worry: you can change anything, anytime. Just email me.</p>
+                </div>
+                <div class="form-status error" id="formError" hidden></div>
+                <form id="claimForm" novalidate>
+                  <input type="hidden" id="fRef" name="ref" value="" />
+                  <div class="single-entry">
+                    <span class="se-title" data-i18n="f_single">Claim your business or add a new one</span>
+                    <span class="se-desc" data-i18n="f_single_d">Don't worry about which one it is, I'll check on my end and sort it out.</span>
+                  </div>
+
+                  <div class="f-grid">
+                    <div class="f-row">
+                      <label class="f-label" for="fTown" data-i18n="f_town">Town</label>
+                      <select id="fTown">
+                        <option value="El Zonte" selected>El Zonte</option>
+                        <option value="El Tunco">El Tunco</option>
+                        <option value="El Sunzal">El Sunzal</option>
+                        <option value="La Libertad">La Libertad</option>
+                        <option value="Berlín">Berlín</option>
+                        <option value="El Cuco">El Cuco</option>
+                        <option value="San Benito">San Benito</option>
+                        <option value="Oriente Salvaje">Oriente Salvaje</option>
+                        <option value="Escalón">Escalón</option>
+                        <option value="Suchitoto">Suchitoto</option><option value="Costa del Sol">Costa del Sol</option><option value="Juayúa">Juayúa</option><option value="" disabled data-i18n="f_town_soon">More towns coming soon</option>
+                      </select>
+                    </div>
+                    <div class="f-row">
+                      <label class="f-label" for="fCat" data-i18n="f_cat">Category</label>
+                      <select id="fCat">
+                        <option value="Hoteles" data-i18n="cat_hotels">Hotels, places to stay</option>
+                        <option value="Restaurantes y comida" data-i18n="cat_food">Restaurants &amp; Food</option>
+                        <option value="Actividades y tours" data-i18n="cat_activities">Activities &amp; Tours</option>
+                        <option value="Servicios" data-i18n="cat_services">Services</option>
+                        <option value="Tiendas y abarrotes" data-i18n="cat_shops">Shops &amp; Groceries</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="f-row">
+                    <label class="f-label" for="fBiz" data-i18n="f_biz">Business name *</label>
+                    <input type="text" id="fBiz" autocomplete="organization" required />
+                  </div>
+                  <div class="f-grid">
+                    <div class="f-row">
+                      <label class="f-label" for="fContact" data-i18n="f_contact">Your name *</label>
+                      <input type="text" id="fContact" autocomplete="name" required />
+                    </div>
+                    <div class="f-row">
+                      <label class="f-label" for="fEmail" data-i18n="f_email">Email *</label>
+                      <input type="email" id="fEmail" autocomplete="email" required />
+                      <p class="f-hint" data-i18n="f_email_hint">Just reply to my email to make any fixes, changes or updates, that's all you need to do.</p>
+                    </div>
+                  </div>
+
+                  <div class="f-row">
+                    <label class="f-label" for="fWa" data-i18n="f_wa">WhatsApp number</label>
+                    <input type="tel" id="fWa" autocomplete="tel" inputmode="tel" placeholder="503 7XXX XXXX" />
+                    <div class="check-line">
+                      <input type="checkbox" id="fNoWa" />
+                      <label for="fNoWa" data-i18n="f_nowa">No WhatsApp, physical store only. Customers find us at the shop.</label>
+                    </div>
+                  </div>
+
+                  <div class="f-row">
+                    <label class="f-label" for="fDesc" data-i18n="f_desc">Short description</label>
+                    <textarea id="fDesc" maxlength="150" data-i18n-ph="f_desc_ph" placeholder="What do you offer, in one or two lines?"></textarea>
+                    <div class="char-count"><span id="descCount">0</span>/150</div>
+                  </div>
+
+                  <div class="f-row">
+                    <label class="f-label" for="fLoc" data-i18n="f_loc">Address</label>
+                    <input type="text" id="fLoc" autocomplete="street-address" data-i18n-ph="f_loc_ph" placeholder="e.g. Km 53½, Carretera del Litoral, El Zonte, La Libertad" />
+                    <p class="f-hint" data-i18n="f_loc_hint">Please write your business address, street and number if you have one, plus the town, so customers can find you.</p>
+                  </div>
+
+                  <div class="f-row">
+                    <span class="f-label" id="hoursLabel" data-i18n="f_hours">Opening hours</span>
+                    <p class="f-hint" style="margin:0 0 10px" data-i18n="f_hours_hint">Tick the days you're open, then set the opening and closing time for each day.</p>
+                    <div class="hours-picker" role="group" aria-labelledby="hoursLabel">
+                      <div class="day-row" data-day-row="mon">
+                        <span class="day-name" data-i18n="day_mon">Monday</span>
+                        <label class="day-toggle"><input type="checkbox" class="day-open" checked /><span data-i18n="hours_open">Open</span></label>
+                        <span class="day-times"><input type="time" class="day-from" value="08:00" aria-label="Opening time" /><span class="day-sep" data-i18n="hours_to">to</span><input type="time" class="day-to" value="21:00" aria-label="Closing time" /></span>
+                      </div>
+                      <div class="day-row" data-day-row="tue">
+                        <span class="day-name" data-i18n="day_tue">Tuesday</span>
+                        <label class="day-toggle"><input type="checkbox" class="day-open" checked /><span data-i18n="hours_open">Open</span></label>
+                        <span class="day-times"><input type="time" class="day-from" value="08:00" aria-label="Opening time" /><span class="day-sep" data-i18n="hours_to">to</span><input type="time" class="day-to" value="21:00" aria-label="Closing time" /></span>
+                      </div>
+                      <div class="day-row" data-day-row="wed">
+                        <span class="day-name" data-i18n="day_wed">Wednesday</span>
+                        <label class="day-toggle"><input type="checkbox" class="day-open" checked /><span data-i18n="hours_open">Open</span></label>
+                        <span class="day-times"><input type="time" class="day-from" value="08:00" aria-label="Opening time" /><span class="day-sep" data-i18n="hours_to">to</span><input type="time" class="day-to" value="21:00" aria-label="Closing time" /></span>
+                      </div>
+                      <div class="day-row" data-day-row="thu">
+                        <span class="day-name" data-i18n="day_thu">Thursday</span>
+                        <label class="day-toggle"><input type="checkbox" class="day-open" checked /><span data-i18n="hours_open">Open</span></label>
+                        <span class="day-times"><input type="time" class="day-from" value="08:00" aria-label="Opening time" /><span class="day-sep" data-i18n="hours_to">to</span><input type="time" class="day-to" value="21:00" aria-label="Closing time" /></span>
+                      </div>
+                      <div class="day-row" data-day-row="fri">
+                        <span class="day-name" data-i18n="day_fri">Friday</span>
+                        <label class="day-toggle"><input type="checkbox" class="day-open" checked /><span data-i18n="hours_open">Open</span></label>
+                        <span class="day-times"><input type="time" class="day-from" value="08:00" aria-label="Opening time" /><span class="day-sep" data-i18n="hours_to">to</span><input type="time" class="day-to" value="21:00" aria-label="Closing time" /></span>
+                      </div>
+                      <div class="day-row" data-day-row="sat">
+                        <span class="day-name" data-i18n="day_sat">Saturday</span>
+                        <label class="day-toggle"><input type="checkbox" class="day-open" checked /><span data-i18n="hours_open">Open</span></label>
+                        <span class="day-times"><input type="time" class="day-from" value="08:00" aria-label="Opening time" /><span class="day-sep" data-i18n="hours_to">to</span><input type="time" class="day-to" value="21:00" aria-label="Closing time" /></span>
+                      </div>
+                      <div class="day-row" data-day-row="sun">
+                        <span class="day-name" data-i18n="day_sun">Sunday</span>
+                        <label class="day-toggle"><input type="checkbox" class="day-open" checked /><span data-i18n="hours_open">Open</span></label>
+                        <span class="day-times"><input type="time" class="day-from" value="08:00" aria-label="Opening time" /><span class="day-sep" data-i18n="hours_to">to</span><input type="time" class="day-to" value="21:00" aria-label="Closing time" /></span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="f-row">
+                    <label class="f-label" for="fPhoto" data-i18n="f_photo">Photo of your business</label>
+                    <input type="file" id="fPhoto" accept="image/*" />
+                    <p class="file-note" data-i18n="f_photo_hint">Your own photo, the storefront, the view, the food. You can also send it later by email.</p>
+                    <div class="photo-preview" id="photoPreview"></div>
+                    <p class="form-status error" id="photoError" hidden></p>
+                  </div>
+
+                  <fieldset>
+                    <legend><span data-i18n="f_tier">Listing type</span></legend>
+                    <p class="f-hint" style="margin:-2px 0 10px" data-i18n="f_tier_note">(unsure, just pick free, you can always upgrade later)</p>
+                    <div class="radio-cards cols3">
+                      <label class="radio-card">
+                        <input type="radio" name="tier" value="free" checked />
+                        <span class="rc-body"><span class="rc-title" data-i18n="tier_free">Free</span><span class="rc-price">$0</span><span class="rc-desc" data-i18n="tier_free_d">Name, description, landmark, WhatsApp as plain text, map link. Free forever.</span></span>
+                      </label>
+                      <label class="radio-card">
+                        <input type="radio" name="tier" value="featured" />
+                        <span class="rc-body"><span class="rc-title">Featured</span><span class="rc-price">$50</span><span class="rc-desc" data-i18n="tier_feat_d">One-time. Adds your photo and a tappable WhatsApp button.</span></span>
+                      </label>
+                      <label class="radio-card">
+                        <input type="radio" name="tier" value="premium" />
+                        <span class="rc-body"><span class="rc-title">Premium</span><span class="rc-price">$250</span><span class="rc-desc" data-i18n="tier_prem_d">One-time. Your own full page, big photo, full menu or price list, top placement.</span></span>
+                      </label>
+                    </div>
+                    <p class="f-hint" data-i18n="f_tier_hint">No monthly fees, ever. If you pick Featured or Premium, Luna sends your secure payment link by email after confirming your details.</p>
+                  </fieldset>
+
+                  <fieldset>
+                    <legend data-i18n="f_btc">Do you accept Bitcoin?</legend>
+                    <div class="radio-cards cols2">
+                      <label class="radio-card">
+                        <input type="radio" name="btc" value="no" checked />
+                        <span class="rc-body"><span class="rc-title" data-i18n="f_btc_no">No / not yet</span></span>
+                      </label>
+                      <label class="radio-card">
+                        <input type="radio" name="btc" value="yes" />
+                        <span class="rc-body"><span class="rc-title" data-i18n="f_btc_yes">Yes, we accept Bitcoin</span></span>
+                      </label>
+                    </div>
+                  </fieldset>
+
+                  <div class="form-status" id="formStatus" hidden></div>
+                  <button type="submit" class="btn btn-primary btn-submit" id="submitBtn" data-i18n="f_submit">Send, Luna will take it from here</button>
+                  <p class="f-hint" style="text-align:center;margin-top:12px" data-i18n="f_after">After you send this, watch for our confirmation email, and check your spam folder if it doesn't arrive.</p>
+                </form>
+                <div class="success-panel" id="successPanel" hidden></div>
+              </div>
+            </div>
+          </div>
+        </section>
+    </main>
+
+    <footer>
+      <div class="wrap foot-grid">
+        <div>
+          <p class="fbrand">Salvador Directory - El Salvador</p>
+          <p data-i18n="foot_p">Built town by town, verified owner by owner. Listings start unverified and only earn their stamp when the owner confirms the details.</p>
+        </div>
+        <div>
+          <p><strong data-i18n="foot_owners">Business owners</strong><br />
+          <span data-i18n="foot_contact">Questions, updates, photos:</span></p>
+          <p><a class="btn btn-primary btn-sm" href="mailto:letlunadoit@gmail.com" data-i18n="email_btn">Email Luna</a> <span>· Let Luna Do It</span></p>
+          <p class="foot-areas"><a href="/el-zonte/">El Zonte</a> · <a href="/el-tunco/">El Tunco</a> · <a href="/el-sunzal/">El Sunzal</a> · <a href="/la-libertad/">La Libertad</a> · <a href="/berlin/">Berlín</a> · <a href="/el-cuco/">El Cuco</a> · <a href="/san-benito/">San Benito</a> · <a href="/oriente-salvaje/">Oriente Salvaje</a> · <a href="/escalon/">Escalón</a> · <a href="/suchitoto/">Suchitoto</a> · <a href="/costa-del-sol/">Costa del Sol</a> · <a href="/juayua/">Juayúa</a> · <a href="/mission/" data-i18n="nav_mission2">Our Mission</a> · <a href="/claim/" data-i18n="nav_claim2">Add / claim your business</a></p>
+        </div>
+      </div>
+    </footer>
+    <button type="button" class="to-top" id="toTop" aria-label="Back to top">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+    </button>
+    
+    <script src="/assets/app.js" defer></script>
+  </body>
+</html>
