@@ -13,7 +13,7 @@
     <meta name="color-scheme" content="light dark" />
     <script>
       (function(){
-        var routes={"/":"/","/mission":"/mission/","/claim":"/claim/","/juayua":"/juayua/","/apaneca":"/apaneca/","/ataco":"/ataco/","/el-zonte":"/el-zonte/","/el-sunzal":"/el-sunzal/","/el-tunco":"/el-tunco/","/la-libertad":"/la-libertad/","/san-benito":"/san-benito/","/escalon":"/escalon/","/centro-historico":"/centro-historico/","/costa-del-sol":"/costa-del-sol/","/suchitoto":"/suchitoto/","/berlin":"/berlin/","/el-cuco":"/el-cuco/","/oriente-salvaje":"/oriente-salvaje/"};
+        var routes={"/":"/","/mission":"/mission/","/claim":"/claim/","/nahuizalco":"/nahuizalco/","/salcoatitan":"/salcoatitan/","/juayua":"/juayua/","/apaneca":"/apaneca/","/ataco":"/ataco/","/el-zonte":"/el-zonte/","/el-sunzal":"/el-sunzal/","/el-tunco":"/el-tunco/","/la-libertad":"/la-libertad/","/santa-elena":"/santa-elena/","/antiguo-cuscatlan":"/antiguo-cuscatlan/","/san-benito":"/san-benito/","/escalon":"/escalon/","/centro-historico":"/centro-historico/","/costa-del-sol":"/costa-del-sol/","/suchitoto":"/suchitoto/","/berlin":"/berlin/","/el-cuco":"/el-cuco/","/oriente-salvaje":"/oriente-salvaje/"};
         if(location.hash.indexOf("#/")!==0)return;
         var raw=location.hash.slice(1),parts=raw.split("?"),target=routes[parts[0]];
         if(!target)return;
@@ -24,16 +24,16 @@
         else history.replaceState(null,"",dest);
       })();
     </script>
-    <meta name="description" content="Claim your free Salvador Directory listing or add a new business in one of 15 live areas across El Salvador." />
+    <meta name="description" content="Claim your free Salvador Directory listing or add a new business in one of 19 live areas across El Salvador." />
     <link rel="canonical" href="https://salvadordirectory.com/claim/" />
     <meta property="og:title" content="Add or Claim Your Business | Salvador Directory - El Salvador" />
-    <meta property="og:description" content="Claim your free Salvador Directory listing or add a new business in one of 15 live areas across El Salvador." />
+    <meta property="og:description" content="Claim your free Salvador Directory listing or add a new business in one of 19 live areas across El Salvador." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://salvadordirectory.com/claim/" />
     <meta property="og:image" content="https://salvadordirectory.com/og-image.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Add or Claim Your Business | Salvador Directory - El Salvador" />
-    <meta name="twitter:description" content="Claim your free Salvador Directory listing or add a new business in one of 15 live areas across El Salvador." />
+    <meta name="twitter:description" content="Claim your free Salvador Directory listing or add a new business in one of 19 live areas across El Salvador." />
     <meta name="twitter:image" content="https://salvadordirectory.com/og-image.jpg" />
     <link rel="icon" href="data:," />
     <title>Add or Claim Your Business | Salvador Directory - El Salvador</title>
@@ -70,21 +70,21 @@
             <div class="form-shell">
               <div class="form-card">
                 <div id="formIntro">
-                  <h2 data-i18n="form_h2">Claim your business, or add a new one</h2>
-                  <p class="sub" data-i18n="form_sub">Free to list, free to update forever. Fill this in once and I'll take it from there by email, confirm your details and get it live. And never worry: you can change anything, anytime. Just email me.</p>
+                  <h2 data-i18n="form_h2">Add your business</h2>
+                  <p class="sub" data-i18n="form_sub">Free to list, free to update forever. Fill this in once and Luna takes it from there by email, confirms your details and gets it live. Change anything, anytime: just email Luna.</p>
                 </div>
                 <div class="form-status error" id="formError" hidden></div>
                 <form id="claimForm" novalidate>
                   <input type="hidden" id="fRef" name="ref" value="" />
                   <div class="single-entry">
-                    <span class="se-title" data-i18n="f_single">Claim your business or add a new one</span>
-                    <span class="se-desc" data-i18n="f_single_d">Don't worry about which one it is, I'll check on my end and sort it out.</span>
+                    <span class="se-title" data-i18n="f_single">Unsure? Email Luna</span>
+                    <span class="se-desc" data-i18n="f_single_d">Not sure if your business is listed, or which option fits? Email Luna and she will sort it out with you.</span><p style="margin:12px 0 0"><a class="btn btn-primary btn-sm" href="mailto:letlunadoit@gmail.com" data-i18n="email_btn">Email Luna</a></p>
                   </div>
 
                   <div class="f-grid">
                     <div class="f-row">
                       <label class="f-label" for="fTown" data-i18n="f_town">Town</label>
-                      <select id="fTown"><option value="Juayúa">Juayúa</option><option value="Apaneca">Apaneca</option><option value="Ataco">Ataco</option><option value="El Zonte" selected>El Zonte</option><option value="El Sunzal">El Sunzal</option><option value="El Tunco">El Tunco</option><option value="La Libertad">La Libertad</option><option value="San Benito">San Benito</option><option value="Escalón">Escalón</option><option value="Centro Histórico">Centro Histórico</option><option value="Costa del Sol">Costa del Sol</option><option value="Suchitoto">Suchitoto</option><option value="Berlín">Berlín</option><option value="El Cuco">El Cuco</option><option value="Oriente Salvaje">Oriente Salvaje</option><option value="" disabled data-i18n="f_town_soon">More towns coming soon</option></select>
+                      <select id="fTown"><option value="Nahuizalco">Nahuizalco</option><option value="Salcoatitán">Salcoatitán</option><option value="Juayúa">Juayúa</option><option value="Apaneca">Apaneca</option><option value="Ataco">Ataco</option><option value="El Zonte" selected>El Zonte</option><option value="El Sunzal">El Sunzal</option><option value="El Tunco">El Tunco</option><option value="La Libertad">La Libertad</option><option value="Santa Elena">Santa Elena</option><option value="Antiguo Cuscatlán">Antiguo Cuscatlán</option><option value="San Benito">San Benito</option><option value="Escalón">Escalón</option><option value="Centro Histórico">Centro Histórico</option><option value="Costa del Sol">Costa del Sol</option><option value="Suchitoto">Suchitoto</option><option value="Berlín">Berlín</option><option value="El Cuco">El Cuco</option><option value="Oriente Salvaje">Oriente Salvaje</option><option value="" disabled data-i18n="f_town_soon">More towns coming soon</option></select>
                     </div>
                     <div class="f-row">
                       <label class="f-label" for="fCat" data-i18n="f_cat">Category</label>
@@ -191,15 +191,15 @@
                     <div class="radio-cards cols3">
                       <label class="radio-card">
                         <input type="radio" name="tier" value="free" checked />
-                        <span class="rc-body"><span class="rc-title" data-i18n="tier_free">Free</span><span class="rc-price">$0</span><span class="rc-desc" data-i18n="tier_free_d">Name, description, landmark, WhatsApp as plain text, map link. Free forever.</span></span>
+                        <span class="rc-body"><span class="rc-title" data-i18n="tier_free">Free</span><span class="rc-price">$0</span><span class="rc-desc" data-i18n="tier_free_d">Name, address, WhatsApp as plain text, map link. Free forever.</span></span>
                       </label>
                       <label class="radio-card">
                         <input type="radio" name="tier" value="featured" />
-                        <span class="rc-body"><span class="rc-title">Featured</span><span class="rc-price">$50</span><span class="rc-desc" data-i18n="tier_feat_d">One-time. Adds your photo and a tappable WhatsApp button.</span></span>
+                        <span class="rc-body"><span class="rc-title">Featured</span><span class="rc-price">$50</span><span class="rc-desc" data-i18n="tier_feat_d">Everything in Free, plus your photo and a tappable WhatsApp button. One-time $50.</span></span>
                       </label>
                       <label class="radio-card">
                         <input type="radio" name="tier" value="premium" />
-                        <span class="rc-body"><span class="rc-title">Premium</span><span class="rc-price">$250</span><span class="rc-desc" data-i18n="tier_prem_d">One-time. Your own full page, big photo, full menu or price list, top placement.</span></span>
+                        <span class="rc-body"><span class="rc-title">Premium</span><span class="rc-price">$250</span><span class="rc-desc" data-i18n="tier_prem_d">Everything in Featured, plus your own full page, a mini website submitted to Google and AI, five photos, and your full menu or product/company description. One-time $250.</span></span>
                       </label>
                     </div>
                     <p class="f-hint" data-i18n="f_tier_hint">No monthly fees, ever. If you pick Featured or Premium, Luna sends your secure payment link by email after confirming your details.</p>
@@ -240,7 +240,7 @@
           <p><strong data-i18n="foot_owners">Business owners</strong><br />
           <span data-i18n="foot_contact">Questions, updates, photos:</span></p>
           <p><a class="btn btn-primary btn-sm" href="mailto:letlunadoit@gmail.com" data-i18n="email_btn">Email Luna</a> <span>· Let Luna Do It</span></p>
-          <p class="foot-areas"><a href="/juayua/">Juayúa</a> · <a href="/apaneca/">Apaneca</a> · <a href="/ataco/">Ataco</a> · <a href="/el-zonte/">El Zonte</a> · <a href="/el-sunzal/">El Sunzal</a> · <a href="/el-tunco/">El Tunco</a> · <a href="/la-libertad/">La Libertad</a> · <a href="/san-benito/">San Benito</a> · <a href="/escalon/">Escalón</a> · <a href="/centro-historico/">Centro Histórico</a> · <a href="/costa-del-sol/">Costa del Sol</a> · <a href="/suchitoto/">Suchitoto</a> · <a href="/berlin/">Berlín</a> · <a href="/el-cuco/">El Cuco</a> · <a href="/oriente-salvaje/">Oriente Salvaje</a> · <a href="/mission/" data-i18n="nav_mission2">Our Mission</a> · <a href="/claim/" data-i18n="nav_claim2">Add / claim your business</a></p>
+          <p class="foot-areas"><a href="/nahuizalco/">Nahuizalco</a> · <a href="/salcoatitan/">Salcoatitán</a> · <a href="/juayua/">Juayúa</a> · <a href="/apaneca/">Apaneca</a> · <a href="/ataco/">Ataco</a> · <a href="/el-zonte/">El Zonte</a> · <a href="/el-sunzal/">El Sunzal</a> · <a href="/el-tunco/">El Tunco</a> · <a href="/la-libertad/">La Libertad</a> · <a href="/santa-elena/">Santa Elena</a> · <a href="/antiguo-cuscatlan/">Antiguo Cuscatlán</a> · <a href="/san-benito/">San Benito</a> · <a href="/escalon/">Escalón</a> · <a href="/centro-historico/">Centro Histórico</a> · <a href="/costa-del-sol/">Costa del Sol</a> · <a href="/suchitoto/">Suchitoto</a> · <a href="/berlin/">Berlín</a> · <a href="/el-cuco/">El Cuco</a> · <a href="/oriente-salvaje/">Oriente Salvaje</a> · <a href="/mission/" data-i18n="nav_mission2">Our Mission</a> · <a href="/claim/" data-i18n="nav_claim2">Add / claim your business</a></p>
         </div>
       </div>
     </footer>
