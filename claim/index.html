@@ -13,7 +13,7 @@
     <meta name="color-scheme" content="light dark" />
     <script>
       (function(){
-        var routes={"/":"/","/el-zonte":"/el-zonte/","/el-tunco":"/el-tunco/","/el-sunzal":"/el-sunzal/","/la-libertad":"/la-libertad/","/berlin":"/berlin/","/el-cuco":"/el-cuco/","/san-benito":"/san-benito/","/oriente-salvaje":"/oriente-salvaje/","/escalon":"/escalon/","/suchitoto":"/suchitoto/","/costa-del-sol":"/costa-del-sol/","/juayua":"/juayua/","/mission":"/mission/","/claim":"/claim/"};
+        var routes={"/":"/","/mission":"/mission/","/claim":"/claim/","/juayua":"/juayua/","/apaneca":"/apaneca/","/ataco":"/ataco/","/el-zonte":"/el-zonte/","/el-sunzal":"/el-sunzal/","/el-tunco":"/el-tunco/","/la-libertad":"/la-libertad/","/san-benito":"/san-benito/","/escalon":"/escalon/","/centro-historico":"/centro-historico/","/costa-del-sol":"/costa-del-sol/","/suchitoto":"/suchitoto/","/berlin":"/berlin/","/el-cuco":"/el-cuco/","/oriente-salvaje":"/oriente-salvaje/"};
         if(location.hash.indexOf("#/")!==0)return;
         var raw=location.hash.slice(1),parts=raw.split("?"),target=routes[parts[0]];
         if(!target)return;
@@ -24,16 +24,16 @@
         else history.replaceState(null,"",dest);
       })();
     </script>
-    <meta name="description" content="Claim your free Salvador Directory listing or add a new business in one of 12 live areas across El Salvador." />
+    <meta name="description" content="Claim your free Salvador Directory listing or add a new business in one of 15 live areas across El Salvador." />
     <link rel="canonical" href="https://salvadordirectory.com/claim/" />
     <meta property="og:title" content="Add or Claim Your Business | Salvador Directory - El Salvador" />
-    <meta property="og:description" content="Claim your free Salvador Directory listing or add a new business in one of 12 live areas across El Salvador." />
+    <meta property="og:description" content="Claim your free Salvador Directory listing or add a new business in one of 15 live areas across El Salvador." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://salvadordirectory.com/claim/" />
     <meta property="og:image" content="https://salvadordirectory.com/og-image.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Add or Claim Your Business | Salvador Directory - El Salvador" />
-    <meta name="twitter:description" content="Claim your free Salvador Directory listing or add a new business in one of 12 live areas across El Salvador." />
+    <meta name="twitter:description" content="Claim your free Salvador Directory listing or add a new business in one of 15 live areas across El Salvador." />
     <meta name="twitter:image" content="https://salvadordirectory.com/og-image.jpg" />
     <link rel="icon" href="data:," />
     <title>Add or Claim Your Business | Salvador Directory - El Salvador</title>
@@ -84,18 +84,7 @@
                   <div class="f-grid">
                     <div class="f-row">
                       <label class="f-label" for="fTown" data-i18n="f_town">Town</label>
-                      <select id="fTown">
-                        <option value="El Zonte" selected>El Zonte</option>
-                        <option value="El Tunco">El Tunco</option>
-                        <option value="El Sunzal">El Sunzal</option>
-                        <option value="La Libertad">La Libertad</option>
-                        <option value="Berlín">Berlín</option>
-                        <option value="El Cuco">El Cuco</option>
-                        <option value="San Benito">San Benito</option>
-                        <option value="Oriente Salvaje">Oriente Salvaje</option>
-                        <option value="Escalón">Escalón</option>
-                        <option value="Suchitoto">Suchitoto</option><option value="Costa del Sol">Costa del Sol</option><option value="Juayúa">Juayúa</option><option value="" disabled data-i18n="f_town_soon">More towns coming soon</option>
-                      </select>
+                      <select id="fTown"><option value="Juayúa">Juayúa</option><option value="Apaneca">Apaneca</option><option value="Ataco">Ataco</option><option value="El Zonte" selected>El Zonte</option><option value="El Sunzal">El Sunzal</option><option value="El Tunco">El Tunco</option><option value="La Libertad">La Libertad</option><option value="San Benito">San Benito</option><option value="Escalón">Escalón</option><option value="Centro Histórico">Centro Histórico</option><option value="Costa del Sol">Costa del Sol</option><option value="Suchitoto">Suchitoto</option><option value="Berlín">Berlín</option><option value="El Cuco">El Cuco</option><option value="Oriente Salvaje">Oriente Salvaje</option><option value="" disabled data-i18n="f_town_soon">More towns coming soon</option></select>
                     </div>
                     <div class="f-row">
                       <label class="f-label" for="fCat" data-i18n="f_cat">Category</label>
@@ -251,7 +240,7 @@
           <p><strong data-i18n="foot_owners">Business owners</strong><br />
           <span data-i18n="foot_contact">Questions, updates, photos:</span></p>
           <p><a class="btn btn-primary btn-sm" href="mailto:letlunadoit@gmail.com" data-i18n="email_btn">Email Luna</a> <span>· Let Luna Do It</span></p>
-          <p class="foot-areas"><a href="/el-zonte/">El Zonte</a> · <a href="/el-tunco/">El Tunco</a> · <a href="/el-sunzal/">El Sunzal</a> · <a href="/la-libertad/">La Libertad</a> · <a href="/berlin/">Berlín</a> · <a href="/el-cuco/">El Cuco</a> · <a href="/san-benito/">San Benito</a> · <a href="/oriente-salvaje/">Oriente Salvaje</a> · <a href="/escalon/">Escalón</a> · <a href="/suchitoto/">Suchitoto</a> · <a href="/costa-del-sol/">Costa del Sol</a> · <a href="/juayua/">Juayúa</a> · <a href="/mission/" data-i18n="nav_mission2">Our Mission</a> · <a href="/claim/" data-i18n="nav_claim2">Add / claim your business</a></p>
+          <p class="foot-areas"><a href="/juayua/">Juayúa</a> · <a href="/apaneca/">Apaneca</a> · <a href="/ataco/">Ataco</a> · <a href="/el-zonte/">El Zonte</a> · <a href="/el-sunzal/">El Sunzal</a> · <a href="/el-tunco/">El Tunco</a> · <a href="/la-libertad/">La Libertad</a> · <a href="/san-benito/">San Benito</a> · <a href="/escalon/">Escalón</a> · <a href="/centro-historico/">Centro Histórico</a> · <a href="/costa-del-sol/">Costa del Sol</a> · <a href="/suchitoto/">Suchitoto</a> · <a href="/berlin/">Berlín</a> · <a href="/el-cuco/">El Cuco</a> · <a href="/oriente-salvaje/">Oriente Salvaje</a> · <a href="/mission/" data-i18n="nav_mission2">Our Mission</a> · <a href="/claim/" data-i18n="nav_claim2">Add / claim your business</a></p>
         </div>
       </div>
     </footer>

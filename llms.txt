@@ -5,22 +5,25 @@
 > stamp after the owner claims the listing and confirms the details.
 > English first, with a full Spanish toggle on every page.
 
-Total: 796 listings across 12 live areas (as of 2026-12-10).
+Total: 994 listings across 15 live areas (as of 2026-12-10).
 
 ## Areas
 
+- [Juayúa](https://salvadordirectory.com/juayua/): 46 listings in Sonsonate, El Salvador.
+- [Apaneca](https://salvadordirectory.com/apaneca/): 48 listings in Ahuachapán, El Salvador.
+- [Ataco](https://salvadordirectory.com/ataco/): 81 listings in Ahuachapán, El Salvador.
 - [El Zonte](https://salvadordirectory.com/el-zonte/): 98 listings in La Libertad, El Salvador.
-- [El Tunco](https://salvadordirectory.com/el-tunco/): 118 listings in La Libertad, El Salvador.
 - [El Sunzal](https://salvadordirectory.com/el-sunzal/): 41 listings in La Libertad, El Salvador.
+- [El Tunco](https://salvadordirectory.com/el-tunco/): 118 listings in La Libertad, El Salvador.
 - [La Libertad](https://salvadordirectory.com/la-libertad/): 176 listings in La Libertad, El Salvador.
+- [San Benito](https://salvadordirectory.com/san-benito/): 117 listings in San Salvador, El Salvador.
+- [Escalón](https://salvadordirectory.com/escalon/): 51 listings in San Salvador, El Salvador.
+- [Centro Histórico](https://salvadordirectory.com/centro-historico/): 69 listings in San Salvador, El Salvador.
+- [Costa del Sol](https://salvadordirectory.com/costa-del-sol/): 21 listings in La Paz, El Salvador.
+- [Suchitoto](https://salvadordirectory.com/suchitoto/): 67 listings in Cuscatlán, El Salvador.
 - [Berlín](https://salvadordirectory.com/berlin/): 6 listings in Usulután, El Salvador.
 - [El Cuco](https://salvadordirectory.com/el-cuco/): 27 listings in San Miguel, El Salvador.
-- [San Benito](https://salvadordirectory.com/san-benito/): 117 listings in San Salvador, El Salvador.
 - [Oriente Salvaje](https://salvadordirectory.com/oriente-salvaje/): 28 listings in San Miguel, El Salvador.
-- [Escalón](https://salvadordirectory.com/escalon/): 51 listings in San Salvador, El Salvador.
-- [Suchitoto](https://salvadordirectory.com/suchitoto/): 67 listings in Cuscatlán, El Salvador.
-- [Costa del Sol](https://salvadordirectory.com/costa-del-sol/): 21 listings in La Paz, El Salvador.
-- [Juayúa](https://salvadordirectory.com/juayua/): 46 listings in Sonsonate, El Salvador.
 
 ## Key pages
 
