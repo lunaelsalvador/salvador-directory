@@ -413,5 +413,8 @@
       .cat-section{ margin:28px 0; }
       .cat-section > h2{ margin:0 0 14px; }
       .foot-areas{ line-height:2; }
+      .area-group{ margin:34px 0 8px; }
+      .area-group > h3{ font-size:1.5rem; margin:0 0 14px; }
+      .listing-group{ margin:18px 0 6px; font-size:1.15rem; }
 
       .town-banner{ width:100%; height:min(42vw,380px); object-fit:cover; border-radius:18px; margin:18px 0 22px; box-shadow:var(--shadow); }
