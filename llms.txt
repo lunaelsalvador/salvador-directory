@@ -5,7 +5,7 @@
 > stamp after the owner claims the listing and confirms the details.
 > English first, with a full Spanish toggle on every page.
 
-Total: 1,199 listings across 19 live areas (as of 2026-12-10).
+Total: 1,340 listings across 25 live areas (as of 2026-12-11).
 
 ## Areas
 
@@ -18,11 +18,17 @@ Total: 1,199 listings across 19 live areas (as of 2026-12-10).
 - [El Sunzal](https://salvadordirectory.com/el-sunzal/): 41 listings in La Libertad, El Salvador.
 - [El Tunco](https://salvadordirectory.com/el-tunco/): 118 listings in La Libertad, El Salvador.
 - [La Libertad](https://salvadordirectory.com/la-libertad/): 176 listings in La Libertad, El Salvador.
+- [Zaragoza](https://salvadordirectory.com/zaragoza/): 34 listings in La Libertad, El Salvador.
+- [Santa Tecla](https://salvadordirectory.com/santa-tecla/): 26 listings in La Libertad, El Salvador.
 - [Santa Elena](https://salvadordirectory.com/santa-elena/): 72 listings in La Libertad, El Salvador.
 - [Antiguo Cuscatlán](https://salvadordirectory.com/antiguo-cuscatlan/): 92 listings in La Libertad, El Salvador.
 - [San Benito](https://salvadordirectory.com/san-benito/): 117 listings in San Salvador, El Salvador.
 - [Escalón](https://salvadordirectory.com/escalon/): 51 listings in San Salvador, El Salvador.
+- [Flor Blanca](https://salvadordirectory.com/flor-blanca/): 22 listings in San Salvador, El Salvador.
+- [Colonia Médica](https://salvadordirectory.com/colonia-medica/): 20 listings in San Salvador, El Salvador.
+- [Miramonte](https://salvadordirectory.com/miramonte/): 24 listings in San Salvador, El Salvador.
 - [Centro Histórico](https://salvadordirectory.com/centro-historico/): 83 listings in San Salvador, El Salvador.
+- [Ilopango](https://salvadordirectory.com/ilopango/): 15 listings in San Salvador, El Salvador.
 - [Costa del Sol](https://salvadordirectory.com/costa-del-sol/): 21 listings in La Paz, El Salvador.
 - [Suchitoto](https://salvadordirectory.com/suchitoto/): 67 listings in Cuscatlán, El Salvador.
 - [Berlín](https://salvadordirectory.com/berlin/): 6 listings in Usulután, El Salvador.
