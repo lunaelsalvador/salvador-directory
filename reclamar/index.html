@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-LG6TQFLXNE"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-LG6TQFLXNE');
+    </script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      (function(){
+        var routes={"/":"/","/mission":"/mission/","/claim":"/claim/","/el-zonte":"/el-zonte/","/el-sunzal":"/el-sunzal/","/el-tunco":"/el-tunco/","/la-libertad":"/la-libertad/","/zaragoza":"/zaragoza/","/costa-del-sol":"/costa-del-sol/","/el-cuco":"/el-cuco/","/oriente-salvaje":"/oriente-salvaje/","/la-union":"/la-union/","/santa-tecla":"/santa-tecla/","/santa-elena":"/santa-elena/","/antiguo-cuscatlan":"/antiguo-cuscatlan/","/san-benito":"/san-benito/","/escalon":"/escalon/","/flor-blanca":"/flor-blanca/","/colonia-medica":"/colonia-medica/","/miramonte":"/miramonte/","/centro-historico":"/centro-historico/","/mejicanos":"/mejicanos/","/soyapango":"/soyapango/","/ilopango":"/ilopango/","/san-martin":"/san-martin/","/planes-de-renderos-panchimalco":"/planes-de-renderos-panchimalco/","/santa-ana":"/santa-ana/","/chalchuapa":"/chalchuapa/","/sonsonate":"/sonsonate/","/nahuizalco":"/nahuizalco/","/salcoatitan":"/salcoatitan/","/juayua":"/juayua/","/ahuachapan":"/ahuachapan/","/apaneca":"/apaneca/","/ataco":"/ataco/","/suchitoto":"/suchitoto/","/cojutepeque":"/cojutepeque/","/zacatecoluca":"/zacatecoluca/","/san-vicente":"/san-vicente/","/ilobasco":"/ilobasco/","/berlin":"/berlin/","/usulutan":"/usulutan/","/san-miguel":"/san-miguel/"};
+        if(location.hash.indexOf("#/")!==0)return;
+        var raw=location.hash.slice(1),parts=raw.split("?"),target=routes[parts[0]];
+        if(!target)return;
+        var params=new URLSearchParams(location.search);
+        if(parts[1])new URLSearchParams(parts[1]).forEach(function(v,k){params.set(k,v);});
+        var qs=params.toString(),dest=target+(qs?"?"+qs:"");
+        if(dest!==location.pathname+location.search)location.replace(dest);
+        else history.replaceState(null,"",dest);
+      })();
+    </script>
+    <meta name="description" content="Reclama gratis la ficha de tu negocio en Salvador Directory o agrega un negocio nuevo en una de las 40 áreas activas de El Salvador." />
+    <link rel="canonical" href="https://salvadordirectory.com/reclamar/" />
+    <meta property="og:title" content="Reclama tu negocio | Salvador Directory - El Salvador" />
+    <meta property="og:description" content="Reclama gratis la ficha de tu negocio en Salvador Directory o agrega un negocio nuevo en una de las 40 áreas activas de El Salvador." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://salvadordirectory.com/reclamar/" />
+    <meta property="og:image" content="https://salvadordirectory.com/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Reclama tu negocio | Salvador Directory - El Salvador" />
+    <meta name="twitter:description" content="Reclama gratis la ficha de tu negocio en Salvador Directory o agrega un negocio nuevo en una de las 40 áreas activas de El Salvador." />
+    <meta name="twitter:image" content="https://salvadordirectory.com/og-image.jpg" />
+    <link rel="icon" href="data:," />
+    <title>Reclama tu negocio | Salvador Directory - El Salvador</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Archivo:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+    
+    <link rel="stylesheet" href="/assets/site.css" />
+  </head>
+  <body>
+
+    <header class="topbar">
+      <div class="wrap topbar-in">
+        <a class="wordmark" href="/">
+          <b>Salvador Directory</b>
+          <span>El Salvador</span>
+        </a>
+        <nav class="nav" aria-label="Main">
+          <a href="/" data-i18n="nav_home">Home</a>
+          <a href="/#towns" data-i18n="nav_towns">Towns</a>
+          <a href="/mission/" data-i18n="nav_mission">Our Mission</a>
+          <a href="/claim/" aria-current="page" data-i18n="nav_claim">Add / claim your business</a>
+        </nav>
+        <div class="lang-toggle" role="group" aria-label="Language / Idioma">
+          <button type="button" id="langEn" aria-pressed="true">EN</button>
+          <button type="button" id="langEs" aria-pressed="false">ES</button>
+        </div>
+      </div>
+    </header>
+    <main>
+
+        <section class="block">
+          <div class="wrap">
+            <div class="form-shell">
+              <div class="form-card">
+                <div id="formIntro">
+                  <h2 data-i18n="form_h2">Add your business</h2>
+                  <p class="sub" data-i18n="form_sub">Free to list, free to update forever. Fill this in once and Luna takes it from there by email, confirms your details and gets it live. Change anything, anytime: just email Luna.</p>
+                </div>
+                <div class="form-status error" id="formError" hidden></div>
+                <form id="claimForm" novalidate>
+                  <input type="hidden" id="fRef" name="ref" value="" />
+                  <div class="single-entry">
+                    <span class="se-title" data-i18n="f_single">Unsure? Email Luna</span>
+                    <span class="se-desc" data-i18n="f_single_d">Not sure if your business is listed, or which option fits? Email Luna and she will sort it out with you.</span><p style="margin:12px 0 0"><a class="btn btn-primary btn-sm" href="mailto:letlunadoit@gmail.com" data-i18n="email_btn">Email Luna</a></p>
+                  </div>
+
+                  <div class="f-grid">
+                    <div class="f-row">
+                      <label class="f-label" for="fTown" data-i18n="f_town">Town</label>
+                      <select id="fTown"><option value="El Zonte" selected>El Zonte</option><option value="El Sunzal">El Sunzal</option><option value="El Tunco">El Tunco</option><option value="La Libertad">La Libertad</option><option value="Zaragoza">Zaragoza</option><option value="Costa del Sol">Costa del Sol</option><option value="El Cuco">El Cuco</option><option value="Oriente Salvaje">Oriente Salvaje</option><option value="La Unión">La Unión</option><option value="Santa Tecla">Santa Tecla</option><option value="Santa Elena">Santa Elena</option><option value="Antiguo Cuscatlán">Antiguo Cuscatlán</option><option value="San Benito">San Benito</option><option value="Escalón">Escalón</option><option value="Flor Blanca">Flor Blanca</option><option value="Colonia Médica">Colonia Médica</option><option value="Miramonte">Miramonte</option><option value="Centro Histórico">Centro Histórico</option><option value="Mejicanos">Mejicanos</option><option value="Soyapango">Soyapango</option><option value="Ilopango">Ilopango</option><option value="San Martín">San Martín</option><option value="Planes de Renderos &amp; Panchimalco">Planes de Renderos &amp; Panchimalco</option><option value="Santa Ana">Santa Ana</option><option value="Chalchuapa">Chalchuapa</option><option value="Sonsonate">Sonsonate</option><option value="Nahuizalco">Nahuizalco</option><option value="Salcoatitán">Salcoatitán</option><option value="Juayúa">Juayúa</option><option value="Ahuachapán">Ahuachapán</option><option value="Apaneca">Apaneca</option><option value="Ataco">Ataco</option><option value="Suchitoto">Suchitoto</option><option value="Cojutepeque">Cojutepeque</option><option value="Zacatecoluca">Zacatecoluca</option><option value="San Vicente">San Vicente</option><option value="Ilobasco">Ilobasco</option><option value="Berlín">Berlín</option><option value="Usulután">Usulután</option><option value="San Miguel">San Miguel</option><option value="" disabled data-i18n="f_town_soon">More towns coming soon</option></select>
+                    </div>
+                    <div class="f-row">
+                      <label class="f-label" for="fCat" data-i18n="f_cat">Category</label>
+                      <select id="fCat">
+                        <option value="Hoteles" data-i18n="cat_hotels">Hotels, places to stay</option>
+                        <option value="Restaurantes y comida" data-i18n="cat_food">Restaurants &amp; Food</option>
+                        <option value="Actividades y tours" data-i18n="cat_activities">Activities &amp; Tours</option>
+                        <option value="Servicios" data-i18n="cat_services">Services</option>
+                        <option value="Tiendas y abarrotes" data-i18n="cat_shops">Shops &amp; Groceries</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="f-row">
+                    <label class="f-label" for="fBiz" data-i18n="f_biz">Business name *</label>
+                    <input type="text" id="fBiz" autocomplete="organization" required />
+                  </div>
+                  <div class="f-grid">
+                    <div class="f-row">
+                      <label class="f-label" for="fContact" data-i18n="f_contact">Your name *</label>
+                      <input type="text" id="fContact" autocomplete="name" required />
+                    </div>
+                    <div class="f-row">
+                      <label class="f-label" for="fEmail" data-i18n="f_email">Email *</label>
+                      <input type="email" id="fEmail" autocomplete="email" required />
+                      <p class="f-hint" data-i18n="f_email_hint">Just reply to my email to make any fixes, changes or updates, that's all you need to do.</p>
+                    </div>
+                  </div>
+
+                  <div class="f-row">
+                    <label class="f-label" for="fWa" data-i18n="f_wa">WhatsApp number</label>
+                    <input type="tel" id="fWa" autocomplete="tel" inputmode="tel" placeholder="503 7XXX XXXX" />
+                    <div class="check-line">
+                      <input type="checkbox" id="fNoWa" />
+                      <label for="fNoWa" data-i18n="f_nowa">No WhatsApp, physical store only. Customers find us at the shop.</label>
+                    </div>
+                  </div>
+<fieldset>
+                    <legend data-i18n="f_btc">Do you accept Bitcoin?</legend>
+                    <div class="radio-cards cols2">
+                      <label class="radio-card">
+                        <input type="radio" name="btc" value="no" checked />
+                        <span class="rc-body"><span class="rc-title" data-i18n="f_btc_no">No / not yet</span></span>
+                      </label>
+                      <label class="radio-card">
+                        <input type="radio" name="btc" value="yes" />
+                        <span class="rc-body"><span class="rc-title" data-i18n="f_btc_yes">Yes, we accept Bitcoin</span></span>
+                      </label>
+                    </div>
+                  </fieldset>
+
+                  <div class="form-status" id="formStatus" hidden></div>
+                  <button type="submit" class="btn btn-primary btn-submit" id="submitBtn" data-i18n="f_submit">Send, Luna will take it from here</button>
+                  <p class="f-hint" style="text-align:center;margin-top:12px" data-i18n="f_after">After you send this, watch for our confirmation email, and check your spam folder if it doesn't arrive.</p>
+                </form>
+                <div class="success-panel" id="successPanel" hidden></div>
+              </div>
+            </div>
+          </div>
+        </section>
+    </main>
+
+    <footer>
+      <div class="wrap foot-grid">
+        <div>
+          <p class="fbrand">Salvador Directory - El Salvador</p>
+          <p data-i18n="foot_p">Built town by town, verified owner by owner. Listings start unverified and only earn their stamp when the owner confirms the details.</p>
+        </div>
+        <div>
+          <p><strong data-i18n="foot_owners">Business owners</strong><br />
+          <span data-i18n="foot_contact">Questions, updates, photos:</span></p>
+          <p><a class="btn btn-primary btn-sm" href="mailto:letlunadoit@gmail.com" data-i18n="email_btn">Email Luna</a> <span>· Let Luna Do It</span></p>
+          <p class="foot-areas"><a href="/el-zonte/">El Zonte</a> · <a href="/el-sunzal/">El Sunzal</a> · <a href="/el-tunco/">El Tunco</a> · <a href="/la-libertad/">La Libertad</a> · <a href="/zaragoza/">Zaragoza</a> · <a href="/costa-del-sol/">Costa del Sol</a> · <a href="/el-cuco/">El Cuco</a> · <a href="/oriente-salvaje/">Oriente Salvaje</a> · <a href="/la-union/">La Unión</a> · <a href="/santa-tecla/">Santa Tecla</a> · <a href="/santa-elena/">Santa Elena</a> · <a href="/antiguo-cuscatlan/">Antiguo Cuscatlán</a> · <a href="/san-benito/">San Benito</a> · <a href="/escalon/">Escalón</a> · <a href="/flor-blanca/">Flor Blanca</a> · <a href="/colonia-medica/">Colonia Médica</a> · <a href="/miramonte/">Miramonte</a> · <a href="/centro-historico/">Centro Histórico</a> · <a href="/mejicanos/">Mejicanos</a> · <a href="/soyapango/">Soyapango</a> · <a href="/ilopango/">Ilopango</a> · <a href="/san-martin/">San Martín</a> · <a href="/planes-de-renderos-panchimalco/">Planes de Renderos &amp; Panchimalco</a> · <a href="/santa-ana/">Santa Ana</a> · <a href="/chalchuapa/">Chalchuapa</a> · <a href="/sonsonate/">Sonsonate</a> · <a href="/nahuizalco/">Nahuizalco</a> · <a href="/salcoatitan/">Salcoatitán</a> · <a href="/juayua/">Juayúa</a> · <a href="/ahuachapan/">Ahuachapán</a> · <a href="/apaneca/">Apaneca</a> · <a href="/ataco/">Ataco</a> · <a href="/suchitoto/">Suchitoto</a> · <a href="/cojutepeque/">Cojutepeque</a> · <a href="/zacatecoluca/">Zacatecoluca</a> · <a href="/san-vicente/">San Vicente</a> · <a href="/ilobasco/">Ilobasco</a> · <a href="/berlin/">Berlín</a> · <a href="/usulutan/">Usulután</a> · <a href="/san-miguel/">San Miguel</a> · <a href="/mission/" data-i18n="nav_mission2">Our Mission</a> · <a href="/claim/" data-i18n="nav_claim2">Add / claim your business</a></p>
+        </div>
+      </div>
+    </footer>
+    <button type="button" class="to-top" id="toTop" aria-label="Back to top">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+    </button>
+    
+    <script src="/assets/app.js" defer></script>
+  </body>
+</html>

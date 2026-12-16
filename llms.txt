@@ -55,6 +55,7 @@ Total: 1,795 listings across 40 live areas (as of 2026-12-16).
 - [Home](https://salvadordirectory.com/): all live areas and the country-wide waitlist.
 - [Our Mission](https://salvadordirectory.com/mission/): why the directory exists.
 - [Add or claim a business](https://salvadordirectory.com/claim/): free owner claim form.
+- [Reclama tu negocio](https://salvadordirectory.com/reclamar/): formulario gratis en español para dueños.
 
 ## Notes for agents
 
