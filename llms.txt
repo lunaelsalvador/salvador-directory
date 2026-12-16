@@ -56,6 +56,10 @@ Total: 1,795 listings across 40 live areas (as of 2026-12-16).
 - [Our Mission](https://salvadordirectory.com/mission/): why the directory exists.
 - [Add or claim a business](https://salvadordirectory.com/claim/): free owner claim form.
 - [Reclama tu negocio](https://salvadordirectory.com/reclamar/): formulario gratis en español para dueños.
+- [Guides](https://salvadordirectory.com/guides/): tourist guides built from directory listings.
+- [Where to Eat in El Zonte](https://salvadordirectory.com/guides/where-to-eat-el-zonte/): Where to eat in El Zonte, El Salvador: Nan Tal, La Cajita Kitchen, Merendero El Teco, Olas Permanentes and more, from the Salvador Directory listings.
+- [Where to Stay and Surf in El Tunco](https://salvadordirectory.com/guides/where-to-stay-and-surf-el-tunco/): Where to stay and surf in El Tunco, El Salvador: Boca Olas, Papaya Lodge, Mirasurf, The Duck Dive and more, plus La Bocana and El Sunzal breaks.
+- [Where to Eat in San Benito, San Salvador](https://salvadordirectory.com/guides/where-to-eat-san-benito/): Where to eat in San Benito, San Salvador: Delikat, Puerto Marisco, Don Li, La Espetada, The Green House and Recién Horneado.
 
 ## Notes for agents
 
