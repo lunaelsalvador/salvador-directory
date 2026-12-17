@@ -12,7 +12,9 @@
     if (location.pathname === "/reclamar/" || location.pathname === "/reclamar") lang = "es";
   } catch(e){}
 
-  function t(key){ return (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key; }
+  /* Never return the raw key: a missing translation must render as
+     empty so callers keep the prerendered human text/placeholder. */
+  function t(key){ return (I18N[lang] && I18N[lang][key]) || (I18N.en && I18N.en[key]) || ""; }
   function esc(s){
     return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
       return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c];
@@ -253,7 +255,7 @@
     masterWaiters.push(cb);
     if (masterLoading) return;
     masterLoading = true;
-    fetch("/assets/search-index.json").then(function(r){
+    fetch("/assets/search-index.json?v=2bf3c575a3").then(function(r){
       if (!r.ok) throw new Error("index " + r.status);
       return r.json();
     }).then(function(rows){
@@ -361,7 +363,7 @@
     var input = wrap.querySelector(".master-search-input");
     var box = wrap.querySelector(".master-results");
     if (!input || !box) return;
-    input.setAttribute("aria-label", t("master_search_label"));
+    var lbl = t("master_search_label"); if (lbl) input.setAttribute("aria-label", lbl);
     input.addEventListener("focus", function(){ loadMasterIndex(function(){}); });
     input.addEventListener("input", function(){ renderMaster(box, input); });
     input.addEventListener("keydown", function(e){
@@ -380,7 +382,7 @@
       var input = wrap.querySelector(".master-search-input");
       var box = wrap.querySelector(".master-results");
       if (input && box) {
-        input.setAttribute("aria-label", t("master_search_label"));
+        var lbl = t("master_search_label"); if (lbl) input.setAttribute("aria-label", lbl);
         if (!box.hidden) renderMaster(box, input);
       }
     });
@@ -400,12 +402,14 @@
       if (v && v !== key) el.textContent = v;
     });
     document.querySelectorAll("[data-i18n-ph]").forEach(function(el){
-      var v = t(el.getAttribute("data-i18n-ph"));
-      if (v) el.setAttribute("placeholder", v);
+      var key = el.getAttribute("data-i18n-ph");
+      var v = t(key);
+      if (v && v !== key) el.setAttribute("placeholder", v);
     });
     document.querySelectorAll("[data-i18n-alt]").forEach(function(el){
-      var v = t(el.getAttribute("data-i18n-alt"));
-      if (v) el.setAttribute("alt", v);
+      var key = el.getAttribute("data-i18n-alt");
+      var v = t(key);
+      if (v && v !== key) el.setAttribute("alt", v);
     });
     var waBtn = document.getElementById("waShareBtn");
     if (waBtn) waBtn.setAttribute("href", "https://wa.me/?text=" + encodeURIComponent(shareMessage()));
