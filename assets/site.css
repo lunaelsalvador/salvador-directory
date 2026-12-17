@@ -426,7 +426,18 @@
       .guide-loc{ opacity:.75; margin:0 0 6px; }
       .guide-note{ border-left:4px solid var(--sun,#e8a33d); padding:10px 14px; margin:24px 0; }
       .master-search{ position:relative; }
-      .master-search-hero{ margin:22px 0 18px; max-width:620px; }
+      /* Hero dropdown must escape the hero: base .hero{overflow:hidden}
+         clips the absolute results panel (~250px visible on mobile, last
+         entries + showing-first-50 note unreachable). Background img and
+         gradient are absolute inset:0, so visible overflow does not change
+         the hero look; z-index keeps the panel above following sections. */
+      .hero{ overflow:visible; z-index:30; }
+      .hero-in{ z-index:2; }
+      .master-search-hero{ margin:22px 0 18px; max-width:620px; z-index:70; }
+      .master-search-hero .master-results{
+        z-index:80; max-height:min(70dvh,560px);
+        overscroll-behavior:contain; -webkit-overflow-scrolling:touch;
+      }
       .master-search-hero input{
         font:inherit; font-size:1.05rem; width:100%; box-sizing:border-box;
         padding:15px 18px 15px 46px; border:2px solid rgba(255,255,255,.65);

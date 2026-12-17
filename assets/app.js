@@ -286,7 +286,7 @@
     masterWaiters.push(cb);
     if (masterLoading) return;
     masterLoading = true;
-    fetch("/assets/search-index.json?v=1695cad107").then(function(r){
+    fetch("/assets/search-index.json?v=2382d755b9").then(function(r){
       if (!r.ok) throw new Error("index " + r.status);
       return r.json();
     }).then(function(rows){
