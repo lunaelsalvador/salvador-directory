@@ -457,6 +457,28 @@
       .master-hit .mh-desc{ display:block; font-size:.9rem; opacity:.85; }
       .master-empty{ padding:14px 16px; }
       .wa-share-row{ margin:18px 0 4px; }
-      @media (max-width:640px){ .master-search-head{ flex-basis:100%; max-width:none; order:5; } }
+      /* Town search pill (Dean mobile screenshot Dec 16): icon and clear
+         button live INSIDE the pill. Without this the clear button wraps
+         below the full-width input and drags the icon's 50% point down. */
+      .searchbox{ position:relative; display:flex; align-items:center; flex-wrap:nowrap; }
+      .searchbox input{
+        flex:1 1 auto; min-width:0; width:100%; box-sizing:border-box;
+        padding:10px 44px 10px 38px;
+      }
+      .searchbox > svg{
+        position:absolute; left:13px; top:50%; transform:translateY(-50%);
+        color:var(--ink-soft); pointer-events:none; z-index:2; flex:none;
+      }
+      .searchbox #clearSearch{
+        position:absolute; right:6px; top:50%; transform:translateY(-50%);
+        width:36px; height:36px; display:grid; place-items:center;
+        background:none; border:0; color:inherit; font-size:20px;
+        line-height:1; cursor:pointer; padding:0; z-index:2;
+      }
+      .searchbox #clearSearch[hidden]{ display:none !important; }
+      @media (max-width:640px){
+        .master-search-head{ flex-basis:100%; max-width:none; order:5; }
+        .searchbox{ margin-left:0; width:100%; }
+      }
 
       .town-banner{ width:100%; height:min(42vw,380px); object-fit:cover; border-radius:18px; margin:18px 0 22px; box-shadow:var(--shadow); }

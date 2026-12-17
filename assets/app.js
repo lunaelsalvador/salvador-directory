@@ -286,7 +286,7 @@
     masterWaiters.push(cb);
     if (masterLoading) return;
     masterLoading = true;
-    fetch("/assets/search-index.json?v=bccbf6d42a").then(function(r){
+    fetch("/assets/search-index.json?v=1695cad107").then(function(r){
       if (!r.ok) throw new Error("index " + r.status);
       return r.json();
     }).then(function(rows){
@@ -400,8 +400,14 @@
     input.addEventListener("keydown", function(e){
       if (e.key === "Escape") { box.hidden = true; input.blur(); }
       if (e.key === "Enter") {
-        var first = box.querySelector(".master-hit");
-        if (first) location.href = first.getAttribute("href");
+        /* Dean Dec 16: keyboard Search/Enter must NOT auto-open the first
+           result. Keep the full results list for the term; only an
+           explicit tap/click on a result navigates. */
+        e.preventDefault();
+        renderMaster(box, input);
+        box.hidden = false;
+        input.blur();
+        box.scrollIntoView({block:"nearest"});
       }
     });
     document.addEventListener("click", function(e){
