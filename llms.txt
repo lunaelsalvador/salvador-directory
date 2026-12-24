@@ -5,14 +5,14 @@
 > stamp after the owner claims the listing and confirms the details.
 > English first, with a full Spanish toggle on every page.
 
-Total: 1,798 listings across 40 live areas (as of 2026-12-17).
+Total: 1,799 listings across 40 live areas (as of 2026-12-23).
 
 ## Areas
 
 - [El Zonte](https://salvadordirectory.com/el-zonte/): 99 listings in La Libertad, El Salvador.
 - [El Sunzal](https://salvadordirectory.com/el-sunzal/): 41 listings in La Libertad, El Salvador.
 - [El Tunco](https://salvadordirectory.com/el-tunco/): 118 listings in La Libertad, El Salvador.
-- [La Libertad](https://salvadordirectory.com/la-libertad/): 177 listings in La Libertad, El Salvador.
+- [La Libertad](https://salvadordirectory.com/la-libertad/): 178 listings in La Libertad, El Salvador.
 - [Zaragoza](https://salvadordirectory.com/zaragoza/): 34 listings in La Libertad, El Salvador.
 - [Costa del Sol](https://salvadordirectory.com/costa-del-sol/): 21 listings in La Paz, El Salvador.
 - [El Cuco](https://salvadordirectory.com/el-cuco/): 27 listings in San Miguel, El Salvador.
@@ -56,7 +56,7 @@ Total: 1,798 listings across 40 live areas (as of 2026-12-17).
 - [Our Mission](https://salvadordirectory.com/mission/): why the directory exists.
 - [Add or claim a business](https://salvadordirectory.com/claim/): free owner claim form.
 - [Reclama tu negocio](https://salvadordirectory.com/reclamar/): formulario gratis en español para dueños.
-- [Pupusa Power](https://salvadordirectory.com/pupusas/): 121 pupusa places in 27 areas, grouped by area; 13 areas have none listed yet. Listings are unverified until owners claim them.
+- [Pupusa Power](https://salvadordirectory.com/pupusas/): 122 pupusa places in 27 areas, grouped by area; 13 areas have none listed yet. Listings are unverified until owners claim them.
 - [Guides](https://salvadordirectory.com/guides/): tourist guides built from directory listings.
 - [Where to Eat in El Zonte](https://salvadordirectory.com/guides/where-to-eat-el-zonte/): Where to eat in El Zonte, El Salvador: Nan Tal, La Cajita Kitchen, Merendero El Teco, Olas Permanentes and more, from the Salvador Directory listings.
 - [Where to Stay and Surf in El Tunco](https://salvadordirectory.com/guides/where-to-stay-and-surf-el-tunco/): Where to stay and surf in El Tunco, El Salvador: Boca Olas, Papaya Lodge, Mirasurf, The Duck Dive and more, plus La Bocana and El Sunzal breaks.
