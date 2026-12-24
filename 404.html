@@ -41,7 +41,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Archivo:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
     
-    <link rel="stylesheet" href="/assets/site.css?v=a456106075" />
+    <link rel="stylesheet" href="/assets/site.css?v=6b028f67c6" />
   </head>
   <body>
 
@@ -74,10 +74,31 @@
     </header>
     <main>
 
+      <script>
+      (function(){
+        var slugs = ["ahuachapan", "antiguo-cuscatlan", "apaneca", "ataco", "berlin", "centro-historico", "chalchuapa", "cojutepeque", "colonia-medica", "costa-del-sol", "el-cuco", "el-sunzal", "el-tunco", "el-zonte", "escalon", "flor-blanca", "ilobasco", "ilopango", "juayua", "la-libertad", "la-union", "mejicanos", "miramonte", "nahuizalco", "oriente-salvaje", "planes-de-renderos-panchimalco", "salcoatitan", "san-benito", "san-martin", "san-miguel", "san-vicente", "santa-ana", "santa-elena", "santa-tecla", "sonsonate", "soyapango", "suchitoto", "usulutan", "zacatecoluca", "zaragoza"];
+        var parts = location.pathname.replace(/^\/+|\/+$/g, "").split("/");
+        var last = parts[parts.length - 1] || "";
+        var dest = "";
+        if (parts[0] === "add-or-claim-a-listing") dest = "/claim/";
+        else if (parts[0] === "browse") dest = "/";
+        else if (parts[0] === "locations" || parts[0] === "business-category") dest = "/#towns";
+        else if (last === "oriente") dest = "/oriente-salvaje/";
+        else if (slugs.indexOf(last) !== -1) dest = "/" + last + "/";
+        else {
+          var m = last.match(/^(?:places-to-stay|hotels|restaurants|food|activities|services|shops)-(.+)$/);
+          if (m && slugs.indexOf(m[1]) !== -1) dest = "/" + m[1] + "/";
+        }
+        if (dest) location.replace(dest + location.search);
+      })();
+      </script>
       <div class="wrap"><section class="block">
         <h1>Page not found</h1>
-        <p>That page is not in the directory yet. Start from the homepage or choose a live area below.</p>
-        <p><a class="btn btn-primary" href="/">Salvador Directory home</a></p>
+        <p>That page is not in the directory yet. Search from the homepage, browse a live area below, or claim your business free.</p>
+        <p><a class="btn btn-primary" href="/">Salvador Directory home</a>
+           <a class="btn btn-primary" href="/claim/">Claim or add your business free</a>
+           <a class="btn btn-ghost" href="/pupusas/">Pupusa Power</a>
+           <a class="btn btn-ghost" href="/guides/">Guides</a></p>
         <p><a href="/el-zonte/">El Zonte</a> · <a href="/el-sunzal/">El Sunzal</a> · <a href="/el-tunco/">El Tunco</a> · <a href="/la-libertad/">La Libertad</a> · <a href="/zaragoza/">Zaragoza</a> · <a href="/costa-del-sol/">Costa del Sol</a> · <a href="/el-cuco/">El Cuco</a> · <a href="/oriente-salvaje/">Oriente Salvaje</a> · <a href="/la-union/">La Unión</a> · <a href="/santa-tecla/">Santa Tecla</a> · <a href="/santa-elena/">Santa Elena</a> · <a href="/antiguo-cuscatlan/">Antiguo Cuscatlán</a> · <a href="/san-benito/">San Benito</a> · <a href="/escalon/">Escalón</a> · <a href="/flor-blanca/">Flor Blanca</a> · <a href="/colonia-medica/">Colonia Médica</a> · <a href="/miramonte/">Miramonte</a> · <a href="/centro-historico/">Centro Histórico</a> · <a href="/mejicanos/">Mejicanos</a> · <a href="/soyapango/">Soyapango</a> · <a href="/ilopango/">Ilopango</a> · <a href="/san-martin/">San Martín</a> · <a href="/planes-de-renderos-panchimalco/">Planes de Renderos &amp; Panchimalco</a> · <a href="/santa-ana/">Santa Ana</a> · <a href="/chalchuapa/">Chalchuapa</a> · <a href="/sonsonate/">Sonsonate</a> · <a href="/nahuizalco/">Nahuizalco</a> · <a href="/salcoatitan/">Salcoatitán</a> · <a href="/juayua/">Juayúa</a> · <a href="/ahuachapan/">Ahuachapán</a> · <a href="/apaneca/">Apaneca</a> · <a href="/ataco/">Ataco</a> · <a href="/suchitoto/">Suchitoto</a> · <a href="/cojutepeque/">Cojutepeque</a> · <a href="/zacatecoluca/">Zacatecoluca</a> · <a href="/san-vicente/">San Vicente</a> · <a href="/ilobasco/">Ilobasco</a> · <a href="/berlin/">Berlín</a> · <a href="/usulutan/">Usulután</a> · <a href="/san-miguel/">San Miguel</a></p>
       </section></div>
     </main>
@@ -101,6 +122,6 @@
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
     </button>
     
-    <script src="/assets/app.js?v=a456106075" defer></script>
+    <script src="/assets/app.js?v=6b028f67c6" defer></script>
   </body>
 </html>
