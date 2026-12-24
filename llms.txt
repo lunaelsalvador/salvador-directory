@@ -5,14 +5,14 @@
 > stamp after the owner claims the listing and confirms the details.
 > English first, with a full Spanish toggle on every page.
 
-Total: 1,795 listings across 40 live areas (as of 2026-12-17).
+Total: 1,798 listings across 40 live areas (as of 2026-12-17).
 
 ## Areas
 
-- [El Zonte](https://salvadordirectory.com/el-zonte/): 98 listings in La Libertad, El Salvador.
+- [El Zonte](https://salvadordirectory.com/el-zonte/): 99 listings in La Libertad, El Salvador.
 - [El Sunzal](https://salvadordirectory.com/el-sunzal/): 41 listings in La Libertad, El Salvador.
 - [El Tunco](https://salvadordirectory.com/el-tunco/): 118 listings in La Libertad, El Salvador.
-- [La Libertad](https://salvadordirectory.com/la-libertad/): 176 listings in La Libertad, El Salvador.
+- [La Libertad](https://salvadordirectory.com/la-libertad/): 177 listings in La Libertad, El Salvador.
 - [Zaragoza](https://salvadordirectory.com/zaragoza/): 34 listings in La Libertad, El Salvador.
 - [Costa del Sol](https://salvadordirectory.com/costa-del-sol/): 21 listings in La Paz, El Salvador.
 - [El Cuco](https://salvadordirectory.com/el-cuco/): 27 listings in San Miguel, El Salvador.
@@ -22,7 +22,7 @@ Total: 1,795 listings across 40 live areas (as of 2026-12-17).
 - [Santa Elena](https://salvadordirectory.com/santa-elena/): 72 listings in La Libertad, El Salvador.
 - [Antiguo Cuscatlán](https://salvadordirectory.com/antiguo-cuscatlan/): 92 listings in La Libertad, El Salvador.
 - [San Benito](https://salvadordirectory.com/san-benito/): 117 listings in San Salvador, El Salvador.
-- [Escalón](https://salvadordirectory.com/escalon/): 51 listings in San Salvador, El Salvador.
+- [Escalón](https://salvadordirectory.com/escalon/): 52 listings in San Salvador, El Salvador.
 - [Flor Blanca](https://salvadordirectory.com/flor-blanca/): 22 listings in San Salvador, El Salvador.
 - [Colonia Médica](https://salvadordirectory.com/colonia-medica/): 20 listings in San Salvador, El Salvador.
 - [Miramonte](https://salvadordirectory.com/miramonte/): 24 listings in San Salvador, El Salvador.
