@@ -55,7 +55,7 @@ live honestly below the usual size bar, not padded.
 
 ## Key pages
 
-- [Home](https://salvadordirectory.com/): all live areas and the country-wide waitlist.
+- [Home](https://salvadordirectory.com/): all live areas.
 - [Our Mission](https://salvadordirectory.com/mission/): why the directory exists.
 - [Confirm your business](https://salvadordirectory.com/claim/): email Luna your business name + WhatsApp to confirm by email.
 - [Confirma tu negocio](https://salvadordirectory.com/reclamar/): escríbele a Luna el nombre de tu negocio y tu WhatsApp para confirmar por correo.

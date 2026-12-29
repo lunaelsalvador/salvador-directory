@@ -187,25 +187,7 @@
       }
       .town-soon h3{ margin:0; font-size:1.2rem; }
       .town-soon p{ margin:0; color:var(--ink-soft); font-size:.95rem; }
-
-      /* ---------- waitlist (coming-soon towns) ---------- */
-      .waitlist{ margin-top:8px; border-top:1px dashed var(--line); padding-top:14px; }
-      .waitlist-form{ margin-top:14px; display:flex; flex-direction:column; }
-      .waitlist-form .f-row{ margin-bottom:14px; }
-      .waitlist-form .wl-intro{ margin:0 0 14px; }
-      .waitlist-form .form-status{ margin:0 0 14px; }
-      .waitlist-form .btn-submit{ font-size:1rem; padding:12px; }
-      .waitlist-done h4{ margin:0 0 6px; font-size:1.12rem; font-family:"Bricolage Grotesque",sans-serif; }
-      .waitlist-done p{ margin:0 0 10px; }
-      .waitlist-done .spam-note{
-        background:#fdf0dd; border:1px solid #f0d3a0; color:#6d4a0d; border-radius:12px; padding:12px 14px;
-      }
-      @media (prefers-color-scheme: dark){ .waitlist-done .spam-note{ background:#3d2c10; color:#f0cd8d; border-color:#6b4a17; } }
-      .waitlist-done .share-ask{ margin-top:16px; padding-top:14px; border-top:1px solid var(--line); }
-      .waitlist-block{ margin-top:22px; border:1.5px solid var(--line); border-radius:16px; background:var(--surface); padding:20px 22px; }
-      .waitlist-block h3{ margin:0 0 6px; font-size:1.25rem; font-family:"Bricolage Grotesque",sans-serif; }
-      .waitlist-block > p{ margin:0 0 14px; color:var(--ink-soft); max-width:44em; }
-      .waitlist-done .share-ask p{ font-weight:600; margin:0 0 12px; }
+      @media (prefers-color-scheme: dark){ }
 
       .luna-band{ background:var(--blue-deep); color:#eaf3fb; border-radius:20px; overflow:hidden; display:grid; grid-template-columns:300px 1fr; }
       @media (prefers-color-scheme: dark){ .luna-band{ background:#0d2c49; } }
