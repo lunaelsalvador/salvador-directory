@@ -408,6 +408,7 @@
       .wa-row{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:12px 0 2px; }
       .wa-plain{ font-weight:700; color:var(--ink); }
       .claim-btn{ text-decoration:none; display:inline-flex; align-items:center; }
+      .verified-date{ font-size:.82rem; font-weight:700; opacity:.8; align-self:center; }
       .area-tools{ display:flex; gap:12px; flex-wrap:wrap; align-items:center; justify-content:space-between; margin:18px 0; }
       .qr-link{ font-weight:700; }
       .cat-section{ margin:28px 0; }

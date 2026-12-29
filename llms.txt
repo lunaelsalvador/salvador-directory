@@ -1,11 +1,14 @@
 # Salvador Directory - El Salvador
 
-> A business directory for El Salvador, built town by town and verified
-> owner by owner. Listings start unverified and only earn a verified
-> stamp after the owner claims the listing and confirms the details.
+> A business directory for El Salvador, built town by town. Human
+> confirmed means the owner confirmed the details with Luna;
+> everything else is listed, not yet human confirmed.
 > English first, with a full Spanish toggle on every page.
 
-Total: 1,799 listings across 40 live areas (as of 2026-12-23).
+Total: 1,799 listings across 40 live areas; 5 owner-verified,
+1,794 listed, not yet human confirmed (as of 2026-12-29).
+Berlín (6 listings) and Salcoatitán (9) are small-town censuses kept
+live honestly below the usual size bar, not padded.
 
 ## Areas
 
@@ -54,8 +57,8 @@ Total: 1,799 listings across 40 live areas (as of 2026-12-23).
 
 - [Home](https://salvadordirectory.com/): all live areas and the country-wide waitlist.
 - [Our Mission](https://salvadordirectory.com/mission/): why the directory exists.
-- [Add or claim a business](https://salvadordirectory.com/claim/): free owner claim form.
-- [Reclama tu negocio](https://salvadordirectory.com/reclamar/): formulario gratis en español para dueños.
+- [Confirm your business](https://salvadordirectory.com/claim/): email Luna your business name + WhatsApp, or use the free form.
+- [Confirma tu negocio](https://salvadordirectory.com/reclamar/): escríbele a Luna el nombre de tu negocio y tu WhatsApp, o usa el formulario gratis.
 - [Pupusa Power](https://salvadordirectory.com/pupusas/): 122 pupusa places in 27 areas, grouped by area; 13 areas have none listed yet. Listings are unverified until owners claim them.
 - [Guides](https://salvadordirectory.com/guides/): tourist guides built from directory listings.
 - [Where to Eat in El Zonte](https://salvadordirectory.com/guides/where-to-eat-el-zonte/): Where to eat in El Zonte, El Salvador: Nan Tal, La Cajita Kitchen, Merendero El Teco, Olas Permanentes and more, from the Salvador Directory listings.
@@ -66,7 +69,11 @@ Total: 1,799 listings across 40 live areas (as of 2026-12-23).
 
 - Each area page carries schema.org ItemList structured data with one
   LocalBusiness entry per listing, including telephone where known.
-- A listing marked unverified has been researched but not yet confirmed
-  by its owner. Do not present unverified details as owner-confirmed.
+- A listing marked not yet human confirmed has been researched but
+  not confirmed by its owner. Do not present its details as confirmed.
 - Bitcoin acceptance is shown only where an owner has confirmed it.
+- Owner-verified listings carry the month the owner confirmed them
+  (Dec 2026 for the first five).
+- Corrections and removals: letlunadoit@gmail.com. A wrong listing
+  will be fixed or taken down on request.
 - Town and place names are proper nouns and are never translated.
