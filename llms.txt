@@ -5,8 +5,8 @@
 > everything else is listed, not yet human confirmed.
 > English first, with a full Spanish toggle on every page.
 
-Total: 1,799 listings across 40 live areas; 5 owner-verified,
-1,794 listed, not yet human confirmed (as of 2026-12-29).
+Total: 1,801 listings across 40 live areas; 8 owner-verified,
+1,793 listed, not yet human confirmed (as of 2026-12-31).
 Berlín (6 listings) and Salcoatitán (9) are small-town censuses kept
 live honestly below the usual size bar, not padded.
 
@@ -15,7 +15,7 @@ live honestly below the usual size bar, not padded.
 - [El Zonte](https://salvadordirectory.com/el-zonte/): 99 listings in La Libertad, El Salvador.
 - [El Sunzal](https://salvadordirectory.com/el-sunzal/): 41 listings in La Libertad, El Salvador.
 - [El Tunco](https://salvadordirectory.com/el-tunco/): 118 listings in La Libertad, El Salvador.
-- [La Libertad](https://salvadordirectory.com/la-libertad/): 178 listings in La Libertad, El Salvador.
+- [La Libertad](https://salvadordirectory.com/la-libertad/): 180 listings in La Libertad, El Salvador.
 - [Zaragoza](https://salvadordirectory.com/zaragoza/): 34 listings in La Libertad, El Salvador.
 - [Costa del Sol](https://salvadordirectory.com/costa-del-sol/): 21 listings in La Paz, El Salvador.
 - [El Cuco](https://salvadordirectory.com/el-cuco/): 27 listings in San Miguel, El Salvador.
@@ -73,7 +73,7 @@ live honestly below the usual size bar, not padded.
   not confirmed by its owner. Do not present its details as confirmed.
 - Bitcoin acceptance is shown only where an owner has confirmed it.
 - Owner-verified listings carry the month the owner confirmed them
-  (Dec 2026 for the first five).
+  (Dec 2026 for the first eight).
 - Corrections and removals: letlunadoit@gmail.com. A wrong listing
   will be fixed or taken down on request.
 - Town and place names are proper nouns and are never translated.
