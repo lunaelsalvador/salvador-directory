@@ -386,6 +386,21 @@
         .btn{ transition:none; }
       }
 
+
+      .land{max-width:860px;margin:0 auto}
+      .land h1{font-size:clamp(1.9rem,6vw,3rem);line-height:1.12}
+      .land-checks{list-style:none;padding:0;font-size:1.08rem;line-height:1.5}
+      .land-checks li{margin:.55em 0;padding-left:1.7em;position:relative}
+      .land-checks li:before{content:"¹3";position:absolute;left:0;font-weight:900;color:#0a7a5c}
+      .land-btn{display:block;text-align:center;font-size:1.15rem;padding:18px 22px;border-radius:999px;background:#e85d2a;color:#fff!important;text-decoration:none;font-weight:900;margin:22px 0 10px}
+      .land-no{text-align:center;font-weight:800}
+      .price-grid{display:grid;grid-template-columns:1fr;gap:16px;margin:20px 0}
+      @media(min-width:760px){.price-grid{grid-template-columns:repeat(3,1fr)}}
+      .price-card{background:#fff;color:#14202e;border:2px solid #d8e0e8;border-radius:18px;padding:22px}
+      .price-card.popular{border-color:#0a7a5c;box-shadow:0 10px 28px rgba(0,80,60,.16)}
+      .price-card h3{margin:0;letter-spacing:.04em;color:#14202e}
+      .price-card .price{font-size:2rem;font-weight:900;color:#0a7a5c;margin:8px 0}
+      .price-card ul{padding-left:1.15em;line-height:1.55;color:#33475c;margin:0}
       .card-photo{ width:100%; height:190px; object-fit:cover; border-radius:10px; margin-bottom:12px; }
       .wa-row{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:12px 0 2px; }
       .wa-plain{ font-weight:700; color:var(--ink); }
